@@ -492,10 +492,16 @@ static uint8_t freeze_map(Snes* s, uint32_t adr, uint8_t val) {
 
 // ---------------- main ----------------
 static double video_aspect(int wide, int tvShape) {
-  // The extended picture already targets 16:9. TV shape stretches the regular view only.
+  // The widescreen TV view fits 16:9 by showing fewer source pixels.
   if(wide && tvShape) return 16.0 / 9.0;
   int width = wide ? FE4WIDE_W : 256;
   return (tvShape ? width * 16 / 7 : width * 2) / 448.0;
+}
+
+static SDL_Rect video_wide_source(int tvShape) {
+  // Round 224 * (16/9) / (8/7) to an even width so the crop is centered.
+  int width = tvShape ? 348 : FE4WIDE_W;
+  return (SDL_Rect){ (FE4WIDE_W - width) / 2, 0, width, 224 };
 }
 
 static int video_window_width(int wide, int tvShape, int scale) {
@@ -916,7 +922,7 @@ int main(int argc, char** argv) {
         int ow, oh; SDL_GetRendererOutputSize(ren, &ow, &oh);
         SDL_Rect view = video_viewport(ow, oh, video_aspect(wideOn, cfg.aspect43));
         ms.viewX = view.x; ms.viewY = view.y; ms.viewW = view.w; ms.viewH = view.h; ms.outW = ow;
-        ms.texW = wideOn ? FE4WIDE_W : 256;
+        ms.texW = wideOn ? video_wide_source(cfg.aspect43).w : 256;
       }
       if(cfg.loveTracker || cfg.lovePopup) {
         // love points; a rise since the last frame becomes a pop-up (not across a loaded state or a reset)
@@ -981,7 +987,8 @@ int main(int argc, char** argv) {
       SDL_Rect dst = video_viewport(ow, oh, video_aspect(wideOn, cfg.aspect43));
       SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);
       SDL_RenderClear(ren);
-      SDL_RenderCopy(ren, wideOn ? wtex : tex, NULL, &dst);
+      SDL_Rect wideSrc = video_wide_source(cfg.aspect43);
+      SDL_RenderCopy(ren, wideOn ? wtex : tex, wideOn ? &wideSrc : NULL, &dst);
       menu_render();
       SDL_RenderPresent(ren);
     }

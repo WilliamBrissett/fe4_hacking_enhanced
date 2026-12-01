@@ -112,9 +112,9 @@ domain / MIT-0).
 
 Widescreen
 ----------
-With widescreen on (the default) the picture is 400x224 instead of 256x224,
-about 16:9, and nothing is stretched. The extra area only ever shows what the
-game itself has:
+Widescreen (the default) shows 400x224 with square pixels. TV shape shows
+the center 348x224 pixels at 16:9, keeping the wider pixels and showing less
+scenery on each side. The extra area shows what the game itself has:
   * Map: more of the map, drawn from the game's own map data and tiles,
     including every unit of every army (the game draws them; the port widens
     the area in which it draws units) and the blue/orange movement range.
