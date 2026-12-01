@@ -491,6 +491,32 @@ static uint8_t freeze_map(Snes* s, uint32_t adr, uint8_t val) {
 }
 
 // ---------------- main ----------------
+static double video_aspect(int wide, int tvShape) {
+  // The extended picture already targets 16:9. TV shape stretches the regular view only.
+  if(wide && tvShape) return 16.0 / 9.0;
+  int width = wide ? FE4WIDE_W : 256;
+  return (tvShape ? width * 16 / 7 : width * 2) / 448.0;
+}
+
+static int video_window_width(int wide, int tvShape, int scale) {
+  if(wide && tvShape) return (int)(224 * scale * video_aspect(wide, tvShape) + 0.5);
+  int width = wide ? FE4WIDE_W : 256;
+  return (tvShape ? width * 8 / 7 : width) * scale;
+}
+
+static SDL_Rect video_viewport(int width, int height, double aspect) {
+  SDL_Rect dst;
+  dst.h = height;
+  dst.w = (int)(height * aspect + 0.5);
+  if(dst.w > width) {
+    dst.w = width;
+    dst.h = (int)(width / aspect + 0.5);
+  }
+  dst.x = (width - dst.w) / 2;
+  dst.y = (height - dst.h) / 2;
+  return dst;
+}
+
 static void usage(void) {
   printf("FE4 PC port %s\n"
     "usage: fe4 [rom.sfc] [--play rom.sfc] [--no-mods] [--interp] [--frames N --movie file --shot out.bmp] [--fast]\n"
@@ -621,9 +647,7 @@ int main(int argc, char** argv) {
   static uint32_t wideBuf[FE4WIDE_W * 239];
   int wideOn = cfg.widescreen;
   if(wideOn) fe4wide_attach(snes, wideBuf);
-  #define VIEW_W (wideOn ? FE4WIDE_W : 256)
-  #define LOGICAL_W ((cfg.aspect43 ? VIEW_W * 16 / 7 : VIEW_W * 2))  // picture width for a 448-line height
-  int ww = (cfg.aspect43 ? VIEW_W * 8 / 7 : VIEW_W) * cfg.scale, wh = 224 * cfg.scale;
+  int ww = video_window_width(wideOn, cfg.aspect43, cfg.scale), wh = 224 * cfg.scale;
   SDL_Window* win = SDL_CreateWindow(GAME_TITLE, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, ww, wh,
     SDL_WINDOW_RESIZABLE | (cfg.fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0) | (shotArg && fast ? SDL_WINDOW_HIDDEN : 0));
   if(!win) { fprintf(stderr, "window: %s\n", SDL_GetError()); return 1; }
@@ -703,7 +727,7 @@ int main(int argc, char** argv) {
   #define APPLY_VIDEO() do { \
     if(wideOn != cfg.widescreen) { wideOn = cfg.widescreen; if(wideOn) fe4wide_attach(snes, wideBuf); else snes->ppu->wideBuf = NULL; } \
     SDL_SetWindowFullscreen(win, cfg.fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0); \
-    if(!cfg.fullscreen) SDL_SetWindowSize(win, (cfg.aspect43 ? VIEW_W * 8 / 7 : VIEW_W) * cfg.scale, 224 * cfg.scale); \
+    if(!cfg.fullscreen) SDL_SetWindowSize(win, video_window_width(wideOn, cfg.aspect43, cfg.scale), 224 * cfg.scale); \
     SDL_SetTextureScaleMode(tex, cfg.linear ? SDL_ScaleModeLinear : SDL_ScaleModeNearest); \
     SDL_SetTextureScaleMode(wtex, cfg.linear ? SDL_ScaleModeLinear : SDL_ScaleModeNearest); \
     SDL_RenderSetVSync(ren, cfg.vsync && !fast); \
@@ -890,11 +914,9 @@ int main(int argc, char** argv) {
         selectPressed = 0;
         growth_vram(pp->vram, pp->bgLayer[2].tilemapAdr, pp->bgLayer[2].tileAdr, &ms.growth, ms.growthShown && cfg.growthStatus);
         int ow, oh; SDL_GetRendererOutputSize(ren, &ow, &oh);
-        double aspect = (double)LOGICAL_W / 448.0;
-        int vh = oh, vw = (int)(oh * aspect + 0.5);
-        if(vw > ow) { vw = ow; vh = (int)(ow / aspect + 0.5); }
-        ms.viewX = (ow - vw) / 2; ms.viewY = (oh - vh) / 2; ms.viewW = vw; ms.viewH = vh; ms.outW = ow;
-        ms.texW = VIEW_W;
+        SDL_Rect view = video_viewport(ow, oh, video_aspect(wideOn, cfg.aspect43));
+        ms.viewX = view.x; ms.viewY = view.y; ms.viewW = view.w; ms.viewH = view.h; ms.outW = ow;
+        ms.texW = wideOn ? FE4WIDE_W : 256;
       }
       if(cfg.loveTracker || cfg.lovePopup) {
         // love points; a rise since the last frame becomes a pop-up (not across a loaded state or a reset)
@@ -956,10 +978,7 @@ int main(int argc, char** argv) {
       if(act & MA_SAVE_CONFIG) { set_rom_flags(snes); config_save(); }
       // game picture, letterboxed to its shape
       int ow, oh; SDL_GetRendererOutputSize(ren, &ow, &oh);
-      double aspect = (double)LOGICAL_W / 448.0;
-      SDL_Rect dst; dst.h = oh; dst.w = (int)(oh * aspect + 0.5);
-      if(dst.w > ow) { dst.w = ow; dst.h = (int)(ow / aspect + 0.5); }
-      dst.x = (ow - dst.w) / 2; dst.y = (oh - dst.h) / 2;
+      SDL_Rect dst = video_viewport(ow, oh, video_aspect(wideOn, cfg.aspect43));
       SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);
       SDL_RenderClear(ren);
       SDL_RenderCopy(ren, wideOn ? wtex : tex, NULL, &dst);
