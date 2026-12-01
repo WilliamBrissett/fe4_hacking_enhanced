@@ -80,7 +80,7 @@ static void config_save(void) {
   fprintf(f, "rom=%s\n", cfg.rom);
   fprintf(f, "# window scale (1-8), fullscreen (0/1), aspect: 8:7 (square pixels) or 4:3\n");
   fprintf(f, "scale=%d\nfullscreen=%d\naspect=%s\n", cfg.scale, cfg.fullscreen, cfg.aspect43 ? "4:3" : "8:7");
-  fprintf(f, "# smooth scaling (0/1), vsync (0/1)\nsmooth=%d\nvsync=%d\n", cfg.linear, cfg.vsync);
+  fprintf(f, "# sharp-bilinear smoothing (0/1), vsync (0/1)\nsmooth=%d\nvsync=%d\n", cfg.linear, cfg.vsync);
   fprintf(f, "# widescreen=1 shows more of the map and battle backgrounds (16:9); F4 or the F1 menu switches while playing\nwidescreen=%d\n", cfg.widescreen);
   fprintf(f, "# hover_stats=1 adds MT/HIT/AS/AVO to the unit box on the map (also in the F1 menu)\nhover_stats=%d\n", cfg.hoverstats);
   fprintf(f, "# volume 0-100\nvolume=%d\nmute=%d\n", cfg.volume, cfg.mute);
@@ -523,6 +523,39 @@ static SDL_Rect video_viewport(int width, int height, double aspect) {
   return dst;
 }
 
+static void render_game_picture(SDL_Renderer* ren, SDL_Texture* tex, const SDL_Rect* src,
+                                const SDL_Rect* dst, int smooth, SDL_Texture** intermediate) {
+  if(dst->w <= 0 || dst->h <= 0) return;
+  SDL_SetTextureScaleMode(tex, SDL_ScaleModeNearest);
+  if(smooth && (dst->w < src->w || dst->h < src->h ||
+                dst->w % src->w != 0 || dst->h % src->h != 0)) {
+    // Round up each scale independently. Integer nearest copies keep texels solid,
+    // then the linear reduction blends only where its samples straddle an edge.
+    int width = ((dst->w - 1) / src->w + 1) * src->w;
+    int height = ((dst->h - 1) / src->h + 1) * src->h;
+    if(SDL_RenderTargetSupported(ren)) {
+      int oldWidth = 0, oldHeight = 0;
+      if(*intermediate) SDL_QueryTexture(*intermediate, NULL, NULL, &oldWidth, &oldHeight);
+      if(oldWidth != width || oldHeight != height) {
+        if(*intermediate) SDL_DestroyTexture(*intermediate);
+        *intermediate = SDL_CreateTexture(ren, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_TARGET, width, height);
+        if(*intermediate) {
+          SDL_SetTextureBlendMode(*intermediate, SDL_BLENDMODE_NONE);
+          SDL_SetTextureScaleMode(*intermediate, SDL_ScaleModeLinear);
+        }
+      }
+      if(*intermediate && SDL_SetRenderTarget(ren, *intermediate) == 0) {
+        int copied = SDL_RenderCopy(ren, tex, src, NULL);
+        if(SDL_SetRenderTarget(ren, NULL) != 0) return;
+        if(copied == 0 && SDL_RenderCopy(ren, *intermediate, NULL, dst) == 0) return;
+      }
+    }
+    // Keep smoothing available when the backend cannot use the intermediate.
+    SDL_SetTextureScaleMode(tex, SDL_ScaleModeLinear);
+  }
+  SDL_RenderCopy(ren, tex, src, dst);
+}
+
 static void usage(void) {
   printf("FE4 PC port %s\n"
     "usage: fe4 [rom.sfc] [--play rom.sfc] [--no-mods] [--interp] [--frames N --movie file --shot out.bmp] [--fast]\n"
@@ -663,9 +696,8 @@ int main(int argc, char** argv) {
   { SDL_RendererInfo ri; if(ren && !SDL_GetRendererInfo(ren, &ri)) printf("renderer: %s\n", ri.name); }
   SDL_Texture* tex = SDL_CreateTexture(ren, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, 512, 448);
   SDL_Texture* wtex = SDL_CreateTexture(ren, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, FE4WIDE_W, 224);
+  SDL_Texture* intermediate = NULL;
   SDL_SetTextureBlendMode(tex, SDL_BLENDMODE_NONE); SDL_SetTextureBlendMode(wtex, SDL_BLENDMODE_NONE);
-  SDL_SetTextureScaleMode(tex, cfg.linear ? SDL_ScaleModeLinear : SDL_ScaleModeNearest);
-  SDL_SetTextureScaleMode(wtex, cfg.linear ? SDL_ScaleModeLinear : SDL_ScaleModeNearest);
   menu_init(win, ren);
   SDL_SetRenderDrawColor(ren, 0, 0, 0, 255); SDL_RenderClear(ren); SDL_RenderPresent(ren);
 
@@ -734,8 +766,6 @@ int main(int argc, char** argv) {
     if(wideOn != cfg.widescreen) { wideOn = cfg.widescreen; if(wideOn) fe4wide_attach(snes, wideBuf); else snes->ppu->wideBuf = NULL; } \
     SDL_SetWindowFullscreen(win, cfg.fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0); \
     if(!cfg.fullscreen) SDL_SetWindowSize(win, video_window_width(wideOn, cfg.aspect43, cfg.scale), 224 * cfg.scale); \
-    SDL_SetTextureScaleMode(tex, cfg.linear ? SDL_ScaleModeLinear : SDL_ScaleModeNearest); \
-    SDL_SetTextureScaleMode(wtex, cfg.linear ? SDL_ScaleModeLinear : SDL_ScaleModeNearest); \
     SDL_RenderSetVSync(ren, cfg.vsync && !fast); \
     set_rom_flags(snes); \
   } while(0)
@@ -987,8 +1017,8 @@ int main(int argc, char** argv) {
       SDL_Rect dst = video_viewport(ow, oh, video_aspect(wideOn, cfg.aspect43));
       SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);
       SDL_RenderClear(ren);
-      SDL_Rect wideSrc = video_wide_source(cfg.aspect43);
-      SDL_RenderCopy(ren, wideOn ? wtex : tex, wideOn ? &wideSrc : NULL, &dst);
+      SDL_Rect src = wideOn ? video_wide_source(cfg.aspect43) : (SDL_Rect){ 0, 0, 512, 448 };
+      render_game_picture(ren, wideOn ? wtex : tex, &src, &dst, cfg.linear, &intermediate);
       menu_render();
       SDL_RenderPresent(ren);
     }
@@ -1018,6 +1048,7 @@ int main(int argc, char** argv) {
   printf("frames %d; compiled blocks %llu, interpreted ops %llu\n", frame, rc_stats.blocks, rc_stats.interp);
   config_save();
   menu_shutdown();
+  if(intermediate) SDL_DestroyTexture(intermediate);
   if(dev) SDL_CloseAudioDevice(dev);
   rc_jitFree(jitHandle);
   snes_free(snes);

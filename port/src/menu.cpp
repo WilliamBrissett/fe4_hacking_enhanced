@@ -494,7 +494,8 @@ extern "C" int menu_frame(MenuState* st) {
         for(int s = 1; s <= 6; s++) { char l[16]; snprintf(l, sizeof l, "%dx", s); if(ImGui::MenuItem(l, NULL, *st->scale == s)) { *st->scale = s; act |= MA_VIDEO | MA_SAVE_CONFIG; } }
         ImGui::EndMenu();
       }
-      if(check("Smooth scaling", st->smooth)) act |= MA_VIDEO | MA_SAVE_CONFIG;
+      if(check("Smooth scaling", st->smooth)) act |= MA_SAVE_CONFIG;
+      help_marker("Sharp bilinear softens pixel edges at fractional scales while keeping pixel interiors crisp.");
       if(check("VSync", st->vsync)) act |= MA_VIDEO | MA_SAVE_CONFIG;
       if(check("Show FPS", st->showFps)) act |= MA_SAVE_CONFIG;
       ImGui::EndMenu();

@@ -324,7 +324,7 @@ Settings (fe4port.ini, created on first launch)
   scale=3          window size multiplier (1-8)
   fullscreen=0
   aspect=8:7       or 4:3
-  smooth=0         1 = smooth (bilinear) scaling
+  smooth=0         1 = sharp-bilinear scaling (softens pixel edges at fractional scales)
   vsync=1
   volume=100
   mute=0
