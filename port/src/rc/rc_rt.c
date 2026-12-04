@@ -222,13 +222,16 @@ static inline int is_rom(u32 adr) {
   return (adr & 0xffff) >= 0x8000;
 }
 
+bool (*rc_forceInterpret)(uint32_t pc) = NULL;
+
 // one CPU step: a compiled block if there is one, otherwise one interpreted opcode
 static inline void rc_step(Snes* snes) {
   Cpu* c = snes->cpu;
   if(!(c->resetWanted | c->stopped | c->waiting | c->intWanted)) {
     u32 pc24 = ((u32)c->k << 16) | c->pc;
     u32 fs = rc_fs(c);
-    RcBlockFn fn = rc_lookup(pc24, fs);
+    bool forced = rc_forceInterpret && rc_forceInterpret(pc24);
+    RcBlockFn fn = forced ? NULL : rc_lookup(pc24, fs);
     if(fn) {
       c->brk = 0;
       fn((RcCpu*)c);
@@ -237,7 +240,7 @@ static inline void rc_step(Snes* snes) {
       return;
     }
     // interpreted: record leaders (not reached by straight-line flow from the previous interpreted op)
-    if(rc_recordMisses && is_rom(pc24) && !(lastSeqValid && lastSeqNext == pc24)) cov_add((pc24 << 3) | fs | 0x80000000u);
+    if(rc_recordMisses && !forced && is_rom(pc24) && !(lastSeqValid && lastSeqNext == pc24)) cov_add((pc24 << 3) | fs | 0x80000000u);
     u8 opc = cart_read(snes->cart, c->k, c->pc);
     if(!rc_opEndsBlock(opc)) { lastSeqValid = 1; lastSeqNext = ((u32)c->k << 16) | ((c->pc + rc_opLen(opc, c->mf, c->xf)) & 0xffff); }
     else lastSeqValid = 0;

@@ -1,4 +1,4 @@
-// Custom music: an MSU-1 audio chip for the port (see music.h).
+// Custom music file playback for the port (see music.h).
 //
 // Tracks are files in the music folder named after the song number the game asks for:
 //   17.ogg, 017 Prologue.flac, 17 - anything.mp3, 17.wav, or MSU-1 packs' name-17.pcm.
@@ -232,7 +232,7 @@ static int next_frame(int16_t* f) {
 }
 static uint64_t play_pos(void) { return src.pos - (rbN - rbI); }
 
-// ---------------------------------------------------------------- the chip
+// ---------------------------------------------------------------- playback
 void music_stop(void) {
   if(src.type) src_close(&src);
   track = 0; playing = 0; rbN = rbI = 0;
@@ -251,6 +251,19 @@ static void load_track(int t) {
   src_seek(&src, back && backPos < src.len ? backPos : 0);
   frac = 0; next_frame(cur); next_frame(nxt);
 }
+
+int music_start(int song) {
+  repeat = 1;
+  load_track(song);
+  if(missing) return 0;
+  vol = 255;
+  playing = 1;
+  return 1;
+}
+
+void music_fade(void) { vol = 0; }
+
+// Compatibility with independently patched MSU-1 ROMs and the test runner.
 uint8_t music_read(uint16_t adr) {
   switch(adr & 7) {
     case 0: return (uint8_t)((playing ? 0x10 : 0) | (repeat ? 0x20 : 0) | (missing ? 0x08 : 0) | 2);
@@ -299,15 +312,18 @@ void music_state_save(uint8_t* d) {
   MState m = { { 'M', 'S', 'U', '1' }, track, playing, repeat, vol, prevTrack, src.type ? play_pos() : 0, prevPos };
   memcpy(d, &m, sizeof m);
 }
-void music_state_load(const uint8_t* d, int n) {
+int music_state_load(const uint8_t* d, int n) {
   MState m; music_stop();
-  if(n < (int)sizeof m || memcmp(d, "MSU1", 4)) return;
+  prevTrack = 0; prevPos = 0;
+  if(n < (int)sizeof m || memcmp(d, "MSU1", 4)) return 0;
   memcpy(&m, d, sizeof m);
   prevTrack = m.prevTrack; prevPos = m.prevPos; vol = m.vol; repeat = m.repeat;
   if(m.track && enabled && music_file(m.track) && src_open(&src, music_file(m.track))) {
     track = m.track; missing = 0; src_seek(&src, m.pos); frac = 0; next_frame(cur); next_frame(nxt);
     playing = m.playing; curVol = vol / 255.0f;
+    return 0;
   }
+  return m.playing ? m.track : 0;
 }
 
 // ---------------------------------------------------------------- MSU-1 .pcm for emulators

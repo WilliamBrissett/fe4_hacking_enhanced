@@ -103,9 +103,10 @@ adding files, click "Look for new files" there (or restart).
     (44.1 kHz, with the loop point) from any of these files. Builder of the
     Holy War's Build ROM does this for you with its MSU-1 option, so bsnes,
     Snes9x and RetroArch play your music too.
-How it works: the port adds an MSU-1 sound chip (the standard way SNES games
-play CD-quality music) and a small patch where FE4 starts a song: if the chip
-has a file for that song number, it plays it and stops the game's music.
+How it works: the port listens for FE4's original song and fade cues and
+plays replacement files directly through the PC audio mixer. This needs no
+MSU-1 patch or ROM changes for music. ROMs that already contain the kit's
+MSU-1 patch can still use its compatibility playback path.
 Formats are decoded with stb_vorbis, dr_flac, dr_mp3 and dr_wav (public
 domain / MIT-0).
 

@@ -38,6 +38,7 @@
 #include <utime.h>
 #include "kit.h"
 #include "music.h"
+#include "music_game.h"
 #include "fe4music_patch.h"
 
 #define PORT_VERSION "1.1"
@@ -247,7 +248,14 @@ static int pick_rom_dialog(char* out, int outn) {
 
 // ---------------- recompilation ----------------
 static void* jitHandle;
-static int widePatched, hoverPatched, musicPatched;
+static int widePatched, hoverPatched, musicAvail;
+
+static int has_legacy_music_patch(const uint8_t* rom, int len) {
+  for(const Fe4Patch* p = FE4_MUSIC; p->nlen; p++) {
+    if(p->off + p->nlen > (uint32_t)len || memcmp(rom + p->off, p->data, p->nlen)) return 0;
+  }
+  return 1;
+}
 // write the on/off flags of the switchable game changes into the ROM image (and the running copy)
 static void set_rom_flags(Snes* snes) {
   for(int k = 0; k < 2; k++) {
@@ -314,7 +322,7 @@ static int recompile(SDL_Window* win, Snes* snes) {
   // cache key: ROM hash + entry list
   char keySrc[64]; uint32_t eh = 2166136261u;
   for(int i = 0; i < L.n; i++) { eh = (eh ^ L.e[i].pc) * 16777619u; eh = (eh ^ L.e[i].fs) * 16777619u; }
-  snprintf(keySrc, sizeof keySrc, "%.12s_%08x%s%s%s", gameSha, eh, widePatched ? "_w3" : "", hoverPatched ? "_h2" : "", musicPatched ? "_m1" : "");
+  snprintf(keySrc, sizeof keySrc, "%.12s_%08x%s%s", gameSha, eh, widePatched ? "_w3" : "", hoverPatched ? "_h2" : "");
   char srcPath[1200]; snprintf(srcPath, sizeof srcPath, "%sfe4_%s.c", cacheDir, keySrc);
   if(!file_exists(srcPath)) {
     set_title(win, "translating the game's code to C (first launch)...");
@@ -389,19 +397,26 @@ static void sram_flush(Snes* snes) {
 static int loveResync = 1;   // the game jumped (state loaded, reset): don't report love changes
 static int selectPressed; static uint16_t lastPadMask;   // Select presses between drawn frames
 
+static void request_music(Snes* snes, int song) {
+  snes->ram[0x4BA] = (uint8_t)song; snes->ram[0x4BB] = 0;
+  snes->ram[0x4C6] = 0; snes->ram[0x4C7] = 0;
+}
+
 static int state_io(Snes* snes, int slot, int save) {
   char p[1200]; snprintf(p, sizeof p, "%s%s.state%d", saveDir, romBase, slot);
   if(save) {
     int n = snes_saveState(snes, NULL); uint8_t* d = malloc(n);
     snes_saveState(snes, d); int ok = write_file(p, d, n); free(d);
-    if(ok && musicPatched) { uint8_t m[256]; music_state_save(m); char q[1220]; snprintf(q, sizeof q, "%s.music", p); write_file(q, m, music_state_size()); }
+    if(ok && musicAvail) { uint8_t m[256]; music_state_save(m); char q[1220]; snprintf(q, sizeof q, "%s.music", p); write_file(q, m, music_state_size()); }
     return ok;
   }
   int n; uint8_t* d = read_file(p, &n); if(!d) return 0;
   int ok = snes_loadState(snes, d, n); free(d);
-  if(ok && musicPatched) {
+  if(ok && musicAvail) {
     char q[1220]; snprintf(q, sizeof q, "%s.music", p); int mn; uint8_t* m = read_file(q, &mn);
-    music_state_load(m, m ? mn : 0); free(m);
+    int replay = music_state_load(m, m ? mn : 0); free(m);
+    music_note_request(music_playing() ? music_playing() : snes->ram[0x510]);
+    if(replay) request_music(snes, replay);
   }
   return ok;
 }
@@ -666,15 +681,20 @@ int main(int argc, char** argv) {
   // map hover box: MT/HIT/AS/AVO
   hoverPatched = fe4patch_apply(romData, romLen, FE4_HOVER);
   printf("hover stats: %s\n", hoverPatched ? "available" : "ROM not recognised, not available");
-  // custom music: an MSU-1 chip that plays files from the music folder
-  musicPatched = fe4patch_apply(romData, romLen, FE4_MUSIC);
+  // Take song cues from the original routines. Already-patched emulator
+  // images can still use their existing MSU-1 code.
+  int nativeMusic = music_game_supported(romData, romLen);
+  int legacyMusic = !nativeMusic && has_legacy_music_patch(romData, romLen);
+  musicAvail = nativeMusic || legacyMusic;
   { char md[1100];
     if(musicArg) { size_t l = strlen(musicArg); snprintf(md, sizeof md, "%s%s", musicArg, l && musicArg[l - 1] != '/' && musicArg[l - 1] != '\\' ? "/" : ""); }
     else { snprintf(md, sizeof md, "%smusic/", baseDir); MKDIR(md); }
     music_init(md); }
   music_set_enabled(cfg.customMusic);
-  printf("custom music: %s, %d track(s) in the music folder\n", musicPatched ? "available" : "ROM not recognised, not available", music_count());
-  if(musicPatched) { snes_msuRead = music_read; snes_msuWrite = music_write; }
+  printf("custom music: %s, %d track(s) in the music folder\n",
+         nativeMusic ? "native" : legacyMusic ? "legacy MSU-1" : "ROM sound code not recognised", music_count());
+  if(nativeMusic) { cpu_execHook = music_game_step; rc_forceInterpret = music_game_interpret; }
+  if(legacyMusic) { snes_msuRead = music_read; snes_msuWrite = music_write; }
   set_rom_flags(NULL);
 
   // ---- machine ----
@@ -748,7 +768,7 @@ int main(int argc, char** argv) {
   ms.fullscreen = &cfg.fullscreen; ms.scale = &cfg.scale; ms.volume = &cfg.volume; ms.mute = &cfg.mute;
   ms.pad = cfg.pad; ms.padCount = 0;
   ms.ffText = &cfg.ffText; ms.ffBattle = &cfg.ffBattle; ms.ffEnemy = &cfg.ffEnemy; ms.ffCursor = &cfg.ffCursor;
-  ms.customMusic = &cfg.customMusic; ms.musicVolume = &cfg.musicVolume; ms.musicAvail = musicPatched; ms.musicDir = music_dir();
+  ms.customMusic = &cfg.customMusic; ms.musicVolume = &cfg.musicVolume; ms.musicAvail = musicAvail; ms.musicDir = music_dir();
   ms.turbo = &cfg.turbo; ms.ffToggle = &turboToggle; ms.hoverstats = &cfg.hoverstats; ms.pauseInMenu = &cfg.pauseInMenu;
   ms.showFps = &cfg.showFps; ms.paused = &paused; ms.slot = &slot; ms.keys = cfg.keys;
   ms.rankTracker = &cfg.rankTracker; ms.rankCorner = &cfg.rankCorner;
@@ -979,7 +999,7 @@ int main(int argc, char** argv) {
         music_set_enabled(cfg.customMusic);
         // ask for the current song again, so it switches between the file and the game's own music now
         int s = music_last_request();
-        if(s && musicPatched) { snes->ram[0x4BA] = (uint8_t)s; snes->ram[0x4BB] = 0; snes->ram[0x4C6] = 0; snes->ram[0x4C7] = 0; }
+        if(s && musicAvail) request_music(snes, s);
         if(act & MA_MUSIC_RESCAN) { char t[80]; snprintf(t, sizeof t, "%d track%s in the music folder", music_count(), music_count() == 1 ? "" : "s"); menu_notify(t); }
       }
       if(act & MA_MUSIC_FOLDER) { char u[1200]; snprintf(u, sizeof u, "file:///%s", music_dir()); for(char* q = u; *q; q++) if(*q == '\\') *q = '/'; SDL_OpenURL(u); }

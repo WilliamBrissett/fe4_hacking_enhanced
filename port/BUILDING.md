@@ -4,10 +4,10 @@ Layout
 - `src/main.c` — frontend (SDL2): ROM discovery, translation cache, video/audio/input, saves.
 - `src/menu.cpp`, `src/menu.h` — the in-game menu (F1), built with Dear ImGui 1.91.5 (put it in
   `ext/imgui`); `src/font_roboto.inc` is the menu font (Roboto, Apache 2.0) as a compressed array.
-- `src/music.c`, `src/music.h` — custom music: an MSU-1 chip ($2000-$2007, hooked in `src/snes/snes.c`) playing
-  files from the music folder (OGG / FLAC / MP3 / WAV / MSU-1 PCM; decoders in `third_party/audio`:
-  stb_vorbis 1.24, dr_flac, dr_mp3, dr_wav, public domain / MIT-0). `src/fe4music_patch.h` (made by
-  `tools/music_patch.py`) hooks the game's song start ($80:968A) and fades ($80:8FD5); see ROM_MAP "Music".
+- `src/music.c`, `src/music.h` — playback, looping, and mixing for OGG / FLAC / MP3 / WAV / MSU-1 PCM
+  (decoders in `third_party/audio`). `src/music_game.c` listens for the original song start ($80:968A)
+  and sound queue writes ($80:8FD6) at runtime. The recompiler interprets those short routines to expose
+  the same cues as the interpreter. Already-patched ROMs can use the MSU-1 compatibility path.
 - `src/cheats.c` — Cheats menu: the player's units from the army lists in RAM (layout in the file header).
 - `src/padmap.h` — gamepad bindings (SDL button names, triggers as pseudo-buttons) shared by the frontend and menu.
 - Automatic speed-ups (main.c) read three RAM values after every frame: the text pointer `$186A`

@@ -6,6 +6,7 @@
 typedef struct RcStats { unsigned long long blocks, interp, special; } RcStats;
 extern RcStats rc_stats;
 extern int rc_recordMisses;
+extern bool (*rc_forceInterpret)(uint32_t pc);
 
 void rc_setBlocks(const RcEntry* tab, int n);
 int rc_blockCount(void);
