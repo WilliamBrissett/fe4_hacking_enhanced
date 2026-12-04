@@ -538,8 +538,8 @@ extern "C" int menu_frame(MenuState* st) {
       if(check("Growth rates (Select)", st->growthStatus)) { act |= MA_SAVE_CONFIG; menu_notify(*st->growthStatus ? "Growth rates on Select" : "Growth rates off"); }
       help_marker("On a unit's status screen, press Select to see the unit's growth rates (the chance, in %, that "
                   "each stat goes up at a level-up) in place of its stats, in the game's own lettering. Select again, or leaving the screen, "
-                  "goes back. Children show what they inherited from their parents; generic soldiers show their "
-                  "class's growths.");
+                  "goes back. The rates include Holy Blood bonuses, including for children. Generic soldiers show "
+                  "their class's growths.");
       ImGui::SeparatorText("Speed");
       { bool f = *st->ffToggle != 0; if(ImGui::MenuItem("Fast-forward", "F3 / hold Tab", &f)) *st->ffToggle = f; }
       ImGui::SetNextItemWidth(baseFont * 10);

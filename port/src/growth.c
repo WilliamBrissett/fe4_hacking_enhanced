@@ -9,17 +9,37 @@
 //              types 0-2: +7 ptr24 personal record (ROM record + 13; a child's block in RAM, the same layout)
 //              type 3:    +10 ptr24 ROM record + 1 (class at record + 5)
 //   personal   +7 HP, +8..+14 Str Mag Skl Spd Def Res Lck growths (%); a child's were combined from the
-//              parents when it was made ($87:A9EA), so its block holds the real ones
+//              parents when it was made ($87:A9EA); +18..+21 Holy Blood flags
 //   classes    $83:8FC5, 31 bytes each: +8 HP, +9..+14 Str Mag Skl Spd Def Res growths (generic units level
 //              with these; no Luck growth)
-// Named units level up with their personal growths only (checked: 100% Str/Skl/Def raised exactly those).
 #include <string.h>
 #include "growth.h"
 
 #define CLASSES_OFF 0x038FC5
 #define CLASS_SIZE 31
+#define BLOOD_GROWTH_OFFSETS 0x0389C9
+#define BLOOD_COUNT 13
 
 static int w16(const uint8_t* r, uint32_t a) { return r[a] | r[a + 1] << 8; }
+
+// Match $84:A649: each present bloodline contributes signed ROM bonuses
+// in HP, Str, Mag, Skl, Spd, Def, Res, Luck order. Major blood doubles them.
+static void add_blood_growths(const uint8_t* d, const uint8_t* rom, int romLen, int rates[8]) {
+  if(romLen < BLOOD_GROWTH_OFFSETS + 2 * BLOOD_COUNT) return;
+  uint32_t blood = w16(d, 18) | (uint32_t)w16(d, 20) << 16;
+  for(int i = 0; i < BLOOD_COUNT; i++, blood >>= 2) {
+    int rank = blood & 3;
+    if(!rank) continue;
+    // The offset is relative to $83:89C9 and skips the row's rank and weapon bytes.
+    int offset = BLOOD_GROWTH_OFFSETS + w16(rom, BLOOD_GROWTH_OFFSETS + 2 * i) + 2;
+    if(offset + 8 > romLen) continue;
+    for(int stat = 0; stat < 8; stat++) {
+      int bonus = rom[offset + stat];
+      if(bonus >= 128) bonus -= 256;
+      rates[stat] += rank >= 2 ? 2 * bonus : bonus;
+    }
+  }
+}
 
 static int32_t rom_off(uint8_t bank, int addr, int romLen) {
   int32_t o;
@@ -49,8 +69,12 @@ void growth_read(const uint8_t* r, const uint8_t* rom, int romLen, int bg2v, int
     if(p < 0) return;
     const uint8_t* d = (inRom ? rom : r) + p;
     g->kind = type == 1 || !inRom ? GROWTH_CHILD : GROWTH_PERSONAL;
-    g->hp = d[7];
-    for(int i = 0; i < 7; i++) g->stat[i] = d[8 + order[i]];
+    int rates[8];
+    for(int i = 0; i < 8; i++) rates[i] = d[7 + i];
+    add_blood_growths(d, rom, romLen, rates);
+    for(int i = 0; i < 8; i++) if(rates[i] < 0) rates[i] = 0;
+    g->hp = rates[0];
+    for(int i = 0; i < 7; i++) g->stat[i] = rates[1 + order[i]];
   } else if(type == 3) {
     int32_t p = follow(r, h + 10, romLen, &inRom);
     if(p < 0 || !inRom) return;

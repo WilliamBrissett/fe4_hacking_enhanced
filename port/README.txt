@@ -249,8 +249,8 @@ growth in place of its points and the "Fighting Skill" heading reads
 showing; Select again (or turning the page, or leaving) brings the normal
 numbers back.
 
-  Your units, named bosses .... their own growth rates (FE4 uses only these)
-  Second-generation children .. what they inherited from their parents
+  Your units, named bosses .... personal growth rates plus Holy Blood bonuses
+  Second-generation children .. inherited growth rates plus their own Holy Blood bonuses
   Generic soldiers ............ their class's growth rates (no Luck growth)
 
 The rates are read from the game itself, so a hack's or the randomizer's
