@@ -413,6 +413,7 @@ static int state_io(Snes* snes, int slot, int save) {
   int n; uint8_t* d = read_file(p, &n); if(!d) return 0;
   int ok = snes_loadState(snes, d, n); free(d);
   if(ok && musicAvail) {
+    music_game_reset();
     char q[1220]; snprintf(q, sizeof q, "%s.music", p); int mn; uint8_t* m = read_file(q, &mn);
     int replay = music_state_load(m, m ? mn : 0); free(m);
     music_note_request(music_playing() ? music_playing() : snes->ram[0x510]);
@@ -993,7 +994,7 @@ int main(int argc, char** argv) {
       if(act & MA_SAVE_STATE) { char t[64]; snprintf(t, sizeof t, state_io(snes, slot, 1) ? "Saved state %d" : "Couldn't save state %d", slot); menu_notify(t); }
       if(act & (MA_LOAD_STATE | MA_RESET)) growth_vram_forget();
       if(act & MA_LOAD_STATE) { char t[64]; loveResync = 1; snprintf(t, sizeof t, state_io(snes, slot, 0) ? "Loaded state %d" : "No state in slot %d", slot); menu_notify(t); }
-      if(act & MA_RESET) { loveResync = 1; snes_reset(snes, false); music_stop(); menu_notify("Reset"); }
+      if(act & MA_RESET) { loveResync = 1; snes_reset(snes, false); music_game_reset(); music_stop(); menu_notify("Reset"); }
       if(act & (MA_MUSIC_RESCAN | MA_MUSIC_TOGGLE)) {
         if(act & MA_MUSIC_RESCAN) music_rescan();
         music_set_enabled(cfg.customMusic);

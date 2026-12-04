@@ -46,7 +46,7 @@ typedef struct {
 } Src;
 
 static Src src;                 // the track playing
-static int track, reqTrack, lastReq, missing, playing, repeat;
+static int track, reqTrack, lastReq, missing, playing, repeat, resumable;
 static int vol = 255;           // $2006
 static float curVol = 1.0f;     // smoothed
 static double frac;             // resampling position between source frames
@@ -237,24 +237,25 @@ void music_stop(void) {
   if(src.type) src_close(&src);
   track = 0; playing = 0; rbN = rbI = 0;
 }
-static void load_track(int t) {
+static void load_track(int t, int resume) {
   music_note_request(t);
-  if(src.type && t == track) { missing = !enabled; return; }   // the same track again: keep it (and its position)
-  // going back to the track before this one (map music after a battle): carry on where it was
-  int back = t == prevTrack ? 1 : 0; uint64_t backPos = prevPos;
-  if(src.type && track) { prevTrack = track; prevPos = play_pos(); }
+  if(src.type && t == track && resume) { missing = !enabled; return; }
+  // Keep the last map position across non-resumable cues, such as battles.
+  int back = resume && t == prevTrack;
+  uint64_t backPos = prevPos;
+  if(src.type && track && resumable) { prevTrack = track; prevPos = play_pos(); }
   music_stop();
   missing = 1;
   if(!enabled || !music_file(t)) return;
   if(!src_open(&src, music_file(t))) { fprintf(stderr, "music: couldn't open %s\n", music_file(t)); return; }
-  track = t; missing = 0;
+  track = t; missing = 0; resumable = resume;
   src_seek(&src, back && backPos < src.len ? backPos : 0);
   frac = 0; next_frame(cur); next_frame(nxt);
 }
 
-int music_start(int song) {
+int music_start(int song, int resume) {
   repeat = 1;
-  load_track(song);
+  load_track(song, resume);
   if(missing) return 0;
   vol = 255;
   playing = 1;
@@ -274,7 +275,7 @@ uint8_t music_read(uint16_t adr) {
 void music_write(uint16_t adr, uint8_t v) {
   switch(adr & 7) {
     case 4: reqTrack = (reqTrack & 0xff00) | v; break;
-    case 5: reqTrack = (reqTrack & 0xff) | v << 8; load_track(reqTrack); break;
+    case 5: reqTrack = (reqTrack & 0xff) | v << 8; load_track(reqTrack, 1); break;
     case 6: vol = v; break;
     case 7:
       if(!src.type) { playing = 0; break; }
@@ -307,17 +308,25 @@ void music_mix(int16_t* buf, int n, int volume) {
 
 // ---------------------------------------------------------------- save states
 typedef struct { char tag[4]; int32_t track, playing, repeat, vol, prevTrack; uint64_t pos, prevPos; } MState;
-int music_state_size(void) { return sizeof(MState); }
+typedef struct { MState playback; int32_t resumable; } MusicState;
+int music_state_size(void) { return sizeof(MusicState); }
 void music_state_save(uint8_t* d) {
-  MState m = { { 'M', 'S', 'U', '1' }, track, playing, repeat, vol, prevTrack, src.type ? play_pos() : 0, prevPos };
+  MusicState m = { { { 'M', 'U', 'S', '2' }, track, playing, repeat, vol, prevTrack,
+                     src.type ? play_pos() : 0, prevPos }, resumable };
   memcpy(d, &m, sizeof m);
 }
 int music_state_load(const uint8_t* d, int n) {
   MState m; music_stop();
-  prevTrack = 0; prevPos = 0;
-  if(n < (int)sizeof m || memcmp(d, "MSU1", 4)) return 0;
+  prevTrack = 0; prevPos = 0; resumable = 0;
+  if(n < (int)sizeof m) return 0;
+  if(n >= (int)sizeof(MusicState) && !memcmp(d, "MUS2", 4)) {
+    MusicState state;
+    memcpy(&state, d, sizeof state);
+    resumable = state.resumable;
+    prevTrack = state.playback.prevTrack; prevPos = state.playback.prevPos;
+  } else if(memcmp(d, "MSU1", 4)) return 0;
   memcpy(&m, d, sizeof m);
-  prevTrack = m.prevTrack; prevPos = m.prevPos; vol = m.vol; repeat = m.repeat;
+  vol = m.vol; repeat = m.repeat;
   if(m.track && enabled && music_file(m.track) && src_open(&src, music_file(m.track))) {
     track = m.track; missing = 0; src_seek(&src, m.pos); frac = 0; next_frame(cur); next_frame(nxt);
     playing = m.playing; curVol = vol / 255.0f;

@@ -93,8 +93,9 @@ adding files, click "Look for new files" there (or restart).
         loop_end = 190.0           (optional; loop_end_sample likewise)
     Without loop points a track starts again from the beginning.
   * The game's fades (before a scene or a battle) fade your track too. Going
-    back to the song before (map music after a battle) carries on where it
-    was. The game's sound option "off" silences your music too.
+    back to map music after a battle carries on where it was. Battle music
+    starts over for each battle. The game's sound option "off" silences
+    your music too.
   * Music volume and switching custom music off are in the menu (Audio).
   * The music works with hacks and randomized games as well. Builder of the
     Holy War's Music page keeps a hack's music files with the project and its

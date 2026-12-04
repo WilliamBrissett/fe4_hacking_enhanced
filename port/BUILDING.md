@@ -5,9 +5,10 @@ Layout
 - `src/menu.cpp`, `src/menu.h` — the in-game menu (F1), built with Dear ImGui 1.91.5 (put it in
   `ext/imgui`); `src/font_roboto.inc` is the menu font (Roboto, Apache 2.0) as a compressed array.
 - `src/music.c`, `src/music.h` — playback, looping, and mixing for OGG / FLAC / MP3 / WAV / MSU-1 PCM
-  (decoders in `third_party/audio`). `src/music_game.c` listens for the original song start ($80:968A)
-  and sound queue writes ($80:8FD6) at runtime. The recompiler interprets those short routines to expose
-  the same cues as the interpreter. Already-patched ROMs can use the MSU-1 compatibility path.
+  (decoders in `third_party/audio`). `src/music_game.c` observes song requests ($80:968A), replaces
+  music playback commands at the queue ($80:8FD6), and handles upload-only songs. The original sound
+  scripts still load the sound effect data. The recompiler interprets the relevant instructions to
+  expose the same cues as the interpreter. Already-patched ROMs can use the MSU-1 compatibility path.
 - `src/cheats.c` — Cheats menu: the player's units from the army lists in RAM (layout in the file header).
 - `src/padmap.h` — gamepad bindings (SDL button names, triggers as pseudo-buttons) shared by the frontend and menu.
 - Automatic speed-ups (main.c) read three RAM values after every frame: the text pointer `$186A`

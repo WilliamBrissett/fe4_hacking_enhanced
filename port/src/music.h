@@ -10,7 +10,7 @@ int  music_count(void);                    // tracks found
 const char* music_file(int track);         // file name for a track number, or NULL
 void music_set_enabled(int on);
 int  music_enabled(void);
-int  music_start(int song);                // reports whether a replacement opened successfully
+int  music_start(int song, int resume);                // reports whether a replacement opened successfully
 void music_fade(void);
 
 // the chip's registers ($2000-$2007)
