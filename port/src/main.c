@@ -39,6 +39,7 @@
 #include "kit.h"
 #include "music.h"
 #include "music_game.h"
+#include "phase_skip.h"
 #include "fe4music_patch.h"
 
 #define PORT_VERSION "1.1"
@@ -397,6 +398,18 @@ static void sram_flush(Snes* snes) {
 static int loveResync = 1;   // the game jumped (state loaded, reset): don't report love changes
 static int selectPressed; static uint16_t lastPadMask;   // Select presses between drawn frames
 
+static bool nativeMusic, phaseSkipSupported;
+
+static bool game_interpret(uint32_t pc) {
+  return (nativeMusic && music_game_interpret(pc)) ||
+         (phaseSkipSupported && phase_skip_interpret(pc));
+}
+
+static void game_step(Cpu* cpu) {
+  if(nativeMusic) music_game_step(cpu);
+  if(phaseSkipSupported) phase_skip_step(cpu);
+}
+
 static void request_music(Snes* snes, int song) {
   snes->ram[0x4BA] = (uint8_t)song; snes->ram[0x4BB] = 0;
   snes->ram[0x4C6] = 0; snes->ram[0x4C7] = 0;
@@ -412,6 +425,7 @@ static int state_io(Snes* snes, int slot, int save) {
   }
   int n; uint8_t* d = read_file(p, &n); if(!d) return 0;
   int ok = snes_loadState(snes, d, n); free(d);
+  if(ok) phase_skip_reset();
   if(ok && musicAvail) {
     music_game_reset();
     char q[1220]; snprintf(q, sizeof q, "%s.music", p); int mn; uint8_t* m = read_file(q, &mn);
@@ -684,7 +698,8 @@ int main(int argc, char** argv) {
   printf("hover stats: %s\n", hoverPatched ? "available" : "ROM not recognised, not available");
   // Take song cues from the original routines. Already-patched emulator
   // images can still use their existing MSU-1 code.
-  int nativeMusic = music_game_supported(romData, romLen);
+  nativeMusic = music_game_supported(romData, romLen);
+  phaseSkipSupported = phase_skip_supported(romData, romLen);
   int legacyMusic = !nativeMusic && has_legacy_music_patch(romData, romLen);
   musicAvail = nativeMusic || legacyMusic;
   { char md[1100];
@@ -694,7 +709,7 @@ int main(int argc, char** argv) {
   music_set_enabled(cfg.customMusic);
   printf("custom music: %s, %d track(s) in the music folder\n",
          nativeMusic ? "native" : legacyMusic ? "legacy MSU-1" : "ROM sound code not recognised", music_count());
-  if(nativeMusic) { cpu_execHook = music_game_step; rc_forceInterpret = music_game_interpret; }
+  if(nativeMusic || phaseSkipSupported) { cpu_execHook = game_step; rc_forceInterpret = game_interpret; }
   if(legacyMusic) { snes_msuRead = music_read; snes_msuWrite = music_write; }
   set_rom_flags(NULL);
 
@@ -791,6 +806,7 @@ int main(int argc, char** argv) {
     set_rom_flags(snes); \
   } while(0)
   uint64_t freq = SDL_GetPerformanceFrequency(), last = SDL_GetPerformanceCounter();
+  bool speedLog = getenv("FE4_SPEEDLOG") != NULL;
   double acc = 0;
   const double frameTime = 1.0 / 60.0988;
   while(running) {
@@ -849,9 +865,10 @@ int main(int argc, char** argv) {
       if(((keyState | padNow) & 0xF0) && !otherPhase && !inBattle && !textRecent && cfg.ffCursor > a) a = cfg.ffCursor;
       if(a > wantSpeed) wantSpeed = a;
       static int lastA = 1;
-      if(a != lastA && getenv("FE4_SPEEDLOG")) printf("frame %d: auto speed %d (text %d battle %d phase %d)\n", frame, a, textRecent > 0, inBattle, otherPhase);
+      if(a != lastA && speedLog) printf("frame %d: auto speed %d (text %d battle %d phase %d)\n", frame, a, textRecent > 0, inBattle, otherPhase);
       lastA = a;
     }
+    if(phase_skip_active()) wantSpeed = 1;
     if(wantSpeed != speed) { speed = wantSpeed; snes_setApuScale(snes, 1.0 / speed); }
     int toRun = 0;
     int turbo = turboUntil && frame < turboUntil;
@@ -879,18 +896,33 @@ int main(int argc, char** argv) {
         if(!loopAt) { free(loopState); loopState = NULL; }
       }
     }
-    if(loopAt && loopState && frame >= loopAt) { snes_loadState(snes, loopState, loopLen); frame = turboUntil; }
+    if(loopAt && loopState && frame >= loopAt) { snes_loadState(snes, loopState, loopLen); phase_skip_reset(); frame = turboUntil; }
     if(paused || (menu_visible() && cfg.pauseInMenu)) toRun = 0;
-    for(int f = 0; f < toRun && running; f++) {
+    int ran = 0;
+    uint64_t skipDeadline = now + freq / 60;
+    while(ran < toRun && running) {
       uint16_t m = keyState | padNow;
       if(movieArg) m = movie_mask(frame);
-      for(int b = 0; b < 12; b++) snes_setButtonState(snes, 1, b, (m >> b) & 1);
+      bool wasActive = phase_skip_active();
+      unsigned gameButtons = phase_skip_input(snes->ram, m, lastPadMask);
+      if(wasActive != phase_skip_active()) {
+        menu_notify(phase_skip_active() ? "Skipping enemy phase" : "Enemy phase skip cancelled");
+        if(speedLog) printf("frame %d: enemy phase skip %s\n", frame, phase_skip_active() ? "started" : "cancelled");
+        toRun = ran + 1;
+      }
+      bool skipping = phase_skip_fast(snes->ram);
+      bool skipActive = phase_skip_active();
+      if(skipping) toRun = 120;
+      if(skipActive && speed != 1) { speed = 1; snes_setApuScale(snes, 1.0); }
+      for(int b = 0; b < 12; b++) snes_setButtonState(snes, 1, b, (gameButtons >> b) & 1);
       if((m & 4) && !(lastPadMask & 4)) selectPressed = 1;   // Select went down (growth rates on the status screen)
       lastPadMask = m;
       frzFrame = frame;
-      snes->ppu->skipRender = f != toRun - 1; // only draw the frame that will be shown
+      snes->ppu->skipRender = skipping || ran != toRun - 1;
+      if(skipping) snes->apu->dsp->sampleCount = 0;
       if(recompiled) rc_runFrame(snes); else snes_runFrame(snes);
-      frame++;
+      frame++; ran++;
+      phase_skip_frame(snes->ram);
       { const uint8_t* r = snes->ram;
         uint32_t tp = r[0x186A] | r[0x186B] << 8 | r[0x186C] << 16;
         if(tp != lastTextPtr) { lastTextPtr = tp; textRecent = 12; } else if(textRecent) textRecent--;
@@ -898,10 +930,24 @@ int main(int argc, char** argv) {
         otherPhase = r[0xD91] != 0; }
       if(frame % 120 == 0) sram_flush(snes);
       if(maxFrames && frame >= maxFrames) running = 0;
+      if(speedLog && skipActive) {
+        if(!phase_skip_active()) printf("frame %d: enemy phase skip finished\n", frame);
+        else if(skipping != phase_skip_fast(snes->ram))
+          printf("frame %d: enemy phase skip %s\n", frame, skipping ? "showing event" : "continuing");
+      }
+      if(skipping) {
+        if(snes->ppu->skipRender) snes->apu->dsp->sampleCount = 0;
+        if(!phase_skip_fast(snes->ram)) {
+          acc = 0;
+          break;
+        }
+        // Bound each burst so keyboard and controller input stay responsive.
+        if(SDL_GetPerformanceCounter() >= skipDeadline) break;
+      }
     }
     snes->ppu->skipRender = false;
     // audio: hand over exactly what the sound chip produced (32040 Hz) resampled to 48 kHz
-    if(toRun && (dev || wav)) {
+    if(ran && (dev || wav)) {
       double wantOut = snes->apu->dsp->sampleCount * (48000.0 / 32040.0) + audioCarry;
       int out = (int)wantOut; audioCarry = wantOut - out;
       if(out > 8192) out = 8192;
@@ -916,11 +962,11 @@ int main(int argc, char** argv) {
         if(wav) { fwrite(abuf, 4, out, wav); wavBytes += out * 4; }
       }
     }
-    if(toRun || fast) {
+    if(ran || fast) {
       snes_setPixels(snes, px);
       SDL_UpdateTexture(tex, NULL, px + 16 * 2048, 2048);
       if(wideOn) SDL_UpdateTexture(wtex, NULL, wideBuf, FE4WIDE_W * 4);
-      if(shotDir && shotEvery && frame % shotEvery < toRun) { // debug: periodic screenshots
+      if(shotDir && shotEvery && frame % shotEvery < ran) { // debug: periodic screenshots
         char p[1200]; snprintf(p, sizeof p, "%s/s%06d.bmp", shotDir, frame);
         SDL_Surface* sf = SDL_CreateRGBSurfaceWithFormat(0, 256, 224, 32, SDL_PIXELFORMAT_ARGB8888);
         for(int y = 0; y < 224; y++) for(int x = 0; x < 256; x++)
@@ -928,7 +974,7 @@ int main(int argc, char** argv) {
         SDL_SaveBMP(sf, p); SDL_FreeSurface(sf);
       }
     }
-    fpsFrames += toRun;
+    fpsFrames += ran;
     if(fast ? (!running || frame % 60 == 0) : (due || cfg.vsync || !running)) {
       if(ms.randoBusy) {
         int r = kit_rando_poll();
@@ -994,7 +1040,7 @@ int main(int argc, char** argv) {
       if(act & MA_SAVE_STATE) { char t[64]; snprintf(t, sizeof t, state_io(snes, slot, 1) ? "Saved state %d" : "Couldn't save state %d", slot); menu_notify(t); }
       if(act & (MA_LOAD_STATE | MA_RESET)) growth_vram_forget();
       if(act & MA_LOAD_STATE) { char t[64]; loveResync = 1; snprintf(t, sizeof t, state_io(snes, slot, 0) ? "Loaded state %d" : "No state in slot %d", slot); menu_notify(t); }
-      if(act & MA_RESET) { loveResync = 1; snes_reset(snes, false); music_game_reset(); music_stop(); menu_notify("Reset"); }
+      if(act & MA_RESET) { loveResync = 1; snes_reset(snes, false); phase_skip_reset(); music_game_reset(); music_stop(); menu_notify("Reset"); }
       if(act & (MA_MUSIC_RESCAN | MA_MUSIC_TOGGLE)) {
         if(act & MA_MUSIC_RESCAN) music_rescan();
         music_set_enabled(cfg.customMusic);

@@ -239,6 +239,12 @@ so at high speeds they can trail behind the action or cut each other off.
 Set the speed (2x-8x, default 4x) in the menu (Enhancements). Frames
 that are skipped aren't drawn, which keeps fast-forward cheap to run.
 
+Skip an enemy phase
+-------------------
+Press Start (Enter by default) during an enemy phase. The port runs through
+the turn quickly and shows level-ups, deaths and dialogue at normal speed
+before continuing. Press Start again to cancel the skip.
+
 Growth rates
 ------------
 On a unit's status screen (X on a unit), press Select: the first page's
