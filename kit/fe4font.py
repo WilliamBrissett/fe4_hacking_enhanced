@@ -82,3 +82,29 @@ FONT = {
     'y': ['......', '......', '......', '......', '......', 'oooooo', 'o+oo+o', 'o+oo+o', 'o+oo+o', 'o+oo+o', 'o+oo+o', 'oo+++o', 'oooo+o', 'o+oo+o', '.o++o.', '..oo..'],
     'z': ['......', '......', '......', '......', '......', 'oooooo', 'o++++o', 'oooo+o', 'ooo+oo', 'oo+ooo', 'o+oooo', 'o++++o', 'oooooo', '......', '......', '......'],
 }
+
+
+def _accent(letter, marks):
+    """Add outlined strokes to a copy of the Latin name glyph."""
+    glyph = [list(row) for row in FONT[letter]]
+    for x, y in marks:
+        for row in range(max(0, y - 1), min(16, y + 2)):
+            for col in range(max(0, x - 1), min(len(glyph[row]), x + 2)):
+                if glyph[row][col] == '.':
+                    glyph[row][col] = 'o'
+        glyph[y][x] = '+'
+    return [''.join(row) for row in glyph]
+
+
+FONT.update({
+    'Á': _accent('A', [(3, 1), (4, 0)]),
+    'É': _accent('E', [(2, 1), (3, 0)]),
+    'á': _accent('a', [(3, 3), (4, 2)]),
+    'é': _accent('e', [(2, 3), (3, 2)]),
+    'í': ['....', '..oo', '.o+o', 'o+o.', 'ooo.', 'ooo.', 'o+o.', 'o+o.',
+          'o+o.', 'o+o.', 'o+o.', 'o+o.', 'ooo.', '....', '....', '....'],
+    'ð': _accent('o', [(2, 3), (3, 4), (4, 5), (2, 5), (3, 3), (4, 2)]),
+    'ó': _accent('o', [(2, 3), (3, 2)]),
+    'ö': _accent('o', [(1, 3), (4, 3)]),
+    'ü': _accent('u', [(1, 3), (4, 3)]),
+})

@@ -1,0 +1,189 @@
+kind,pdf_name,rom_name,name,ids
+chapter,Birth of a Crusader,Birth of a Crusader,Birth of a Holy Knight,0
+chapter,The Spirit Forest's Maiden,The Spirit Forest's Maiden,Lady of the Forest,1
+chapter,Crisis in Agustria,Crisis in Agustria,Disturbance in Agustria,2
+chapter,Eldigan the Lionheart,Eldigan the Lionheart,"Eldigan, the Lionheart",3
+chapter,Threshold of Fate,Threshold of Fate,Doorway to Destiny,5
+chapter,Heirs to the Light,Heirs to the Light,Inheritors of Light,6
+chapter,The Dracoknights of Thracia,The Dracoknights of Thracia,Wyvern Knights of Thracia,8
+chapter,Light and Darkness,Light and Darkness,Light and Dark,10
+chapter,The Last Holy War,The Final Holy War,End of the Holy War,11
+character,Noish,Noish,Naoise,1
+character,Azel,Azel,Azelle,9
+character,Aideen,Aideen,Edain,22
+character,Holyn,Holyn,Chulainn,8
+character,Raquesis,Raquesis,Lachesis,17
+character,Beowulf,Beowulf,Beowolf,12
+character,Sylvia,Sylvia,Silvia,21
+character,Erin,Erin,Erinys,19
+character,Bridget,Bridget,Brigid,23
+character,Taillte,Taillte,Tailtiu,20
+character,Claude,Claude,Claud,11
+character,Ulster,Ulster,Scáthach,49
+character,Dermott,Dermott,Diarmuid,53
+character,Johan,Johan,Iuchar,29
+character,Johalvier,Johalvier,Iucharba,48
+character,Shanan,Shanan,Shannan,25
+character,Tinni,Tinni,Tine,60
+character,Faval,Faval,Febail,50
+character,Cairpre,Cairpre,Coirpre,51
+character,Rodolbahn,Rodolbahn,Dalvin,26
+character,Radney,Radney,Creidne,40
+character,Mana,Mana,Muirne,41
+character,Dimna,Dimna,Deimne,34
+character,Femina,Femina,Hermina,44
+character,Leylia,Leylia,Laylea,46
+character,Hawke,Hawke,Hawk,31
+character,Sharlow,Sharlow,Charlot,30
+character,Azmur,Azmur,Ásmundr,
+character,Ring,Ring,Ling,
+character,Langbalt,Langbalt,Lombard,177 218
+character,Gandolf,Gandolf,Munnir,76
+character,Cesare,Cesare,Cessair,
+character,Kinbaith,Kinbaith,Cimbaeth,71
+character,Gerrard,Gerrard,Gerald,63
+character,Batur,Batur,Batu,
+character,Elliot,Elliot,Eliot,87 101
+character,Mananan,Mananan,Manannán,
+character,Maricle,Maricle,Mallicur,
+character,Imca,Imca,Imka,
+character,Yves,Yves,Aoibh,109
+character,Eva,Eva,Aoife,135
+character,Alva,Alva,Ailbhe,136
+character,Philip,Philip,Philippe,94
+character,Watlz,Waltz,Völtz,114
+character,Filat,Filat,Filaret,
+character,Rahna,Rahna,Lahna,
+character,Zane,Zane,Zayin,130
+character,Jacoban,Jacoban,Jacobi,137
+character,Duvall,Duvall,Dobar,169
+character,Pizare,Pizare,Pisear,171
+character,Papillon,Papillon,Papilio,163
+character,André,Andre,Andrey,202 232
+character,Mahnya,Mahnya,Annand,181 198
+character,Daccar,Daccar,Decair,197
+character,Maios,Maios,Myos,183
+character,Dithorba,Dithorba,Díthorba,193
+character,Cuvuli,Cuvuli,Kabeiri,188
+character,Vaha,Vaha,Vaja,234
+character,Slayder,Slayder,Slade,221
+character,Dannan,Dannan,Danann,272
+character,Scorpius,Scorpius,Scipio,443
+character,Maira,Maira,Maera,
+character,Magorn,Magorn,Magon,239
+character,Corinne,Corinne,Cruithne,
+character,Blume,Blume,Bloom,284 324
+character,Ctuzof,Ctuzof,Kutuzov,275 477
+character,Jabarro,Jabarro,Javarro,296
+character,Liza,Liza,Raisa,289
+character,Fotla,Fotla,Fódla,305 338
+character,Eliu,Eriu,Ériu,306 339
+character,Coulter,Coulter,Gortach,330
+character,Judah,Judah,Judas,354
+character,Kanatz,Kanatz,Canut,347
+character,Musar,Musar,Mousa,366
+character,Riddell,Riddell,Riedel,371
+character,Palmarch,Palmarch,Polemarch,404
+character,Rodan,Rodan,Rodin,428
+character,Galle,Galle,Gair,
+character,Roberto,Roberto,Robertus,419
+character,Boyce,Boyce,Boece,425
+character,Juphiel,Juphiel,Uphir,433
+character,Dagon,Dagon,Dagan,442
+character,Baran,Baran,Balan,476
+character,Bleg,Bleg,Breg,471
+character,Mabel,Mabel,Meabel,470
+character,Grainne,Grainne,Gráinne,
+character,Baldur,Baldur,Baldr,
+character,Vala,Vala,Fjalar,
+character,Neir,Neir,Nál,
+character,Ullur,Ullur,Ullr,
+character,Tordo,Tordo,Thrud,
+character,Hezul,Hezul,Hoðr,
+character,Odo,Odo,Od,
+character,Dain,Dain,Dáinn,
+character,Nova,Nova,Njörun,
+character,Loptyr,Loptyr,Loptous,
+character,Loptyrian,Loptyrian,Loptousian,378 382 383 389 390 391 392 393 403 417 418 434 435 450 452
+character,Gazzak,Gazzak,Ghazzak,479
+character,Clotore,Clotore,Clotho,480
+character,Weissman,Weissmann,Wiseman,481
+character,Tiburon,Tiburon,Shark,482
+character,Emile,Emile,Emir,485
+character,Dulles,Dulles,Dares,486 559
+character,Jirough,Jirough,Giraud,487
+character,Lovin,Lovin,Lofn,489
+character,Buchanan,Buchanan,Bakunin,490
+character,Hertzog,Heltzog,Herzog,492
+character,Tyakov,Tyakov,Tchaikov,493
+character,Chaimos,Chaimos,Keimos,494 560
+character,Pelleo,Pelleo,Pelliot,498
+character,Lipp,Lipp,Rip,497
+character,Pazan,Pazan,Bazin,501
+character,Doma,Doma,Dumas,502
+character,Keller,Keller,Kayra,503
+character,Luigi,Luigi,Mario,505 565
+character,Kamahl,Kamahl,Kemal,506
+character,Kraft,Kraft,Graf,512
+character,Atlas,Atlas,Attalus,514 567
+character,Lipton,Lipton,Rip,516
+character,Glaith,Glaith,Goliath,517
+character,Geice,Geice,Gries,518
+character,Cithiel,Cithiel,Sichel,520
+character,Hawker,Hawker,Hawkes,521
+character,Klepper,Klepper,Sif,523
+character,Bottsman,Bottsman,Bormann,525
+character,Kruger,Kruger,Kluge,526
+character,Mannstein,Mannstein,Manstein,527
+character,Castor,Castor,Kastor,528
+character,Randoch,Randoch,Languedoc,530
+character,Wolfen,Wolfen,Wulff,531
+character,Fete,Fete,Fet,533
+character,Marshach,Marshach,Marshak,534
+character,Luis,Luis,Lewis,535
+character,Hester,Hester,Estia,536
+character,Malder,Malder,Marder,537
+character,Gismont,Gismont,Sigismund,538
+character,Xenon,Xenon,Zenon,539 562
+character,Sakra,Sakra,Indra,541
+character,Apostole,Apostole,Apostol,543
+character,Milier,Millier,Milliat,544
+character,Cilon,Cilon,Chiron,545
+character,Sleighton,Sleighton,Suleiman,547
+character,Triesta,Triesta,Trieste,548
+character,Hasmann,Hasmann,Hanuman,550
+character,Grants,Grants,Granz,551
+character,Closroi,Closroi,Crossley,552
+character,Roland,Roland,Rodlanz,553
+character,Riva,Riva,Rivaz,555
+character,Nothe,Nothe,Naudé,557
+castle,Jun River,Jun River,Yng River,
+castle,Jungby,Jungby,Yngvi,13
+castle,Heirhein,Heirhein,Hochrhein,4
+castle,Anphony,Anphony,Infini,2
+castle,Mackily,Mackily,Makariy,5
+castle,Agusty,Agusty,Agusti,3
+castle,Silvail,Silvail,Sylvale,1
+castle,Sailane,Sailane,Seiren,21
+castle,Thove,Thove,Tófa,20
+castle,Lubeck,Lubeck,Lübeck,24
+castle,Phinora,Phinora,Fionnuala,30
+castle,Ganeishire,Ganeishire,Ganesha,26
+castle,Sophara,Sophara,Sofala,27
+castle,Rivough,Rivough,Ribaut,29
+castle,Yied,Yied,Aed,31
+castle,Darna,Darna,Dahna,32
+castle,Melgen,Melgen,Mergen,17
+castle,Alster,Alster,Ulster,18
+castle,Connaught,Connaught,Connacht,15
+castle,Manster,Manster,Munster,16
+castle,Kapathogia,Kapathogia,Cappadocia,42
+castle,Luthecia,Luthecia,Lutetia,43
+castle,Grutia,Grutia,Galatia,45
+castle,Perlucos,Perlucos,Plutarch,38
+castle,Chronos,Chronos,Kronos,39
+castle,Rados,Rados,Rhódos,40
+castle,Freege,Freege,Friege,8
+castle,District,District,Region,
+skill,Pursuit,Pursuit,Follow-Up,4
+skill,Accost,Accost,Onslaught,18

@@ -62,7 +62,7 @@ EV_NAMES = {
 }
 SC_NAMES = {
     0x01: 'STOP', 0x02: 'GOTO', 0x03: 'IF_TRUE_GOTO', 0x04: 'IF_FALSE_GOTO',
-    0x05: 'IF_TRUE_JR', 0x06: 'IF_FALSE_JR', 0x07: 'TEST_FLAG?', 0x0C: 'TEXT',
+    0x05: 'IF_TRUE_JR', 0x06: 'IF_FALSE_JR', 0x07: 'TEST_FLAG?', 0x0C: 'TEXT', 0x0D: 'CASTLE_POPUP',
     0x14: 'TEXT_WINDOW', 0x45: 'CALL_ASM', 0x4A: 'EVENT', 0x4D: 'EVENT_ASYNC?',
     0x0E: 'PLAY_SONG', 0x0F: 'SOUND', 0x10: 'SOUND', 0x11: 'SOUND_2', 0x12: 'SOUND_CMD',
     0x58: 'NARRATION',
@@ -225,7 +225,7 @@ class Ctx:
             off = None
             if vm == 'ev' and b[0] in (0x31, 0x32) and len(b) >= 5:
                 off = 2
-            elif vm == 'sc' and b[0] in (0x0C, 0x14, 0x58) and len(b) >= 4 and b != b'\xff\xff':
+            elif vm == 'sc' and b[0] in (0x0C, 0x0D, 0x14, 0x58) and len(b) >= 4 and b != b'\xff\xff':
                 off = 1
             if off is None:
                 continue
@@ -245,6 +245,7 @@ for _i in range(26):
 for _i in range(10):
     _CH[0x50 + _i] = chr(48 + _i)
 _CH.update({0xBF: ' ', 0x44: '.', 0x45: ',', 0x46: '?', 0x47: '!', 0x48: "'", 0x49: '-'})
+_CH.update(L.NAGA_ACCENTS)
 _CH_INV = {v: k for k, v in _CH.items()}
 _CH_INV.setdefault(':', 0x4C)            # Naga's colon ("Prologue:" in the turn record); decodes as {4C}
 
@@ -252,7 +253,7 @@ _CH_INV.setdefault(':', 0x4C)            # Naga's colon ("Prologue:" in the turn
 # handlers ($91:8A01) on every code in the game's dialogue.
 CTL_LEN = {0x05: 2}                      # single-byte codes 0x01-0x0F default to 1
 EXT_LEN = {0x05: 3, 0x10: 4, 0x11: 4, 0x12: 3, 0x13: 3, 0x14: 3, 0x15: 4, 0x16: 4, 0x19: 4,
-           0x1A: 4, 0x1B: 5, 0x1C: 3, 0x1D: 3, 0x1E: 4, 0x1F: 4, 0x20: 4, 0x2B: 3, 0x31: 3,
+           0x1A: 4, 0x1B: 5, 0x1C: 3, 0x1D: 3, 0x1E: 4, 0x1F: 4, 0x20: 4, 0x2B: 3, 0x2D: 5, 0x31: 3,
            0x32: 3, 0x33: 3, 0x3C: 3, 0x3F: 4, 0x80: 6, 0x81: 3, 0x82: 5, 0x83: 5, 0x84: 3,
            0x85: 5, 0x86: 3}             # "00 xx ..." codes; others are 2 bytes
 
@@ -404,7 +405,7 @@ class Commenter:
         if b == b'\xfe\xfe':
             return 'PAD', ''
         name = SC_NAMES.get(op, 'SC_%02X' % op)
-        if op in (0x0C, 0x14):
+        if op in (0x0C, 0x0D, 0x14):
             return name, '"%s"' % text_preview(self.rom, b[1] | b[2] << 8 | b[3] << 16)
         if 2 <= op <= 6 and len(b) == 3:
             arg = b[1] | b[2] << 8

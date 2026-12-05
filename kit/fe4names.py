@@ -148,6 +148,7 @@ def current_name(rom, slot):
 
 
 _ENC = {' ': 0xBF, '.': 0x44, ',': 0x45, '?': 0x46, '!': 0x47, "'": 0x48, '-': 0x49}
+_ENC.update({letter: code for code, letter in L.NAGA_ACCENTS.items()})
 
 
 def encode_name(s, n):
@@ -212,7 +213,7 @@ def _item_raw(i):
     return out.get(i)
 
 
-def apply(rom, path, far=None, space=None):
+def apply(rom, path, far=None, space=None, *, battle_name_variants=False):
     if not os.path.exists(path):
         return 0
     far = far or L.FreeSpace()
@@ -241,6 +242,10 @@ def apply(rom, path, far=None, space=None):
             raise SystemExit(f'{path}:{ln}: "{name}" is {w} tiles wide; {kind} names fit in {maxw}')
         a = SLOTS + 16 * slot
         data = to_tiles(pix, w)
+        if kind == 'character' and battle_name_variants:
+            # The left battle panel looks $100 bytes past the primary graphic.
+            right = to_tiles(right_align(pix, w * 8), w)
+            data = data.ljust(0x100, b'\0') + right
         p = far.alloc(len(data))
         rom[p:p + len(data)] = data
         rom[a:a + 4] = bytes([w]) + p.to_bytes(3, 'little')

@@ -57,6 +57,7 @@ Name slots are 16 bytes each:
 | 800–845 | castle names for the map terrain window | `[w][ptr24]` normal, `[8][ptr24]` centred in 64 px, `[w][ptr24]` right-aligned; 4 text bytes |
 | 1024–1145 | items | second variant at +4, right-aligned in the same width |
 | 1280–1325 | castles | second variant at +4: 8 tiles, right-aligned |
+| 1326–1332 | duplicate Grannvale castle slots | copies of castle IDs 7–13 |
 
 - **Graphic format:** 2bpp, top tile row then bottom row (16 px tall).
   Colour 2 = letter, 3 = outline, 0 = clear.
@@ -439,6 +440,11 @@ and 785 messages, with every script decoded to its end.
   `{00 3D}` comes before it, `{00 40}{00 3E}` when a speaker leaves; `{04}` and `{00 29}` start a
   new box after `{08}` (guesses from the patterns).
 - **Where text lives:** messages sit back to back in banks `$60–$68`.
+- **Scene location cards:** scene opcode `0D [ptr24] [color] [duration]`
+  reads a separate label starting at $50:4A00. The Prologue command at
+  $B1:803E points to the original Jungby card. The card text starts with
+  $09 and variable-width spaces ($A6–$AF, 1–10 pixels) before the name.
+  Castle tiles and map terrain names use separate slots.
 - **Editing:** edited messages are written into the empty banks `$70–$7D`.
   All known pointers are then updated, and each message stays within one
   bank. Verified in-game: a longer Prologue line displayed correctly from

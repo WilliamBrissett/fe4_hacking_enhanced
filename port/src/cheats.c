@@ -33,6 +33,12 @@ static int handle_ok(const uint8_t* r, uint32_t h) {
 }
 
 void cheat_name(const uint8_t* rom, int romLen, uint32_t nid, char* out, int n) {
+  // Project Naga's accented name codes, shared with kit/fe4lib.py.
+  static const uint8_t accentTail[256] = {
+    [0x6B] = 0x81, [0x73] = 0x89, [0x89] = 0xA1, [0x91] = 0xA9,
+    [0x95] = 0xAD, [0x98] = 0xB0, [0x9B] = 0xB3, [0x9E] = 0xB6, [0xA3] = 0xBC,
+  };
+  if(n <= 0) return;
   out[0] = 0;
   uint32_t a = 0x500000 + 16 * nid + 8;
   if(nid > 575 || a + 8 > (uint32_t)romLen) return;
@@ -45,6 +51,12 @@ void cheat_name(const uint8_t* rom, int romLen, uint32_t nid, char* out, int n) 
     else if(b == 0xBF) c = ' ';
     else if(b == 0x48) c = '\'';
     else if(b == 0x49) c = '-';
+    else if(accentTail[b]) {
+      if(k + 2 >= n) break;
+      out[k++] = (char)0xC3;
+      out[k++] = (char)accentTail[b];
+      continue;
+    }
     else break;
     out[k++] = c;
   }

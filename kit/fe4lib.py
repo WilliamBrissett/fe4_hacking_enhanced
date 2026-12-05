@@ -42,6 +42,12 @@ def sha1(rom):
 # --------------------------------------------------------------------------
 # Text (Naga name tables use this single-byte encoding; 0x01 terminates)
 # --------------------------------------------------------------------------
+NAGA_ACCENTS = {
+    0x6B: 'Á', 0x73: 'É', 0x89: 'á', 0x91: 'é', 0x95: 'í',
+    0x98: 'ð', 0x9B: 'ó', 0x9E: 'ö', 0xA3: 'ü',
+}
+
+
 def decode(b):
     out = ''
     for x in b:
@@ -55,6 +61,8 @@ def decode(b):
             out += ' '
         elif x == 0x48:
             out += "'"
+        elif x in NAGA_ACCENTS:
+            out += NAGA_ACCENTS[x]
         else:
             out += '{%02X}' % x
     return out
