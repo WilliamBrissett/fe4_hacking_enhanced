@@ -10,6 +10,6 @@ void phase_skip_reset(void);
 unsigned phase_skip_input(const uint8_t* ram, unsigned buttons, unsigned previous);
 void phase_skip_frame(const uint8_t* ram);
 bool phase_skip_active(void);
-bool phase_skip_fast(const uint8_t* ram);
+bool phase_skip_fast(void);
 
 #endif

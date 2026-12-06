@@ -241,9 +241,9 @@ that are skipped aren't drawn, which keeps fast-forward cheap to run.
 
 Skip an enemy phase
 -------------------
-Press Start (Enter by default) during an enemy phase. The port runs through
-the turn quickly and shows level-ups, deaths and dialogue at normal speed
-before continuing. Press Start again to cancel the skip.
+Press Select (Right Shift by default) during an enemy phase. The port skips
+routine combat, scripted battles and dialogue. It shows gameplay level-ups
+and deaths at normal speed before continuing. Press Select again to cancel.
 
 Growth rates
 ------------

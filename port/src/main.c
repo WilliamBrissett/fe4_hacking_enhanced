@@ -910,12 +910,12 @@ int main(int argc, char** argv) {
         if(speedLog) printf("frame %d: enemy phase skip %s\n", frame, phase_skip_active() ? "started" : "cancelled");
         toRun = ran + 1;
       }
-      bool skipping = phase_skip_fast(snes->ram);
+      bool skipping = phase_skip_fast();
       bool skipActive = phase_skip_active();
       if(skipping) toRun = 120;
       if(skipActive && speed != 1) { speed = 1; snes_setApuScale(snes, 1.0); }
       for(int b = 0; b < 12; b++) snes_setButtonState(snes, 1, b, (gameButtons >> b) & 1);
-      if((m & 4) && !(lastPadMask & 4)) selectPressed = 1;   // Select went down (growth rates on the status screen)
+      if((gameButtons & 4) && !(lastPadMask & 4)) selectPressed = 1;   // Select went down (growth rates on the status screen)
       lastPadMask = m;
       frzFrame = frame;
       snes->ppu->skipRender = skipping || ran != toRun - 1;
@@ -932,12 +932,12 @@ int main(int argc, char** argv) {
       if(maxFrames && frame >= maxFrames) running = 0;
       if(speedLog && skipActive) {
         if(!phase_skip_active()) printf("frame %d: enemy phase skip finished\n", frame);
-        else if(skipping != phase_skip_fast(snes->ram))
+        else if(skipping != phase_skip_fast())
           printf("frame %d: enemy phase skip %s\n", frame, skipping ? "showing event" : "continuing");
       }
       if(skipping) {
         if(snes->ppu->skipRender) snes->apu->dsp->sampleCount = 0;
-        if(!phase_skip_fast(snes->ram)) {
+        if(!phase_skip_fast()) {
           acc = 0;
           break;
         }
