@@ -180,10 +180,20 @@ In Casual, allies defeated in combat return after the chapter. Losing Sigurd
 or Seliph still ends the game. Casual Valkyrie fully heals and cures living
 allies anywhere on the map. Load Game resumes the campaign's saved mode.
 
-On the Gameplay modifiers screen, press Left or Right to toggle Pawn Shop.
-Yes keeps the Pawn Shop. No enables Free Trading for that campaign.
-During the player phase, move a unit next to an ally and choose Trade from
-the unit's action menu. At the base castle, choose Visit town and then
+On the Gameplay modifiers screen, use Up and Down to choose a row and Left
+or Right to toggle it. Pawn Shop defaults to Yes. Choose No to enable Free
+Trading for that campaign.
+
+Global Gold defaults to No. Choose Yes to share one wallet across the
+player army. Villages, arena wins, and other gold rewards feed the shared
+balance, as does a recruit’s gold when they join. Use the shared balance
+for purchases and repairs. Give Gold is hidden for the player
+army, and enemies keep their individual gold for Steal. The shared wallet
+holds up to 999,999 gold. One-tenth of the balance carries into the second
+generation, rounded down to whole gold.
+
+With Free Trading enabled, move a unit next to an ally during the player
+phase and choose Trade from the unit's action menu. At the base castle, choose Visit town and then
 Trade when another ally is inside.
 
 In Trade, use Left and Right to switch inventories and Up and Down to move

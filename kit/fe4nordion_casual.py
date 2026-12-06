@@ -1,6 +1,7 @@
 """Campaign mode, temporary defeats, and Casual Valkyrie for Li'l Nordion."""
 
 from asm65816 import Asm
+import fe4nordion_gold as gold
 import fe4nordion_trade as trade
 from fe4nordion_bugfixes import patch_bytes
 from fe4names import render, to_tiles
@@ -43,9 +44,12 @@ def mode_pictures():
                 if pixel == 2:
                     pixels[y + dy][x + dx] = color
 
-    for option in range(4):
+    # After the two campaign maps, one map for each pair of modifier values
+    # and each cursor row. Bit 0 disables Pawn Shop, bit 1 enables Global
+    # Gold, and bit 2 selects its row.
+    for option in range(10):
         second = option >= 2
-        alternate = option % 2
+        alternate = option == 1
         pixels = [bytearray(256) for _ in range(256)]
         left, right, top, bottom = 32, 235, 25, 204
         for y in range(top, bottom):
@@ -57,14 +61,18 @@ def mode_pictures():
 
         if second:
             write_text(pixels, 'Gameplay modifiers', 87, 35, 3)
-            write_text(pixels, 'Pawn Shop', 55, 60)
-            write_text(pixels, 'No' if alternate else 'Yes', 187 if alternate else 184, 60, 3)
-            # Left and right chevrons delimit the value. Leave the rest of the
-            # box empty so additional modifiers can share this screen.
-            for dy, dx in enumerate((3, 2, 1, 0, 1, 2, 3)):
-                pixels[61 + dy][171 + dx] = 3
-                pixels[61 + dy][207 - dx] = 3
+            values = option - 2
+            cursor_y = 80 if values & 4 else 60
+            rows = (('Pawn Shop', not (values & 1)), ('Global Gold', bool(values & 2)))
+            for row, (label, enabled) in enumerate(rows):
+                y = 60 + row * 20
+                write_text(pixels, label, 55, y)
+                write_text(pixels, 'Yes' if enabled else 'No', 184 if enabled else 187, y, 3)
+                for dy, dx in enumerate((3, 2, 1, 0, 1, 2, 3)):
+                    pixels[y + 1 + dy][171 + dx] = 3
+                    pixels[y + 1 + dy][207 - dx] = 3
         else:
+            cursor_y = 106 if alternate else 60
             write_text(pixels, 'Select a game mode', 84, 35, 3)
             write_text(pixels, 'Classic Mode', 55, 60, 2 if alternate else 3)
             write_text(pixels, 'Fallen allies stay defeated.', 55, 75)
@@ -75,7 +83,6 @@ def mode_pictures():
             write_text(pixels, 'Valkyrie fully heals and cures', 55, 147)
             write_text(pixels, 'every ally on the map.', 55, 160)
         write_text(pixels, 'A / Start: Confirm    B: Back', 68, 184)
-        cursor_y = 106 if alternate and not second else 60
         for dy, width in enumerate((1, 2, 3, 4, 5, 4, 3, 2, 1)):
             pixels[cursor_y + dy][45:45 + width] = bytes((3,)) * width
 
@@ -110,7 +117,7 @@ def queue_title_graphic(a, source, size, target):
     a.jsl('long', 0x80A58C)
 
 
-def campaign_menu(a, gfx, size, classic, casual, pawn, free):
+def campaign_menu(a, gfx, size, classic, casual, *modifiers):
     chunks = (size + 2399) // 2400
     a.label('new_game')
     a.lda('long', CHOOSER)
@@ -139,11 +146,29 @@ def campaign_menu(a, gfx, size, classic, casual, pawn, free):
     a.bra('rel', 'draw_option')
     a.label('modifier_input')
     a.lda('dp', 0xE8)
+    a.bit('#', 0x0800)
+    a.bne('rel', 'pawn_row')
+    a.bit('#', 0x0400)
+    a.bne('rel', 'gold_row')
     a.bit('#', 0x0300)  # Left or Right
     a.beq('rel', 'wait')
     a.lda('long', CHOOSER)
-    a.op('and', '#', 1)
-    a.op('eor', '#', 0x11)
+    a.op('and', '#', 0x17)
+    a.bit('#', 4)
+    a.bne('rel', 'toggle_gold')
+    a.op('eor', '#', 1)
+    a.bra('rel', 'draw_option')
+    a.label('toggle_gold')
+    a.op('eor', '#', 2)
+    a.bra('rel', 'draw_option')
+    a.label('pawn_row')
+    a.lda('long', CHOOSER)
+    a.op('and', '#', 0x13)
+    a.bra('rel', 'draw_option')
+    a.label('gold_row')
+    a.lda('long', CHOOSER)
+    a.op('and', '#', 0x13)
+    a.op('ora', '#', 4)
     a.bra('rel', 'draw_option')
     a.label('first_option')
     a.lda('#', 0x10)
@@ -185,13 +210,23 @@ def campaign_menu(a, gfx, size, classic, casual, pawn, free):
     a.rts()
     a.label('draw_modifier')
     a.pla()
-    a.bit('#', 1)
-    a.bne('rel', 'draw_free')
-    queue_title_graphic(a, pawn, 0x800, TITLE_MAP)
+    a.op('and', '#', 7)
+    a.asl()
+    a.tax()
+    a.lda('long,x', 'modifiers_low')
+    a.sta('dp', 0x24)
+    a.lda('long,x', 'modifiers_high')
+    a.sta('dp', 0x25)
+    a.lda('#', 0x800)
+    a.sta('dp', 0)
+    a.lda('#', TITLE_MAP)
+    a.sta('dp', 2)
+    a.jsl('long', 0x80A58C)
     a.rts()
-    a.label('draw_free')
-    queue_title_graphic(a, free, 0x800, TITLE_MAP)
-    a.rts()
+    a.label('modifiers_low')
+    a.data(b''.join((address & 0xFFFF).to_bytes(2, 'little') for address in modifiers))
+    a.label('modifiers_high')
+    a.data(b''.join((address >> 8).to_bytes(2, 'little') for address in modifiers))
 
     a.label('cancel')
     a.lda('long', trade.PAGE)
@@ -235,14 +270,21 @@ def campaign_menu(a, gfx, size, classic, casual, pawn, free):
     a.lda('long', trade.HOST)
     a.op('and', '#', 0xFF)
     a.cmp('#', trade.HOST_VERSION)
-    a.beq('rel', 'enable_trade')
+    a.beq('rel', 'start')
     a.lda('#', 0x22)  # old executables cannot open the trade window
     a.jsl('long', 0x808FAD)
     a.bra('far', 'wait')
-    a.label('enable_trade')
-    a.lda('#', 1)
     a.label('start')
+    a.lda('long', CHOOSER)
+    a.op('and', '#', 1)
     store_byte(a, trade.TRADE_MODE)
+    a.lda('long', CHOOSER)
+    a.lsr()
+    a.op('and', '#', 1)
+    store_byte(a, gold.ENABLED)
+    a.lda('#', 0)
+    a.sta('long', gold.LOW)
+    a.sta('long', gold.HIGH)
     a.jsr('abs', 'restore_title_colors')
     a.lda('#', 0)
     store_byte(a, CHOOSER)

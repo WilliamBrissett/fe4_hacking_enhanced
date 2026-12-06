@@ -4,7 +4,9 @@
 
 enum {
   PANEL_DARK = 0x11192B, PANEL_BLUE = 0x243C60, PANEL_LIGHT = 0x375E89,
-  GOLD_DARK = 0x76512B, GOLD = 0xE3B970, WHITE = 0xFFF1CA, MUTED = 0xB0BCD0,
+  GOLD_DARK = 0x76512B, GOLD = 0xE3B970,
+  // Dialogue BG3 palette 0 uses white strokes and a dark blue outline.
+  DIALOGUE_WHITE = 0xFFFFFF, DIALOGUE_OUTLINE = 0x081018,
   // The Project Naga dialogue font, read by the in-game renderer at $51:007C.
   FONT_TILES = 0x128000, FONT_WIDTHS = 0x119971
 };
@@ -54,7 +56,7 @@ static int glyph(const unsigned char** text) {
   return 0x46;
 }
 
-static void text(const TradeScreen* screen, const char* string, int x, int y, int edge, uint32_t color) {
+static void text(const TradeScreen* screen, const char* string, int x, int y, int edge) {
   const unsigned char* p = (const unsigned char*)string;
   while(*p) {
     int index = glyph(&p) - 0x10;
@@ -66,7 +68,7 @@ static void text(const TradeScreen* screen, const char* string, int x, int y, in
         const uint8_t* planes = bits + 0x100 * (row / 8) + 16 * (col / 8) + 2 * (row % 8);
         unsigned mask = 0x80 >> (col % 8);
         if(planes[1] & mask)
-          fill(screen, x + col, y + row - 2, 1, 1, planes[0] & mask ? color : PANEL_DARK);
+          fill(screen, x + col, y + row - 2, 1, 1, planes[0] & mask ? DIALOGUE_OUTLINE : DIALOGUE_WHITE);
       }
     }
     x += width;
@@ -84,8 +86,8 @@ static void inventory(const TradeScreen* screen, const TradeView* view, int pane
   const TradeUnit* unit = &view->roster[view->unit[pane]];
   bool active = view->pane == pane;
   fill(screen, x, 52, 106, 16, active ? PANEL_LIGHT : PANEL_BLUE);
-  text(screen, unit->name, x + 5, 53, x + 78, WHITE);
-  text(screen, "Uses", x + 81, 53, x + 106, MUTED);
+  text(screen, unit->name, x + 5, 53, x + 78);
+  text(screen, "Uses", x + 81, 53, x + 106);
   for(int slot = 0; slot < TRADE_SLOTS; slot++) {
     int y = 70 + slot * 15;
     bool held = view->heldPane == pane && view->heldSlot == slot;
@@ -96,16 +98,16 @@ static void inventory(const TradeScreen* screen, const TradeView* view, int pane
     unsigned copy = slot < unit->count ? unit->copies[slot] : 0;
     if(copy) {
       const TradeItem* item = &view->items[copy];
-      text(screen, item->name, x + 11, y, x + 78, held ? GOLD : WHITE);
-      if(unit->equipped & (0x80 >> slot)) text(screen, "E", x + 80, y, x + 85, GOLD);
+      text(screen, item->name, x + 11, y, x + 78);
+      if(unit->equipped & (0x80 >> slot)) text(screen, "E", x + 80, y, x + 85);
       char uses[4];
       snprintf(uses, sizeof uses, "%u", item->uses);
-      text(screen, uses, x + 89, y, x + 106, WHITE);
+      text(screen, uses, x + 89, y, x + 106);
     } else if(slot == unit->count) {
       if(view->heldPane >= 0 && view->heldPane != pane)
-        text(screen, "Empty slot", x + 11, y, x + 78, MUTED);
+        text(screen, "Empty slot", x + 11, y, x + 78);
       else if(!slot)
-        text(screen, "No items", x + 11, y, x + 78, MUTED);
+        text(screen, "No items", x + 11, y, x + 78);
     }
   }
 }
@@ -120,17 +122,17 @@ void trade_draw(const TradeView* view, const uint8_t* rom, uint32_t* pixels, int
   fill(&screen, 15, 29, 226, 166, GOLD);
   fill(&screen, 17, 31, 222, 162, PANEL_DARK);
   fill(&screen, 19, 33, 218, 17, PANEL_BLUE);
-  text(&screen, "Trade", 25, 34, 108, WHITE);
+  text(&screen, "Trade", 25, 34, 108);
   inventory(&screen, view, 0, 19);
   inventory(&screen, view, 1, 131);
   fill(&screen, 19, 176, 218, 1, GOLD_DARK);
-  if(view->error) text(&screen, "Cannot trade those items.", 25, 179, 231, GOLD);
+  if(view->error) text(&screen, "Cannot trade those items.", 25, 179, 231);
   else if(view->heldPane >= 0) {
-    text(&screen, "A: Confirm", 25, 179, 111, WHITE);
-    text(&screen, "B: Cancel", 112, 179, 231, WHITE);
+    text(&screen, "A: Confirm", 25, 179, 111);
+    text(&screen, "B: Cancel", 112, 179, 231);
   } else {
-    text(&screen, "A: Select", 25, 179, 86, WHITE);
-    text(&screen, "B: Back", 87, 179, 146, WHITE);
-    if(view->count > 2) text(&screen, "L or R: Change ally", 147, 179, 236, WHITE);
+    text(&screen, "A: Select", 25, 179, 86);
+    text(&screen, "B: Back", 87, 179, 146);
+    if(view->count > 2) text(&screen, "L or R: Change ally", 147, 179, 236);
   }
 }

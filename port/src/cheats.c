@@ -13,6 +13,9 @@
 #include <string.h>
 #include "cheats.h"
 
+// Global Gold shares the ROM patch's saved event-flag bytes.
+enum { GOLD_LOW = 0x52AE, GOLD_HIGH = 0x52B0, GLOBAL_GOLD = 0x52B2 };
+
 static uint32_t w16(const uint8_t* r, uint32_t a) { return r[a] | r[a + 1] << 8; }
 
 // RAM offset of a 24-bit pointer in banks $7E/$7F, or 0 if it isn't one
@@ -70,7 +73,8 @@ static int unit_info(const uint8_t* r, const uint8_t* rom, int romLen, uint32_t 
   uint32_t o = ram_ptr(r, h + 1), d = ram_ptr(r, h + 4);
   u->handle = h;
   u->hp = r[o + 0x0D]; u->maxHp = r[d];
-  u->level = r[d + 9]; u->exp = r[d + 0x0D]; u->gold = w16(r, d + 0x0B);
+  u->level = r[d + 9]; u->exp = r[d + 0x0D];
+  u->gold = (r[GLOBAL_GOLD] & 1) ? w16(r, GOLD_LOW) + (w16(r, GOLD_HIGH) << 16) : w16(r, d + 0x0B);
   // name through the record in ROM (types 0 and 2; children use their own record layout)
   uint32_t rp = (uint32_t)((r[h + 9] & 0x3F) << 16 | w16(r, h + 7));
   if(r[h + 9] >= 0x80 && r[h + 9] < 0xC0 && rp + 4 < (uint32_t)romLen && r[h] != 1)
@@ -104,7 +108,13 @@ static void apply_one(uint8_t* r, uint32_t h, int what) {
   if(!o || !d) return;
   switch(what) {
     case CHEAT_HEAL: r[o + 0x0D] = r[d]; break;
-    case CHEAT_GOLD: r[d + 0x0B] = 50000 & 0xff; r[d + 0x0C] = 50000 >> 8; break;
+    case CHEAT_GOLD: {
+      uint32_t balance = (r[GLOBAL_GOLD] & 1) ? GOLD_LOW : d + 0x0B;
+      r[balance] = 50000 & 0xff;
+      r[balance + 1] = 50000 >> 8;
+      if(r[GLOBAL_GOLD] & 1) r[GOLD_HIGH] = r[GOLD_HIGH + 1] = 0;
+      break;
+    }
     case CHEAT_EXP: if(r[d + 0x0D] < 99) r[d + 0x0D] = 99; break;
   }
 }
