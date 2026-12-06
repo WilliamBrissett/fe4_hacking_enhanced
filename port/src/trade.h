@@ -27,10 +27,11 @@ typedef struct {
 } TradeItem;
 
 typedef struct {
-  bool open;
+  bool open, error;
   uint16_t actor;
   int count, unit[2], slot[2], pane, heldPane, heldSlot;
-  uint16_t input;
+  unsigned previous, swallow, direction;
+  int repeat;
   TradeUnit roster[TRADE_UNITS];
   TradeItem items[256];
 } TradeView;
@@ -38,7 +39,8 @@ typedef struct {
 TradeHooks trade_hooks(const uint8_t* rom, int len);
 bool trade_hook_at(const TradeHooks* hooks, uint32_t pc);
 void trade_prepare(const TradeHooks* hooks, uint32_t pc, uint8_t* ram);
-void trade_read(TradeView* view, const uint8_t* ram, const uint8_t* rom, int len, int labels);
-bool trade_submit(const TradeView* view, uint8_t* ram, int side, int slot);
+unsigned trade_buttons(TradeView* view, uint8_t* ram, unsigned buttons);
+void trade_frame(TradeView* view, uint8_t* ram, const uint8_t* rom, int len, int labels);
+void trade_draw(const TradeView* view, const uint8_t* rom, uint32_t* pixels, int stride, int scale);
 
 #endif

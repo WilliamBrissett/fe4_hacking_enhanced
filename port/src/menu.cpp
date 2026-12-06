@@ -491,110 +491,6 @@ static void campaign_menu(const MenuState* st) {
   ImGui::PopStyleVar(3);
 }
 
-static int trade_last_slot(const TradeUnit& unit) {
-  return ImMin((int)unit.count, TRADE_SLOTS - 1);
-}
-
-static int trade_choose_item(MenuState* st, int side, int slot) {
-  TradeView& trade = st->trade;
-  const TradeUnit& unit = trade.roster[trade.unit[side]];
-  trade.pane = side;
-  trade.slot[side] = slot;
-  if(trade.heldPane == side) {
-    trade.heldPane = -1;
-    return 0;
-  }
-  if(trade.heldPane >= 0) {
-    st->tradeSide = side;
-    st->tradeSlot = slot;
-    return MA_TRADE_ITEM;
-  }
-  if(slot < unit.count && unit.copies[slot]) {
-    trade.heldPane = side;
-    trade.heldSlot = slot;
-    trade.pane = 1 - side;
-  }
-  return 0;
-}
-
-static int trade_window(MenuState* st) {
-  TradeView& trade = st->trade;
-  if(trade.count < 2) return MA_TRADE_CLOSE;
-  int act = 0;
-  if(trade.input & 1) {  // B
-    if(trade.heldPane < 0) return MA_TRADE_CLOSE;
-    trade.heldPane = -1;
-  }
-  if(trade.input & (1 << 6)) trade.pane = 0;
-  if(trade.input & (1 << 7)) trade.pane = 1;
-  int side = trade.pane;
-  bool choosingUnit = trade.count > 2 && trade.heldPane != 1;
-  if(choosingUnit && (trade.input & ((1 << 10) | (1 << 11)))) {
-    int direction = (trade.input & (1 << 10)) ? -1 : 1;
-    trade.unit[1] = 1 + (trade.unit[1] - 1 + direction + trade.count - 1) % (trade.count - 1);
-    trade.slot[1] = 0;
-  }
-  int move = (trade.input & (1 << 5) ? 1 : 0) - (trade.input & (1 << 4) ? 1 : 0);
-  trade.slot[side] = ImClamp(trade.slot[side] + move, 0, trade_last_slot(trade.roster[trade.unit[side]]));
-  if(trade.input & (1 << 8)) act |= trade_choose_item(st, side, trade.slot[side]);
-
-  ImGuiViewport* viewport = ImGui::GetMainViewport();
-  ImGui::SetNextWindowPos(viewport->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-  ImGui::SetNextWindowSize(ImVec2(ImMin(viewport->Size.x - 12, baseFont * 35), 0));
-  bool stillOpen = true;
-  if(ImGui::Begin("Trade items", &stillOpen, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings)) {
-    if(ImGui::BeginTable("inventories", 2, ImGuiTableFlags_SizingStretchSame | ImGuiTableFlags_BordersInnerV)) {
-      for(int pane = 0; pane < 2; pane++) {
-        ImGui::TableNextColumn();
-        ImGui::PushID(pane);
-        const TradeUnit& unit = trade.roster[trade.unit[pane]];
-        ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x);
-        if(pane == 0 || trade.count == 2) ImGui::TextUnformatted(unit.name);
-        else {
-          ImGui::BeginDisabled(trade.heldPane == 1);
-          if(ImGui::BeginCombo("##unit", unit.name)) {
-            for(int i = 1; i < trade.count; i++) {
-              ImGui::PushID(i);
-              if(ImGui::Selectable(trade.roster[i].name, i == trade.unit[pane])) {
-                trade.unit[pane] = i;
-                trade.pane = pane;
-                trade.slot[pane] = 0;
-              }
-              ImGui::PopID();
-            }
-            ImGui::EndCombo();
-          }
-          ImGui::EndDisabled();
-        }
-        for(int slot = 0; slot <= trade_last_slot(unit); slot++) {
-          ImGui::PushID(slot);
-          int copy = slot < unit.count ? unit.copies[slot] : 0;
-          bool held = trade.heldPane == pane && trade.heldSlot == slot;
-          char label[64];
-          if(copy) {
-            const TradeItem& item = trade.items[copy];
-            bool equipped = unit.equipped & (0x80 >> slot);
-            snprintf(label, sizeof label, "%s%s  (%u)%s", held ? "> " : "", item.name, item.uses, equipped ? "  [E]" : "");
-          } else snprintf(label, sizeof label, "%s", slot == unit.count ? "Empty slot" : "Unavailable");
-          ImGui::BeginDisabled(!copy && (trade.heldPane < 0 || slot < unit.count));
-          if(ImGui::Selectable(label, held || (trade.pane == pane && trade.slot[pane] == slot)))
-            act |= trade_choose_item(st, pane, slot);
-          ImGui::EndDisabled();
-          ImGui::PopID();
-        }
-        ImGui::PopID();
-      }
-      ImGui::EndTable();
-    }
-    ImGui::Separator();
-    ImGui::TextWrapped(trade.heldPane >= 0 ? "Select an item to swap, or an empty slot to give." : "Select an item to give or swap.");
-    ImGui::TextDisabled(trade.count > 2 ? "L / R  Change ally     A  Select     B  Back" : "A  Select     B  Back");
-  }
-  ImGui::End();
-  if(!stillOpen) act |= MA_TRADE_CLOSE;
-  return act;
-}
-
 extern "C" int menu_frame(MenuState* st) {
   int act = 0;
   ImGui_ImplSDLRenderer2_NewFrame();
@@ -904,7 +800,6 @@ extern "C" int menu_frame(MenuState* st) {
     ImGui::End();
   }
   if(st->campaignChoice >= 2 && !visible) campaign_menu(st);
-  if(st->trade.open && !visible) act |= trade_window(st);
   ImGui::Render();
   return act;
 }

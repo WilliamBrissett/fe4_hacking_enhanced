@@ -40,6 +40,7 @@
 #include "music.h"
 #include "music_game.h"
 #include "phase_skip.h"
+#include "trade.h"
 #include "fe4music_patch.h"
 
 #define PORT_VERSION "1.1"
@@ -750,6 +751,8 @@ int main(int argc, char** argv) {
 
   // ---- window ----
   static uint32_t wideBuf[FE4WIDE_W * 239];
+  static uint32_t wideTrade[FE4WIDE_W * 224];
+  const uint32_t* widePicture = wideBuf;
   int wideOn = cfg.widescreen;
   if(wideOn) fe4wide_attach(snes, wideBuf);
   int ww = video_window_width(wideOn, cfg.aspect43, cfg.scale), wh = 224 * cfg.scale;
@@ -794,7 +797,8 @@ int main(int argc, char** argv) {
   FILE* wav = NULL; uint32_t wavBytes = 0;
   if(wavArg && (wav = fopen(wavArg, "wb"))) { uint8_t hdr[44] = { 0 }; fwrite(hdr, 1, 44, wav); }
   vpad_init(); pad_open_all();
-  static uint8_t px[512 * 480 * 4];
+  static uint32_t px[512 * 480];
+  uint32_t* picture = px + 16 * 512;
   int running = 1, paused = 0, turboHeld = 0, turboToggle = 0, speed = 1, slot = 1, frame = frame0;
   uint8_t* loopState = NULL; int loopLen = 0;
   if(turboUntil && stateCache) { // a state saved at turboUntil by an earlier preview (4-byte frame + state)
@@ -824,7 +828,7 @@ int main(int argc, char** argv) {
   snprintf(romInfo, sizeof romInfo, "SHA-1 %s%s", romSha, strcmp(romSha, NAGA_SHA1) ? " (not the Project Naga 1.0 image)" : " (Project Naga 1.0)");
   ms.romInfo = romInfo;
   ms.testPlay = testPlay; ms.modsApplied = modsApplied;
-  uint16_t tradeLastButtons = 0, tradeSwallow = 0;
+  TradeView trade = {0};
   int restartAfter = 0;
   char randoName[200] = "";
   if(modsApplied) { char t[64]; snprintf(t, sizeof t, "%d mod%s in use", modsApplied, modsApplied > 1 ? "s" : ""); menu_notify(t); }
@@ -866,7 +870,7 @@ int main(int argc, char** argv) {
             for(int i = 0; i < 12; i++) if(cfg.keys[i] == SDLK_RETURN) keyState &= ~(1 << i);
           }
           if(k == SDLK_F5) { char t[64]; snprintf(t, sizeof t, state_io(snes, slot, 1) ? "Saved state %d" : "Couldn't save state %d", slot); menu_notify(t); }
-          if(k == SDLK_F7) { char t[64]; loveResync = 1; growth_vram_forget(); snprintf(t, sizeof t, state_io(snes, slot, 0) ? "Loaded state %d" : "No state in slot %d", slot); menu_notify(t); }
+          if(k == SDLK_F7) { char t[64]; trade.open = false; loveResync = 1; growth_vram_forget(); snprintf(t, sizeof t, state_io(snes, slot, 0) ? "Loaded state %d" : "No state in slot %d", slot); menu_notify(t); }
           if(k == SDLK_F6 || k == SDLK_F8) { slot = (slot + (k == SDLK_F8 ? 1 : 8)) % 10; if(!slot && k == SDLK_F8) slot = 1; if(!slot) slot = 9; char t[64]; snprintf(t, sizeof t, "State slot %d", slot); menu_notify(t); }
           if(k == SDLK_PAUSE || k == SDLK_p) { paused = !paused; menu_notify(paused ? "Paused" : "Resumed"); }
           if(k == SDLK_F3) { turboToggle = !turboToggle; char t[64]; snprintf(t, sizeof t, "Fast-forward x%d", cfg.turbo); menu_notify(turboToggle ? t : "Normal speed"); }
@@ -899,7 +903,7 @@ int main(int argc, char** argv) {
       if(a != lastA && speedLog) printf("frame %d: auto speed %d (text %d battle %d phase %d)\n", frame, a, textRecent > 0, inBattle, otherPhase);
       lastA = a;
     }
-    if(phase_skip_active()) wantSpeed = 1;
+    if(phase_skip_active() || trade.open) wantSpeed = 1;
     if(wantSpeed != speed) { speed = wantSpeed; snes_setApuScale(snes, 1.0 / speed); }
     int toRun = 0;
     int turbo = turboUntil && frame < turboUntil;
@@ -912,11 +916,13 @@ int main(int argc, char** argv) {
       while(frame + n < turboUntil && (double)(SDL_GetPerformanceCounter() - t0) / freq < 0.03) {
         snes->ppu->skipRender = (n % 8) != 7;
         uint16_t m = movieArg ? movie_mask(frame + n) : 0;
+        if(tradeHooks.labels >= 0) m = trade_buttons(&trade, snes->ram, m);
         for(int b = 0; b < 12; b++) snes_setButtonState(snes, 1, b, (m >> b) & 1);
         frzFrame = frame + n;
         campaign_begin_frame(snes->ram, campaignSupported);
         if(tradeHooks.labels >= 0) snes->ram[TRADE_HOST] = TRADE_HOST_VERSION;
         if(recompiled) rc_runFrame(snes); else snes_runFrame(snes);
+        if(tradeHooks.labels >= 0) trade_frame(&trade, snes->ram, snes->cart->rom, romLen, tradeHooks.labels);
         n++;
       }
       frame += n; toRun = 0; due = 1;
@@ -929,21 +935,14 @@ int main(int argc, char** argv) {
         if(!loopAt) { free(loopState); loopState = NULL; }
       }
     }
-    if(loopAt && loopState && frame >= loopAt) { snes_loadState(snes, loopState, loopLen); phase_skip_reset(); frame = turboUntil; }
+    if(loopAt && loopState && frame >= loopAt) { snes_loadState(snes, loopState, loopLen); phase_skip_reset(); trade.open = false; frame = turboUntil; }
     if(paused || (menu_visible() && cfg.pauseInMenu)) toRun = 0;
     int ran = 0;
     uint64_t skipDeadline = now + freq / 60;
     while(ran < toRun && running) {
       uint16_t m = keyState | padNow;
       if(movieArg) m = movie_mask(frame);
-      uint16_t pressed = m & ~tradeLastButtons;
-      tradeLastButtons = m;
-      tradeSwallow &= m;
-      if(ms.trade.open) {
-        ms.trade.input |= pressed;
-        tradeSwallow = m;
-      }
-      m &= ~tradeSwallow;
+      if(tradeHooks.labels >= 0) m = trade_buttons(&trade, snes->ram, m);
       bool wasActive = phase_skip_active();
       unsigned gameButtons = phase_skip_input(snes->ram, m, lastPadMask);
       if(wasActive != phase_skip_active()) {
@@ -966,14 +965,7 @@ int main(int argc, char** argv) {
       if(recompiled) rc_runFrame(snes); else snes_runFrame(snes);
       frame++; ran++;
       phase_skip_frame(snes->ram);
-      if(tradeHooks.labels >= 0 && (snes->ram[TRADE_OPEN] || snes->ram[TRADE_OPEN + 1])) {
-        ms.trade.actor = snes->ram[TRADE_OPEN] | snes->ram[TRADE_OPEN + 1] << 8;
-        snes->ram[TRADE_OPEN] = snes->ram[TRADE_OPEN + 1] = 0;
-        ms.trade.open = false;
-        trade_read(&ms.trade, snes->ram, snes->cart->rom, romLen, tradeHooks.labels);
-        ms.trade.open = ms.trade.count >= 2;
-        tradeSwallow = tradeLastButtons;
-      }
+      if(tradeHooks.labels >= 0) trade_frame(&trade, snes->ram, snes->cart->rom, romLen, tradeHooks.labels);
       { const uint8_t* r = snes->ram;
         uint32_t tp = r[0x186A] | r[0x186B] << 8 | r[0x186C] << 16;
         if(tp != lastTextPtr) { lastTextPtr = tp; textRecent = 12; } else if(textRecent) textRecent--;
@@ -1014,14 +1006,23 @@ int main(int argc, char** argv) {
       }
     }
     if(ran || fast) {
-      snes_setPixels(snes, px);
-      SDL_UpdateTexture(tex, NULL, px + 16 * 2048, 2048);
-      if(wideOn) SDL_UpdateTexture(wtex, NULL, wideBuf, FE4WIDE_W * 4);
+      snes_setPixels(snes, (uint8_t*)px);
+      trade_draw(&trade, snes->cart->rom, picture, 512, 2);
+      SDL_UpdateTexture(tex, NULL, picture, 512 * sizeof *picture);
+      if(wideOn) {
+        widePicture = wideBuf;
+        if(trade.open) {
+          memcpy(wideTrade, wideBuf, sizeof wideTrade);
+          trade_draw(&trade, snes->cart->rom, wideTrade, FE4WIDE_W, 1);
+          widePicture = wideTrade;
+        }
+        SDL_UpdateTexture(wtex, NULL, widePicture, FE4WIDE_W * sizeof *widePicture);
+      }
       if(shotDir && shotEvery && frame % shotEvery < ran) { // debug: periodic screenshots
         char p[1200]; snprintf(p, sizeof p, "%s/s%06d.bmp", shotDir, frame);
         SDL_Surface* sf = SDL_CreateRGBSurfaceWithFormat(0, 256, 224, 32, SDL_PIXELFORMAT_ARGB8888);
         for(int y = 0; y < 224; y++) for(int x = 0; x < 256; x++)
-          ((uint32_t*)sf->pixels)[y * (sf->pitch / 4) + x] = ((uint32_t*)px)[(16 + y * 2) * 512 + x * 2] | 0xff000000;
+          ((uint32_t*)sf->pixels)[y * (sf->pitch / 4) + x] = picture[y * 2 * 512 + x * 2] | 0xff000000;
         SDL_SaveBMP(sf, p); SDL_FreeSurface(sf);
       }
     }
@@ -1088,21 +1089,8 @@ int main(int argc, char** argv) {
       ms.musicTracks = music_count(); ms.musicNow = music_playing(); ms.musicReq = music_last_request();
       ms.musicNowFile = music_file(ms.musicNow); ms.musicReqFile = music_file(ms.musicReq);
       ms.campaignChoice = campaignSupported && campaign_title_step(snes->ram) ? snes->ram[CAMPAIGN_CHOOSER] : 0;
-      if(ms.trade.open) {
-        trade_read(&ms.trade, snes->ram, snes->cart->rom, romLen, tradeHooks.labels);
-        if(ms.trade.count < 2) ms.trade.open = false;
-      }
-      if(tradeHooks.labels >= 0 && snes->ram[TRADE_REQUEST] >= 2) {
-        if(snes->ram[TRADE_REQUEST] == 3) menu_notify("Couldn't trade those items");
-        snes->ram[TRADE_REQUEST] = 0;
-      }
       int act = menu_frame(&ms);
-      if(act & MA_TRADE_ITEM) {
-        if(trade_submit(&ms.trade, snes->ram, ms.tradeSide, ms.tradeSlot)) ms.trade.heldPane = -1;
-        else menu_notify("Couldn't trade those items");
-      }
-      if(act & (MA_TRADE_CLOSE | MA_LOAD_STATE | MA_RESET)) ms.trade.open = false;
-      ms.trade.input = 0;
+      if(act & (MA_LOAD_STATE | MA_RESET)) trade.open = false;
       if(act & MA_SAVE_STATE) { char t[64]; snprintf(t, sizeof t, state_io(snes, slot, 1) ? "Saved state %d" : "Couldn't save state %d", slot); menu_notify(t); }
       if(act & (MA_LOAD_STATE | MA_RESET)) growth_vram_forget();
       if(act & MA_LOAD_STATE) { char t[64]; loveResync = 1; snprintf(t, sizeof t, state_io(snes, slot, 0) ? "Loaded state %d" : "No state in slot %d", slot); menu_notify(t); }
@@ -1162,14 +1150,13 @@ int main(int argc, char** argv) {
   if(shotArg && wideOn) {
     SDL_Surface* s = SDL_CreateRGBSurfaceWithFormat(0, FE4WIDE_W, 224, 32, SDL_PIXELFORMAT_ARGB8888);
     for(int y = 0; y < 224; y++) for(int x = 0; x < FE4WIDE_W; x++)
-      ((uint32_t*)s->pixels)[y * (s->pitch / 4) + x] = wideBuf[y * FE4WIDE_W + x] | 0xff000000;
+      ((uint32_t*)s->pixels)[y * (s->pitch / 4) + x] = widePicture[y * FE4WIDE_W + x] | 0xff000000;
     SDL_SaveBMP(s, shotArg); SDL_FreeSurface(s); shotArg = NULL;
   }
   if(shotArg) {
-    snes_setPixels(snes, px);
     SDL_Surface* s = SDL_CreateRGBSurfaceWithFormat(0, 256, 224, 32, SDL_PIXELFORMAT_ARGB8888);
     for(int y = 0; y < 224; y++) for(int x = 0; x < 256; x++)
-      ((uint32_t*)s->pixels)[y * (s->pitch / 4) + x] = ((uint32_t*)px)[(16 + y * 2) * 512 + x * 2] | 0xff000000;
+      ((uint32_t*)s->pixels)[y * (s->pitch / 4) + x] = picture[y * 2 * 512 + x * 2] | 0xff000000;
     SDL_SaveBMP(s, shotArg); SDL_FreeSurface(s);
   }
   if(wav) { // finish the RIFF header: 48 kHz stereo 16-bit

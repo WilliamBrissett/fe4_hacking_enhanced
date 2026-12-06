@@ -32,7 +32,7 @@ BG3_COLOR_MATH = 0x0004
 
 
 def mode_pictures():
-    """Build two BG3 maps that share a set of opaque menu tiles."""
+    """Build the campaign and modifier BG3 maps with shared tiles."""
     tiles = {}
     maps = []
 
@@ -57,14 +57,13 @@ def mode_pictures():
 
         if second:
             write_text(pixels, 'Gameplay modifiers', 87, 35, 3)
-            write_text(pixels, 'Pawn Shop', 55, 60, 2 if alternate else 3)
-            write_text(pixels, 'Buy and sell at the Pawn Shop', 55, 75)
-            write_text(pixels, 'to exchange equipment.', 55, 88)
-            write_text(pixels, 'Free Trading', 55, 106, 3 if alternate else 2)
-            write_text(pixels, 'Replaces the Pawn Shop.', 55, 121)
-            write_text(pixels, 'Give or swap equipment for free.', 55, 134)
-            write_text(pixels, 'Trade beside an ally or at base.', 55, 147)
-            write_text(pixels, 'Requires the updated PC port.', 55, 160)
+            write_text(pixels, 'Pawn Shop', 55, 60)
+            write_text(pixels, 'No' if alternate else 'Yes', 187 if alternate else 184, 60, 3)
+            # Left and right chevrons delimit the value. Leave the rest of the
+            # box empty so additional modifiers can share this screen.
+            for dy, dx in enumerate((3, 2, 1, 0, 1, 2, 3)):
+                pixels[61 + dy][171 + dx] = 3
+                pixels[61 + dy][207 - dx] = 3
         else:
             write_text(pixels, 'Select a game mode', 84, 35, 3)
             write_text(pixels, 'Classic Mode', 55, 60, 2 if alternate else 3)
@@ -76,7 +75,7 @@ def mode_pictures():
             write_text(pixels, 'Valkyrie fully heals and cures', 55, 147)
             write_text(pixels, 'every ally on the map.', 55, 160)
         write_text(pixels, 'A / Start: Confirm    B: Back', 68, 184)
-        cursor_y = 106 if alternate else 60
+        cursor_y = 106 if alternate and not second else 60
         for dy, width in enumerate((1, 2, 3, 4, 5, 4, 3, 2, 1)):
             pixels[cursor_y + dy][45:45 + width] = bytes((3,)) * width
 
@@ -128,11 +127,23 @@ def campaign_menu(a, gfx, size, classic, casual, pawn, free):
     a.bne('far', 'cancel')
     a.bit('#', 0x1080)
     a.bne('far', 'confirm')
+    a.lda('long', trade.PAGE)
+    a.bit('#', 1)
+    a.bne('rel', 'modifier_input')
+    a.lda('dp', 0xE8)
     a.bit('#', 0x0800)
     a.bne('rel', 'first_option')
     a.bit('#', 0x0400)
     a.beq('rel', 'wait')
     a.lda('#', 0x11)
+    a.bra('rel', 'draw_option')
+    a.label('modifier_input')
+    a.lda('dp', 0xE8)
+    a.bit('#', 0x0300)  # Left or Right
+    a.beq('rel', 'wait')
+    a.lda('long', CHOOSER)
+    a.op('and', '#', 1)
+    a.op('eor', '#', 0x11)
     a.bra('rel', 'draw_option')
     a.label('first_option')
     a.lda('#', 0x10)

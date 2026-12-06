@@ -145,7 +145,7 @@ static unsigned unit_name_id(const uint8_t* ram, const uint8_t* rom, int len, un
   return address + 4 <= (unsigned)len ? word(rom, address + 2) : 0xffff;
 }
 
-void trade_read(TradeView* view, const uint8_t* ram, const uint8_t* rom, int len, int labels) {
+static void trade_read(TradeView* view, const uint8_t* ram, const uint8_t* rom, int len, int labels) {
   view->count = 0;
   unsigned list = player_roster(ram);
   if(labels < 0 || !list || !player_phase(ram)) return;
@@ -177,11 +177,13 @@ void trade_read(TradeView* view, const uint8_t* ram, const uint8_t* rom, int len
     view->unit[1] = 1;
     view->slot[0] = view->slot[1] = view->pane = 0;
     view->heldPane = -1;
+    view->direction = view->repeat = 0;
+    view->error = false;
   }
   if(view->unit[1] >= view->count) view->open = false;
 }
 
-bool trade_submit(const TradeView* view, uint8_t* ram, int side, int slot) {
+static bool trade_submit(const TradeView* view, uint8_t* ram, int side, int slot) {
   if(!player_phase(ram) || word(ram, TRADE_REQUEST) || view->heldPane < 0 || side == view->heldPane ||
      view->unit[0] >= view->count || view->unit[1] >= view->count) return false;
   TradeUnit source, target;
@@ -198,4 +200,120 @@ bool trade_submit(const TradeView* view, uint8_t* ram, int side, int slot) {
   put_word(ram, TARGET_SLOT, slot == target.count ? 0 : slot + 1);
   put_word(ram, TRADE_REQUEST, 1);
   return true;
+}
+
+enum {
+  PAD_B = 1 << 0, PAD_UP = 1 << 4, PAD_DOWN = 1 << 5, PAD_LEFT = 1 << 6,
+  PAD_RIGHT = 1 << 7, PAD_A = 1 << 8, PAD_L = 1 << 10, PAD_R = 1 << 11
+};
+
+static bool selectable(const TradeView* view, int pane, int slot) {
+  const TradeUnit* unit = &view->roster[view->unit[pane]];
+  if(slot < 0 || slot >= TRADE_SLOTS) return false;
+  if(slot < unit->count) return unit->copies[slot] != 0;
+  return slot == unit->count && view->heldPane >= 0 && view->heldPane != pane;
+}
+
+static int move_slot(const TradeView* view, int pane, int start, int step) {
+  for(int slot = start; slot >= 0 && slot < TRADE_SLOTS; slot += step) {
+    if(selectable(view, pane, slot)) return slot;
+  }
+  return -1;
+}
+
+static void focus_pane(TradeView* view, int pane) {
+  view->pane = pane;
+  if(!selectable(view, pane, view->slot[pane])) view->slot[pane] = move_slot(view, pane, 0, 1);
+}
+
+static void cancel_item(TradeView* view) {
+  int pane = view->heldPane;
+  view->heldPane = -1;
+  view->slot[pane] = view->heldSlot;
+  focus_pane(view, pane);
+}
+
+static void trade_navigate(TradeView* view, uint8_t* ram, unsigned pressed) {
+  if(word(ram, TRADE_REQUEST)) return;
+  if(pressed) view->error = false;
+  if(pressed & PAD_B) {
+    if(view->heldPane >= 0) cancel_item(view);
+    else view->open = false;
+    return;
+  }
+  // Lock the recipient while an item is picked up, so a shoulder press can't
+  // silently redirect the trade to a different ally.
+  if(view->count > 2 && view->heldPane < 0 && (pressed & (PAD_L | PAD_R))) {
+    int partners = view->count - 1;
+    int delta = pressed & PAD_L ? -1 : 1;
+    view->unit[1] = 1 + (view->unit[1] - 1 + delta + partners) % partners;
+    view->slot[1] = 0;
+    focus_pane(view, 1);
+    return;
+  }
+  if(pressed & PAD_LEFT) focus_pane(view, 0);
+  else if(pressed & PAD_RIGHT) focus_pane(view, 1);
+
+  int pane = view->pane, slot = view->slot[pane];
+  if(pressed & (PAD_UP | PAD_DOWN)) {
+    int dir = pressed & PAD_UP ? -1 : 1;
+    int next = move_slot(view, pane, slot + dir, dir);
+    if(next >= 0) view->slot[pane] = slot = next;
+  }
+  if(!(pressed & PAD_A) || !selectable(view, pane, slot)) return;
+  if(view->heldPane == pane) {
+    cancel_item(view);
+  } else if(view->heldPane >= 0) {
+    view->error = !trade_submit(view, ram, pane, slot);
+  } else {
+    view->heldPane = pane;
+    view->heldSlot = slot;
+    focus_pane(view, 1 - pane);
+  }
+}
+
+unsigned trade_buttons(TradeView* view, uint8_t* ram, unsigned buttons) {
+  view->swallow &= buttons;
+  unsigned pressed = buttons & ~view->previous & ~view->swallow;
+  view->previous = buttons;
+  if(!view->open) return buttons & ~view->swallow;
+
+  // Repeat the vertical direction at game speed. A/B and shoulders only
+  // react to a fresh press, including the A used to enter Trade.
+  unsigned direction = buttons & ~view->swallow & (PAD_UP | PAD_DOWN);
+  if(direction != view->direction) {
+    view->direction = direction;
+    view->repeat = 16;
+  } else if(direction && --view->repeat == 0) {
+    pressed |= direction;
+    view->repeat = 5;
+  }
+  trade_navigate(view, ram, pressed);
+  if(!view->open) view->swallow = buttons;
+  return 0;
+}
+
+void trade_frame(TradeView* view, uint8_t* ram, const uint8_t* rom, int len, int labels) {
+  unsigned actor = word(ram, TRADE_OPEN);
+  if(actor) {
+    view->actor = actor;
+    put_word(ram, TRADE_OPEN, 0);
+    view->open = false;
+    trade_read(view, ram, rom, len, labels);
+    view->open = view->count >= 2;
+    view->swallow = view->previous;
+  } else if(view->open) {
+    trade_read(view, ram, rom, len, labels);
+    if(view->count < 2) {
+      view->open = false;
+      view->swallow = view->previous;
+    }
+  }
+  unsigned result = word(ram, TRADE_REQUEST);
+  if(result >= 2) {
+    put_word(ram, TRADE_REQUEST, 0);
+    if(result == 2) view->heldPane = -1;
+    view->error = result != 2;
+  }
+  if(view->open) focus_pane(view, view->pane);
 }

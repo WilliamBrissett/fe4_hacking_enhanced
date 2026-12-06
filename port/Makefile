@@ -27,7 +27,7 @@ src/rc/rc_gen_h.inc: src/rc/rc_gen.h
 work/lockstep_jit: tools/lockstep.c $(RT) src/rc/rc_jit.c src/rc/rc_gen_h.inc $(CORE) $(HDRS) src/rc/rc_rt.h src/rc/rc_gen.h tools/movie.h
 	$(CC) $(CFLAGS) -DUSE_JIT $(RCINC) -I $(TCCL)/include -o $@ tools/lockstep.c $(RT) src/rc/rc_jit.c $(CORE) $(TCCL)/lib/libtcc.a -lm -ldl -lpthread
 
-APPSRC = src/main.c src/sha1.c src/fe4wide.c src/mods.c src/kit.c src/cheats.c src/rank.c src/love.c src/growth.c src/music.c src/music_game.c src/phase_skip.c src/trade.c $(RT) src/rc/rc_jit.c src/rc/recomp.c
+APPSRC = src/main.c src/sha1.c src/fe4wide.c src/mods.c src/kit.c src/cheats.c src/rank.c src/love.c src/growth.c src/music.c src/music_game.c src/phase_skip.c src/trade.c src/trade_screen.c $(RT) src/rc/rc_jit.c src/rc/recomp.c
 # ---- in-game menu (Dear ImGui, C++) ----
 IMGUI = ext/imgui
 IMSRC = $(IMGUI)/imgui.cpp $(IMGUI)/imgui_draw.cpp $(IMGUI)/imgui_tables.cpp $(IMGUI)/imgui_widgets.cpp \
@@ -35,7 +35,7 @@ IMSRC = $(IMGUI)/imgui.cpp $(IMGUI)/imgui_draw.cpp $(IMGUI)/imgui_tables.cpp $(I
 IMOBJ_L = $(patsubst %.cpp,work/obj/%.o,$(notdir $(IMSRC)))
 IMOBJ_W = $(patsubst %.cpp,win/obj/%.o,$(notdir $(IMSRC)))
 vpath %.cpp $(IMGUI) $(IMGUI)/backends src
-work/obj/%.o: %.cpp src/menu.h src/trade.h src/font_roboto.inc
+work/obj/%.o: %.cpp src/menu.h src/font_roboto.inc
 	@mkdir -p work/obj
 	g++ -O2 -I $(IMGUI) -I $(IMGUI)/backends -I src `sdl2-config --cflags` -c -o $@ $<
 
@@ -50,7 +50,7 @@ win/FE4.exe: $(APPSRC) src/rc/rc_gen_h.inc $(CORE) $(HDRS) src/rc/*.h tools/movi
 	mkdir -p win
 	$(WCC) -O2 -Wno-format $(RCINC) -I src -I $(TCCW) -I $(SDLW)/include/SDL2 -Dmain=SDL_main -o $@ $(APPSRC) $(CORE) $(IMOBJ_W) \
 	  -L $(SDLW)/lib -lmingw32 -lSDL2main -lSDL2 $(TCCW)/libtcc.dll -lcomdlg32 -limm32 -mwindows -static-libgcc -Wl,-Bstatic -lstdc++ -Wl,-Bdynamic
-win/obj/%.o: %.cpp src/menu.h src/trade.h src/font_roboto.inc
+win/obj/%.o: %.cpp src/menu.h src/font_roboto.inc
 	@mkdir -p win/obj
 	x86_64-w64-mingw32-g++ -O2 -I $(IMGUI) -I $(IMGUI)/backends -I src -I $(SDLW)/include/SDL2 -c -o $@ $<
 	cp $(SDLW)/bin/SDL2.dll $(TCCW)/libtcc.dll win/

@@ -180,13 +180,18 @@ In Casual, allies defeated in combat return after the chapter. Losing Sigurd
 or Seliph still ends the game. Casual Valkyrie fully heals and cures living
 allies anywhere on the map. Load Game resumes the campaign's saved mode.
 
-On the next New Game screen, Free Trading replaces the Pawn Shop for that
-campaign. During the player phase, move a unit next to an ally and select
-Trade from the unit's action menu. At the base castle, choose Visit town
-and then Trade when another ally is inside. Select an item and then an empty
-slot to give it, or select another item to swap. Trading costs no gold and
-leaves the unit's action available. Free Trading requires the updated PC
-port and the Li'l Nordion patch that includes the modifier.
+On the Gameplay modifiers screen, press Left or Right to toggle Pawn Shop.
+Yes keeps the Pawn Shop. No enables Free Trading for that campaign.
+During the player phase, move a unit next to an ally and choose Trade from
+the unit's action menu. At the base castle, choose Visit town and then
+Trade when another ally is inside.
+
+In Trade, use Left and Right to switch inventories and Up and Down to move
+between items. L and R change the ally before you select an item. Press A
+to pick up an item, then press A on an empty slot to give it or on another
+item to swap. B puts a selected item back or closes Trade. Trading costs
+no gold and leaves the unit's action available. Use the updated PC port
+with the Li'l Nordion patch that includes the modifier.
 
 Randomizer
 ----------

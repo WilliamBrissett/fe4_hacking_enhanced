@@ -1,4 +1,4 @@
-"""Free trading uses the game's inventory operations from the PC trade window."""
+"""Free trading uses the game's inventory operations from the in-game trade menu."""
 
 from fe4nordion_bugfixes import patch_bytes
 
