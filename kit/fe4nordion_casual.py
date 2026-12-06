@@ -1,6 +1,7 @@
 """Campaign mode, temporary defeats, and Casual Valkyrie for Li'l Nordion."""
 
 from asm65816 import Asm
+import fe4nordion_trade as trade
 from fe4nordion_bugfixes import patch_bytes
 from fe4names import render, to_tiles
 
@@ -23,7 +24,7 @@ DEPLOYMENT_BUFFER = 0x7E489B
 # Title BG3 uses word addresses $4800 (map) and $5000 (2bpp tiles).
 # The original title list lives in $7E:8388. Keep its buffer for B / Back.
 TITLE_MAP = 0x4800
-MODE_TILE = 0x200
+MODE_TILE = 0x180
 MODE_TILE_VRAM = 0x5000 + MODE_TILE * 8
 TITLE_PALETTE = 0x013A  # colors 1–3 of the title screen's unused BG3 palette 7
 COLOR_MATH = 0x9B  # CGADSUB shadow
@@ -42,7 +43,9 @@ def mode_pictures():
                 if pixel == 2:
                     pixels[y + dy][x + dx] = color
 
-    for casual in (False, True):
+    for option in range(4):
+        second = option >= 2
+        alternate = option % 2
         pixels = [bytearray(256) for _ in range(256)]
         left, right, top, bottom = 32, 235, 25, 204
         for y in range(top, bottom):
@@ -52,17 +55,28 @@ def mode_pictures():
         for y in (52, 176):
             pixels[y][left + 12:right - 12] = bytes((3,)) * (right - left - 24)
 
-        write_text(pixels, 'Select a game mode', 84, 35, 3)
-        write_text(pixels, 'Classic Mode', 55, 60, 2 if casual else 3)
-        write_text(pixels, 'Fallen allies stay defeated.', 55, 75)
-        write_text(pixels, 'Valkyrie can revive one ally.', 55, 88)
-        write_text(pixels, 'Casual Mode', 55, 106, 3 if casual else 2)
-        write_text(pixels, 'Fallen allies return next chapter.', 55, 121)
-        write_text(pixels, 'Losing Sigurd or Seliph ends the game.', 55, 134)
-        write_text(pixels, 'Valkyrie fully heals and cures', 55, 147)
-        write_text(pixels, 'every ally on the map.', 55, 160)
+        if second:
+            write_text(pixels, 'Gameplay modifiers', 87, 35, 3)
+            write_text(pixels, 'Pawn Shop', 55, 60, 2 if alternate else 3)
+            write_text(pixels, 'Buy and sell at the Pawn Shop', 55, 75)
+            write_text(pixels, 'to exchange equipment.', 55, 88)
+            write_text(pixels, 'Free Trading', 55, 106, 3 if alternate else 2)
+            write_text(pixels, 'Replaces the Pawn Shop.', 55, 121)
+            write_text(pixels, 'Give or swap equipment for free.', 55, 134)
+            write_text(pixels, 'Trade beside an ally or at base.', 55, 147)
+            write_text(pixels, 'Requires the updated PC port.', 55, 160)
+        else:
+            write_text(pixels, 'Select a game mode', 84, 35, 3)
+            write_text(pixels, 'Classic Mode', 55, 60, 2 if alternate else 3)
+            write_text(pixels, 'Fallen allies stay defeated.', 55, 75)
+            write_text(pixels, 'Valkyrie can revive one ally.', 55, 88)
+            write_text(pixels, 'Casual Mode', 55, 106, 3 if alternate else 2)
+            write_text(pixels, 'Fallen allies return next chapter.', 55, 121)
+            write_text(pixels, 'Losing Sigurd or Seliph ends the game.', 55, 134)
+            write_text(pixels, 'Valkyrie fully heals and cures', 55, 147)
+            write_text(pixels, 'every ally on the map.', 55, 160)
         write_text(pixels, 'A / Start: Confirm    B: Back', 68, 184)
-        cursor_y = 106 if casual else 60
+        cursor_y = 106 if alternate else 60
         for dy, width in enumerate((1, 2, 3, 4, 5, 4, 3, 2, 1)):
             pixels[cursor_y + dy][45:45 + width] = bytes((3,)) * width
 
@@ -97,85 +111,131 @@ def queue_title_graphic(a, source, size, target):
     a.jsl('long', 0x80A58C)
 
 
-def campaign_menu(a, gfx, size, classic, casual):
-    tile_chunk = (size // 32) * 16
+def campaign_menu(a, gfx, size, classic, casual, pawn, free):
+    chunks = (size + 2399) // 2400
     a.label('new_game')
     a.lda('long', CHOOSER)
-    a.bit('#', 0xFF)
-    a.beq('far', 'load_mode_tiles')
+    a.bit('#', 0xFF)  # distinguish the native menu from the legacy port overlay handshake
+    a.beq('far', 'first_upload')
     a.op('and', '#', 0xFF)
-    a.cmp('#', 1)
-    a.beq('far', 'load_more_tiles')
-    a.cmp('#', 4)
-    a.beq('rel', 'classic_cursor')
+    for chunk in range(1, chunks):
+        a.cmp('#', chunk)
+        a.beq('far', f'upload_{chunk}')
+    a.cmp('#', chunks)
+    a.beq('far', 'first_option')
     a.lda('dp', 0xE8)  # newly pressed SNES buttons
     a.bit('#', 0x8000)
     a.bne('far', 'cancel')
     a.bit('#', 0x1080)
     a.bne('far', 'confirm')
     a.bit('#', 0x0800)
-    a.bne('rel', 'classic_cursor')
+    a.bne('rel', 'first_option')
     a.bit('#', 0x0400)
     a.beq('rel', 'wait')
-    a.lda('long', CHOOSER)
-    a.op('and', '#', 0xFF)
-    a.cmp('#', 3)
-    a.beq('rel', 'wait')
-    a.lda('#', 3)
-    store_byte(a, CHOOSER)
-    queue_title_graphic(a, casual, 0x800, TITLE_MAP)
-    a.bra('far', 'wait')
-    a.label('classic_cursor')
-    a.lda('long', CHOOSER)
-    a.op('and', '#', 0xFF)
-    a.cmp('#', 2)
-    a.beq('rel', 'wait')
-    a.lda('#', 2)
-    store_byte(a, CHOOSER)
-    queue_title_graphic(a, classic, 0x800, TITLE_MAP)
+    a.lda('#', 0x11)
+    a.bra('rel', 'draw_option')
+    a.label('first_option')
+    a.lda('#', 0x10)
+    a.label('draw_option')
+    a.jsr('abs', 'draw_selection')
     a.label('wait')
-    a.jml('long', 0x91D898)  # return through an RTS in the title handler's bank
-    a.label('load_mode_tiles')
-    # Spread the tiles and the map over three frames to fit the vblank budget.
-    # Hide the stock list's subtractive window shading behind the new box.
+    a.jml('long', 0x91D898)
+
+    a.label('first_upload')
+    # Upload the tiles in batches to stay within the title vblank budget.
     a.lda('#', BG3_COLOR_MATH)
     a.trb('dp', COLOR_MATH)
     for i, color in enumerate((0x0465, 0x5FBF, 0x16DF)):
         a.lda('#', color)
         a.sta('abs', TITLE_PALETTE + i * 2)
-    a.lda('#', 1)
+    a.lda('#', 0)
+    store_byte(a, trade.PAGE)
+    for chunk in range(chunks):
+        a.label(f'upload_{chunk}')
+        a.lda('#', chunk + 1)
+        store_byte(a, CHOOSER)
+        offset = chunk * 2400
+        queue_title_graphic(a, gfx + offset, min(2400, size - offset), MODE_TILE_VRAM + offset // 2)
+        a.bra('far', 'wait')
+
+    a.label('draw_selection')
+    a.pha()
     store_byte(a, CHOOSER)
-    queue_title_graphic(a, gfx, tile_chunk, MODE_TILE_VRAM)
-    a.bra('far', 'wait')
-    a.label('load_more_tiles')
-    a.lda('#', 4)
-    store_byte(a, CHOOSER)
-    queue_title_graphic(a, gfx + tile_chunk, size - tile_chunk, MODE_TILE_VRAM + tile_chunk // 2)
-    a.bra('far', 'wait')
+    a.lda('long', trade.PAGE)
+    a.bit('#', 1)
+    a.bne('rel', 'draw_modifier')
+    a.pla()
+    a.bit('#', 1)
+    a.bne('rel', 'draw_casual')
+    queue_title_graphic(a, classic, 0x800, TITLE_MAP)
+    a.rts()
+    a.label('draw_casual')
+    queue_title_graphic(a, casual, 0x800, TITLE_MAP)
+    a.rts()
+    a.label('draw_modifier')
+    a.pla()
+    a.bit('#', 1)
+    a.bne('rel', 'draw_free')
+    queue_title_graphic(a, pawn, 0x800, TITLE_MAP)
+    a.rts()
+    a.label('draw_free')
+    queue_title_graphic(a, free, 0x800, TITLE_MAP)
+    a.rts()
+
     a.label('cancel')
+    a.lda('long', trade.PAGE)
+    a.bit('#', 1)
+    a.beq('rel', 'return_to_title')
+    a.lda('#', 0)
+    store_byte(a, trade.PAGE)
+    a.lda('long', MODE)
+    a.op('and', '#', 0x80)
+    for _ in range(7):
+        a.lsr()
+    a.op('ora', '#', 0x10)
+    a.bra('far', 'draw_option')
+    a.label('return_to_title')
     queue_title_graphic(a, 0x7E8388, 0x800, TITLE_MAP)
     a.jsr('abs', 'restore_title_colors')
     a.lda('#', 1)
     a.sta('abs', 0x0304)
-    a.lda('#', 0xFFFF)  # title list, with no save slot selected
+    a.lda('#', 0xFFFF)
     a.sta('abs', 0x1864)
     a.lda('#', 0)
     store_byte(a, CHOOSER)
     a.bra('far', 'wait')
+
     a.label('confirm')
+    a.lda('long', trade.PAGE)
+    a.bit('#', 1)
+    a.bne('rel', 'confirm_modifier')
     a.lda('long', CHOOSER)
-    a.op('and', '#', 0xFF)
-    a.cmp('#', 3)
-    a.bne('rel', 'start')
-    a.lda('#', 0x80)
-    a.bra('rel', 'set_mode')
-    a.label('start')
-    a.lda('#', 0)
-    a.label('set_mode')
+    a.op('and', '#', 1)
+    for _ in range(7):
+        a.asl()
     store_byte(a, MODE)
+    a.lda('#', 1)
+    store_byte(a, trade.PAGE)
+    a.bra('far', 'first_option')
+    a.label('confirm_modifier')
+    a.lda('long', CHOOSER)
+    a.op('and', '#', 1)
+    a.beq('rel', 'start')
+    a.lda('long', trade.HOST)
+    a.op('and', '#', 0xFF)
+    a.cmp('#', trade.HOST_VERSION)
+    a.beq('rel', 'enable_trade')
+    a.lda('#', 0x22)  # old executables cannot open the trade window
+    a.jsl('long', 0x808FAD)
+    a.bra('far', 'wait')
+    a.label('enable_trade')
+    a.lda('#', 1)
+    a.label('start')
+    store_byte(a, trade.TRADE_MODE)
     a.jsr('abs', 'restore_title_colors')
     a.lda('#', 0)
     store_byte(a, CHOOSER)
+    store_byte(a, trade.PAGE)
     clear_defeats(a)
     a.stz('abs', 0x185A)
     a.stz('abs', 0x1864)
@@ -495,7 +555,7 @@ def description_picture():
     return picture
 
 
-def apply(rom, far):
+def apply(rom, far, traded_names):
     description_slot = 138  # first unused Naga item-help slot, not an item ID
     picture = description_picture()
     # Naga loads the tile count as a word, including the pointer's low byte.
@@ -516,6 +576,8 @@ def apply(rom, far):
     campaign_menu(a, assets[0], len(tiles), *assets[1:])
     casualty_hooks(a)
     staff_hooks(a, description_slot)
+    trade.emit(a, trade.item_labels(rom, far, traded_names))
+    trade.action_hooks(a, *trade.action_label(rom, far))
     a.origin = far.alloc(len(a.assemble()))
     code = a.assemble()
     rom[a.origin:a.origin + len(code)] = code
@@ -525,6 +587,14 @@ def apply(rom, far):
         replacement = bytes((0x5C if jump else 0x22,)) + a.labels[label].to_bytes(3, 'little')
         patch_bytes(rom, address, expected, replacement.ljust(len(expected), b'\xEA'))
 
+    hook(0x809D57, '22 03 99 80', 'trade_frame')
+    hook(0x80B30D, '22 03 99 80', 'trade_frame')
+    hook(trade.ACTION_MENU, 'FA 22 BE F3 82', 'trade_action_add', jump=True)
+    hook(0x85E378, '22 F8 83 85', 'trade_action_input')
+    hook(trade.CASTLE_MENU, '22 46 EF 87', 'trade_castle_menu')
+    hook(trade.CASTLE_INPUT, '22 46 EF 87', 'trade_castle_input')
+    hook(0x8A988D, '22 54 93 87', 'trade_castle_draw')
+    hook(0x87EF57, 'BD 05 00 29 FF 00', 'castle_services')
     hook(0x91E6D8, '9C 5A 18 9C 64 18', 'new_game', jump=True)
     hook(0x84B944, '22 82 A9 84', 'record_defeat')
     hook(0x84B94A, '22 C8 B1 84', 'record_escape')

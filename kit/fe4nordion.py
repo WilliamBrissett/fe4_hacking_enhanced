@@ -606,7 +606,11 @@ def main():
     combat_procs.apply(rom, far)
     enemy_ai.apply(rom, far)
     magic_swords.apply(rom, far)
-    casual.apply(rom, far)
+    traded_names = {id_: names.current_name(rom, slot)
+                    for kind, id_, slot in names.rows_for(rom) if kind == 'item'}
+    traded_names.update((row['id'], row['name']) for row in slots if row['kind'] == 'item')
+    traded_names.update((item, label) for item, label, *_ in killer_weapons.WEAPONS)
+    casual.apply(rom, far, traded_names)
     lib.fix_checksum(rom)
     fe4hack.write_ips(bytes(copier) + source, bytes(copier) + rom, args.output)
     skill_count = sum(row['kind'] == 'skill' for row in mappings)

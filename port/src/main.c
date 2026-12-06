@@ -420,15 +420,22 @@ static int loveResync = 1;   // the game jumped (state loaded, reset): don't rep
 static int selectPressed; static uint16_t lastPadMask;   // Select presses between drawn frames
 
 static bool nativeMusic, phaseSkipSupported;
+static TradeHooks tradeHooks;
 
 static bool game_interpret(uint32_t pc) {
   return (nativeMusic && music_game_interpret(pc)) ||
-         (phaseSkipSupported && phase_skip_interpret(pc));
+         (phaseSkipSupported && phase_skip_interpret(pc)) || trade_hook_at(&tradeHooks, pc);
 }
 
 static void game_step(Cpu* cpu) {
   if(nativeMusic) music_game_step(cpu);
   if(phaseSkipSupported) phase_skip_step(cpu);
+  uint32_t pc = (uint32_t)cpu->k << 16 | cpu->pc;
+  if(trade_hook_at(&tradeHooks, pc) && !cpu->e && !cpu->mf && !cpu->xf &&
+     !cpu->intWanted && !cpu->resetWanted && !cpu->stopped && !cpu->waiting) {
+    Snes* snes = cpu->mem;
+    trade_prepare(&tradeHooks, pc, snes->ram);
+  }
 }
 
 static void request_music(Snes* snes, int song) {
@@ -722,6 +729,7 @@ int main(int argc, char** argv) {
   nativeMusic = music_game_supported(romData, romLen);
   phaseSkipSupported = phase_skip_supported(romData, romLen);
   bool campaignSupported = campaign_supported(romData, romLen);
+  tradeHooks = trade_hooks(romData, romLen);
   int legacyMusic = !nativeMusic && has_legacy_music_patch(romData, romLen);
   musicAvail = nativeMusic || legacyMusic;
   { char md[1100];
@@ -731,7 +739,7 @@ int main(int argc, char** argv) {
   music_set_enabled(cfg.customMusic);
   printf("custom music: %s, %d track(s) in the music folder\n",
          nativeMusic ? "native" : legacyMusic ? "legacy MSU-1" : "ROM sound code not recognised", music_count());
-  if(nativeMusic || phaseSkipSupported) { cpu_execHook = game_step; rc_forceInterpret = game_interpret; }
+  if(nativeMusic || phaseSkipSupported || tradeHooks.labels >= 0) { cpu_execHook = game_step; rc_forceInterpret = game_interpret; }
   if(legacyMusic) { snes_msuRead = music_read; snes_msuWrite = music_write; }
   set_rom_flags(NULL);
 
@@ -816,6 +824,7 @@ int main(int argc, char** argv) {
   snprintf(romInfo, sizeof romInfo, "SHA-1 %s%s", romSha, strcmp(romSha, NAGA_SHA1) ? " (not the Project Naga 1.0 image)" : " (Project Naga 1.0)");
   ms.romInfo = romInfo;
   ms.testPlay = testPlay; ms.modsApplied = modsApplied;
+  uint16_t tradeLastButtons = 0, tradeSwallow = 0;
   int restartAfter = 0;
   char randoName[200] = "";
   if(modsApplied) { char t[64]; snprintf(t, sizeof t, "%d mod%s in use", modsApplied, modsApplied > 1 ? "s" : ""); menu_notify(t); }
@@ -906,6 +915,7 @@ int main(int argc, char** argv) {
         for(int b = 0; b < 12; b++) snes_setButtonState(snes, 1, b, (m >> b) & 1);
         frzFrame = frame + n;
         campaign_begin_frame(snes->ram, campaignSupported);
+        if(tradeHooks.labels >= 0) snes->ram[TRADE_HOST] = TRADE_HOST_VERSION;
         if(recompiled) rc_runFrame(snes); else snes_runFrame(snes);
         n++;
       }
@@ -926,6 +936,14 @@ int main(int argc, char** argv) {
     while(ran < toRun && running) {
       uint16_t m = keyState | padNow;
       if(movieArg) m = movie_mask(frame);
+      uint16_t pressed = m & ~tradeLastButtons;
+      tradeLastButtons = m;
+      tradeSwallow &= m;
+      if(ms.trade.open) {
+        ms.trade.input |= pressed;
+        tradeSwallow = m;
+      }
+      m &= ~tradeSwallow;
       bool wasActive = phase_skip_active();
       unsigned gameButtons = phase_skip_input(snes->ram, m, lastPadMask);
       if(wasActive != phase_skip_active()) {
@@ -944,9 +962,18 @@ int main(int argc, char** argv) {
       snes->ppu->skipRender = skipping || ran != toRun - 1;
       if(skipping) snes->apu->dsp->sampleCount = 0;
       campaign_begin_frame(snes->ram, campaignSupported);
+      if(tradeHooks.labels >= 0) snes->ram[TRADE_HOST] = TRADE_HOST_VERSION;
       if(recompiled) rc_runFrame(snes); else snes_runFrame(snes);
       frame++; ran++;
       phase_skip_frame(snes->ram);
+      if(tradeHooks.labels >= 0 && (snes->ram[TRADE_OPEN] || snes->ram[TRADE_OPEN + 1])) {
+        ms.trade.actor = snes->ram[TRADE_OPEN] | snes->ram[TRADE_OPEN + 1] << 8;
+        snes->ram[TRADE_OPEN] = snes->ram[TRADE_OPEN + 1] = 0;
+        ms.trade.open = false;
+        trade_read(&ms.trade, snes->ram, snes->cart->rom, romLen, tradeHooks.labels);
+        ms.trade.open = ms.trade.count >= 2;
+        tradeSwallow = tradeLastButtons;
+      }
       { const uint8_t* r = snes->ram;
         uint32_t tp = r[0x186A] | r[0x186B] << 8 | r[0x186C] << 16;
         if(tp != lastTextPtr) { lastTextPtr = tp; textRecent = 12; } else if(textRecent) textRecent--;
@@ -1061,7 +1088,21 @@ int main(int argc, char** argv) {
       ms.musicTracks = music_count(); ms.musicNow = music_playing(); ms.musicReq = music_last_request();
       ms.musicNowFile = music_file(ms.musicNow); ms.musicReqFile = music_file(ms.musicReq);
       ms.campaignChoice = campaignSupported && campaign_title_step(snes->ram) ? snes->ram[CAMPAIGN_CHOOSER] : 0;
+      if(ms.trade.open) {
+        trade_read(&ms.trade, snes->ram, snes->cart->rom, romLen, tradeHooks.labels);
+        if(ms.trade.count < 2) ms.trade.open = false;
+      }
+      if(tradeHooks.labels >= 0 && snes->ram[TRADE_REQUEST] >= 2) {
+        if(snes->ram[TRADE_REQUEST] == 3) menu_notify("Couldn't trade those items");
+        snes->ram[TRADE_REQUEST] = 0;
+      }
       int act = menu_frame(&ms);
+      if(act & MA_TRADE_ITEM) {
+        if(trade_submit(&ms.trade, snes->ram, ms.tradeSide, ms.tradeSlot)) ms.trade.heldPane = -1;
+        else menu_notify("Couldn't trade those items");
+      }
+      if(act & (MA_TRADE_CLOSE | MA_LOAD_STATE | MA_RESET)) ms.trade.open = false;
+      ms.trade.input = 0;
       if(act & MA_SAVE_STATE) { char t[64]; snprintf(t, sizeof t, state_io(snes, slot, 1) ? "Saved state %d" : "Couldn't save state %d", slot); menu_notify(t); }
       if(act & (MA_LOAD_STATE | MA_RESET)) growth_vram_forget();
       if(act & MA_LOAD_STATE) { char t[64]; loveResync = 1; snprintf(t, sizeof t, state_io(snes, slot, 0) ? "Loaded state %d" : "No state in slot %d", slot); menu_notify(t); }

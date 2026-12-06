@@ -6,6 +6,7 @@
 #include "rank.h"
 #include "love.h"
 #include "growth.h"
+#include "trade.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -48,6 +49,8 @@ typedef struct MenuState {
   int* loveTracker; int* loveCorner; int* loveLayout; int* lovePopup; LoveInfo love;
   // growth rates on the status screen (Select)
   int* growthStatus; int growthShown; GrowthInfo growth;
+  TradeView trade;
+  int tradeSide, tradeSlot;           // pending transfer from the trade window
   int campaignChoice;                    // 2 = Classic highlighted, 3 = Casual highlighted
   int viewX, viewY, viewW, viewH, outW;  // where the game picture is (output pixels) and the output width
   int texW;                              // the picture's width in SNES pixels (256, or wider in widescreen)
@@ -64,7 +67,8 @@ enum {
   MA_CHEAT = 1 << 10,       // apply cheatWhat to the selected unit or (cheatAll) every unit of the army
   MA_MUSIC_RESCAN = 1 << 11, // look at the music folder again
   MA_MUSIC_FOLDER = 1 << 12, // open the music folder
-  MA_MUSIC_TOGGLE = 1 << 13  // custom music switched on or off
+  MA_MUSIC_TOGGLE = 1 << 13, // custom music switched on or off
+  MA_TRADE_ITEM = 1 << 14, MA_TRADE_CLOSE = 1 << 15
 };
 
 void menu_init(SDL_Window* win, SDL_Renderer* ren);
