@@ -9,7 +9,7 @@ from fe4names import render, to_tiles
 # by generation ID. The stock save codec already stores all 256 flags.
 MODE = 0x7E52B6
 DEFEATS = 0x7E52A7
-CHOOSER = 0x7E52B5  # cleared before the title handler enters the chronology
+CHOOSER = 0x7E52B5  # transient title graphics and selection state
 SELECTED = 0x056F
 ITEM = 0x0583
 VALKYRIE = 0x62
@@ -20,39 +20,148 @@ DEPLOYMENT_FACTION = 0x7E477B
 DEPLOYMENT_BUFFER = 0x7E489B
 
 
-def campaign_menu(a):
-    # The port advertises the display for this menu by setting $52B5 to 1.
-    # The game handles SNES input, including cancel, and owns the chosen mode.
+# Title BG3 uses word addresses $4800 (map) and $5000 (2bpp tiles).
+# The original title list lives in $7E:8388. Keep its buffer for B / Back.
+TITLE_MAP = 0x4800
+MODE_TILE = 0x200
+MODE_TILE_VRAM = 0x5000 + MODE_TILE * 8
+TITLE_PALETTE = 0x013A  # colors 1–3 of the title screen's unused BG3 palette 7
+COLOR_MATH = 0x9B  # CGADSUB shadow
+BG3_COLOR_MATH = 0x0004
+
+
+def mode_pictures():
+    """Build two BG3 maps that share a set of opaque menu tiles."""
+    tiles = {}
+    maps = []
+
+    def write_text(pixels, text, x, y, color=2):
+        rows, _ = render(text)
+        for dy, row in enumerate(rows[3:]):
+            for dx, pixel in enumerate(row):
+                if pixel == 2:
+                    pixels[y + dy][x + dx] = color
+
+    for casual in (False, True):
+        pixels = [bytearray(256) for _ in range(256)]
+        left, right, top, bottom = 32, 235, 25, 204
+        for y in range(top, bottom):
+            for x in range(left, right):
+                edge = min(x - left, right - x - 1, y - top, bottom - y - 1)
+                pixels[y][x] = 3 if edge in (0, 3) else 1
+        for y in (52, 176):
+            pixels[y][left + 12:right - 12] = bytes((3,)) * (right - left - 24)
+
+        write_text(pixels, 'Select a game mode', 84, 35, 3)
+        write_text(pixels, 'Classic Mode', 55, 60, 2 if casual else 3)
+        write_text(pixels, 'Fallen allies stay defeated.', 55, 75)
+        write_text(pixels, 'Valkyrie can revive one ally.', 55, 88)
+        write_text(pixels, 'Casual Mode', 55, 106, 3 if casual else 2)
+        write_text(pixels, 'Fallen allies return next chapter.', 55, 121)
+        write_text(pixels, 'Losing Sigurd or Seliph ends the game.', 55, 134)
+        write_text(pixels, 'Valkyrie fully heals and cures', 55, 147)
+        write_text(pixels, 'every ally on the map.', 55, 160)
+        write_text(pixels, 'A / Start: Confirm    B: Back', 68, 184)
+        cursor_y = 106 if casual else 60
+        for dy, width in enumerate((1, 2, 3, 4, 5, 4, 3, 2, 1)):
+            pixels[cursor_y + dy][45:45 + width] = bytes((3,)) * width
+
+        tilemap = bytearray()
+        for y in range(0, 256, 8):
+            for x in range(0, 256, 8):
+                rows = [row[x:x + 8] for row in pixels[y:y + 8]]
+                tile = bytes(to_tiles(rows + [bytes(8)] * 8, 1)[:16])
+                if any(tile):
+                    number = tiles.setdefault(tile, MODE_TILE + len(tiles))
+                    entry = 0x3C00 | number  # BG3 priority and palette 7
+                else:
+                    entry = 0x03FF  # native title menu's transparent tile
+                tilemap += entry.to_bytes(2, 'little')
+        maps.append(tilemap)
+    if MODE_TILE + len(tiles) >= 0x03FF:
+        raise ValueError('campaign menu tiles exceed the title BG3 tile space')
+    return b''.join(tiles), maps
+
+
+def queue_title_graphic(a, source, size, target):
+    a.lda('#', source & 0xFFFF)
+    a.sta('dp', 0x24)
+    a.sep('#8', 0x20)
+    a.lda('#', source >> 16)
+    a.sta('dp', 0x26)
+    a.rep('#8', 0x20)
+    a.lda('#', size)
+    a.sta('dp', 0)
+    a.lda('#', target)  # VRAM word address for VMADD
+    a.sta('dp', 2)
+    a.jsl('long', 0x80A58C)
+
+
+def campaign_menu(a, gfx, size, classic, casual):
+    tile_chunk = (size // 32) * 16
     a.label('new_game')
     a.lda('long', CHOOSER)
+    a.bit('#', 0xFF)
+    a.beq('far', 'load_mode_tiles')
     a.op('and', '#', 0xFF)
-    a.beq('rel', 'start')
     a.cmp('#', 1)
+    a.beq('far', 'load_more_tiles')
+    a.cmp('#', 4)
     a.beq('rel', 'classic_cursor')
-    a.lda('dp', 0xE8)  # newly pressed buttons, in SNES hardware bit order
+    a.lda('dp', 0xE8)  # newly pressed SNES buttons
     a.bit('#', 0x8000)
-    a.bne('rel', 'cancel')
+    a.bne('far', 'cancel')
     a.bit('#', 0x1080)
-    a.bne('rel', 'confirm')
+    a.bne('far', 'confirm')
     a.bit('#', 0x0800)
     a.bne('rel', 'classic_cursor')
     a.bit('#', 0x0400)
     a.beq('rel', 'wait')
+    a.lda('long', CHOOSER)
+    a.op('and', '#', 0xFF)
+    a.cmp('#', 3)
+    a.beq('rel', 'wait')
     a.lda('#', 3)
-    a.bra('rel', 'set_cursor')
-    a.label('classic_cursor')
-    a.lda('#', 2)
-    a.label('set_cursor')
     store_byte(a, CHOOSER)
+    queue_title_graphic(a, casual, 0x800, TITLE_MAP)
+    a.bra('far', 'wait')
+    a.label('classic_cursor')
+    a.lda('long', CHOOSER)
+    a.op('and', '#', 0xFF)
+    a.cmp('#', 2)
+    a.beq('rel', 'wait')
+    a.lda('#', 2)
+    store_byte(a, CHOOSER)
+    queue_title_graphic(a, classic, 0x800, TITLE_MAP)
     a.label('wait')
     a.jml('long', 0x91D898)  # return through an RTS in the title handler's bank
+    a.label('load_mode_tiles')
+    # Spread the tiles and the map over three frames to fit the vblank budget.
+    # Hide the stock list's subtractive window shading behind the new box.
+    a.lda('#', BG3_COLOR_MATH)
+    a.trb('dp', COLOR_MATH)
+    for i, color in enumerate((0x0465, 0x5FBF, 0x16DF)):
+        a.lda('#', color)
+        a.sta('abs', TITLE_PALETTE + i * 2)
+    a.lda('#', 1)
+    store_byte(a, CHOOSER)
+    queue_title_graphic(a, gfx, tile_chunk, MODE_TILE_VRAM)
+    a.bra('far', 'wait')
+    a.label('load_more_tiles')
+    a.lda('#', 4)
+    store_byte(a, CHOOSER)
+    queue_title_graphic(a, gfx + tile_chunk, size - tile_chunk, MODE_TILE_VRAM + tile_chunk // 2)
+    a.bra('far', 'wait')
     a.label('cancel')
+    queue_title_graphic(a, 0x7E8388, 0x800, TITLE_MAP)
+    a.jsr('abs', 'restore_title_colors')
     a.lda('#', 1)
     a.sta('abs', 0x0304)
-    a.stz('abs', 0x1864)
+    a.lda('#', 0xFFFF)  # title list, with no save slot selected
+    a.sta('abs', 0x1864)
     a.lda('#', 0)
     store_byte(a, CHOOSER)
-    a.bra('rel', 'wait')
+    a.bra('far', 'wait')
     a.label('confirm')
     a.lda('long', CHOOSER)
     a.op('and', '#', 0xFF)
@@ -64,12 +173,19 @@ def campaign_menu(a):
     a.lda('#', 0)
     a.label('set_mode')
     store_byte(a, MODE)
+    a.jsr('abs', 'restore_title_colors')
     a.lda('#', 0)
     store_byte(a, CHOOSER)
     clear_defeats(a)
     a.stz('abs', 0x185A)
     a.stz('abs', 0x1864)
     a.jml('long', 0x91E6DE)
+    a.label('restore_title_colors')
+    a.lda('#', BG3_COLOR_MATH)
+    a.tsb('dp', COLOR_MATH)
+    for i in range(3):
+        a.stz('abs', TITLE_PALETTE + i * 2)
+    a.rts()
 
 
 def store_byte(a, address):
@@ -389,8 +505,15 @@ def apply(rom, far):
     patch_bytes(rom, 0x507000 + 16 * description_slot, b'\x00' * 16,
                 bytes((0x30,)) + picture_start.to_bytes(3, 'little') + b'\x00' * 12)
 
+    tiles, maps = mode_pictures()
+    assets = []
+    for data in (tiles, *maps):
+        address = far.alloc(len(data))
+        rom[address:address + len(data)] = data
+        assets.append(address)
+
     a = Asm(0x700000)
-    campaign_menu(a)
+    campaign_menu(a, assets[0], len(tiles), *assets[1:])
     casualty_hooks(a)
     staff_hooks(a, description_slot)
     a.origin = far.alloc(len(a.assemble()))

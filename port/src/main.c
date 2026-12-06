@@ -258,7 +258,8 @@ static int has_legacy_music_patch(const uint8_t* rom, int len) {
   return 1;
 }
 
-// The Li'l Nordion New Game handler reads this byte before opening its selector.
+// Compatibility with Li'l Nordion v20, which drew the selector in the port.
+// Later patches draw it directly on the title screen and need no host signal.
 enum { CAMPAIGN_TITLE_STEP = 0x0304, CAMPAIGN_CHOOSER = 0x52B5 };
 
 static bool campaign_supported(const uint8_t* rom, int len) {
