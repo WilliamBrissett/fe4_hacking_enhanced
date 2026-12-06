@@ -17,6 +17,7 @@ import fe4names as names
 import fe4nordion_ai as enemy_ai
 import fe4nordion_battle as battle
 import fe4nordion_bugfixes as bugfixes
+import fe4nordion_casual as casual
 import fe4nordion_magic as magic_swords
 import fe4nordion_weapons as killer_weapons
 import fe4nordion_procs as combat_procs
@@ -605,6 +606,7 @@ def main():
     combat_procs.apply(rom, far)
     enemy_ai.apply(rom, far)
     magic_swords.apply(rom, far)
+    casual.apply(rom, far)
     lib.fix_checksum(rom)
     fe4hack.write_ips(bytes(copier) + source, bytes(copier) + rom, args.output)
     skill_count = sum(row['kind'] == 'skill' for row in mappings)

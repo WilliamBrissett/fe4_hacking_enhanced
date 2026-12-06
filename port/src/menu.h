@@ -48,6 +48,7 @@ typedef struct MenuState {
   int* loveTracker; int* loveCorner; int* loveLayout; int* lovePopup; LoveInfo love;
   // growth rates on the status screen (Select)
   int* growthStatus; int growthShown; GrowthInfo growth;
+  int campaignChoice;                    // 2 = Classic highlighted, 3 = Casual highlighted
   int viewX, viewY, viewW, viewH, outW;  // where the game picture is (output pixels) and the output width
   int texW;                              // the picture's width in SNES pixels (256, or wider in widescreen)
 } MenuState;

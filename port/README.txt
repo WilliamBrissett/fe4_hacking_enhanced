@@ -173,6 +173,13 @@ to play with your choice. New files in the folder start switched on.
   * The widescreen and unit-stats options keep working on hacks unless the
     hack changed the same code (then the option is greyed out).
 
+With the Casual Mode update to the Li'l Nordion patch, New Game asks for a
+campaign mode. Use Up or Down to choose, A or Start to confirm, or B to go
+back. In Classic, defeats are permanent unless Valkyrie revives the unit.
+In Casual, allies defeated in combat return after the chapter. Losing Sigurd
+or Seliph still ends the game. Casual Valkyrie fully heals and cures living
+allies anywhere on the map. Load Game resumes the campaign's saved mode.
+
 Randomizer
 ----------
 Menu (F1) > Mods > Randomizer... makes a randomized game with fe4kit's

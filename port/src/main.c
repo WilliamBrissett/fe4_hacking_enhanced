@@ -257,6 +257,26 @@ static int has_legacy_music_patch(const uint8_t* rom, int len) {
   }
   return 1;
 }
+
+// The Li'l Nordion New Game handler reads this byte before opening its selector.
+enum { CAMPAIGN_TITLE_STEP = 0x0304, CAMPAIGN_CHOOSER = 0x52B5 };
+
+static bool campaign_supported(const uint8_t* rom, int len) {
+  const int hook = 0x11E6D8;  // $91:E6D8
+  static const uint8_t entry[] = { 0xAF, 0xB5, 0x52, 0x7E, 0x29, 0xFF, 0x00 };
+  if(len < hook + 6 || rom[hook] != 0x5C || rom[hook + 4] != 0xEA || rom[hook + 5] != 0xEA) return false;
+  int target = rom[hook + 1] | rom[hook + 2] << 8 | rom[hook + 3] << 16;
+  return target >= 0x700000 && target <= len - (int)sizeof entry && !memcmp(rom + target, entry, sizeof entry);
+}
+
+static bool campaign_title_step(const uint8_t* ram) {
+  return ram[CAMPAIGN_TITLE_STEP] == 0x1C && ram[CAMPAIGN_TITLE_STEP + 1] == 0 &&
+         ram[0x0300] == 4 && ram[0x0301] == 0;
+}
+
+static void campaign_begin_frame(uint8_t* ram, bool supported) {
+  if(supported && campaign_title_step(ram) && !ram[CAMPAIGN_CHOOSER]) ram[CAMPAIGN_CHOOSER] = 1;
+}
 // write the on/off flags of the switchable game changes into the ROM image (and the running copy)
 static void set_rom_flags(Snes* snes) {
   for(int k = 0; k < 2; k++) {
@@ -700,6 +720,7 @@ int main(int argc, char** argv) {
   // images can still use their existing MSU-1 code.
   nativeMusic = music_game_supported(romData, romLen);
   phaseSkipSupported = phase_skip_supported(romData, romLen);
+  bool campaignSupported = campaign_supported(romData, romLen);
   int legacyMusic = !nativeMusic && has_legacy_music_patch(romData, romLen);
   musicAvail = nativeMusic || legacyMusic;
   { char md[1100];
@@ -883,6 +904,7 @@ int main(int argc, char** argv) {
         uint16_t m = movieArg ? movie_mask(frame + n) : 0;
         for(int b = 0; b < 12; b++) snes_setButtonState(snes, 1, b, (m >> b) & 1);
         frzFrame = frame + n;
+        campaign_begin_frame(snes->ram, campaignSupported);
         if(recompiled) rc_runFrame(snes); else snes_runFrame(snes);
         n++;
       }
@@ -920,6 +942,7 @@ int main(int argc, char** argv) {
       frzFrame = frame;
       snes->ppu->skipRender = skipping || ran != toRun - 1;
       if(skipping) snes->apu->dsp->sampleCount = 0;
+      campaign_begin_frame(snes->ram, campaignSupported);
       if(recompiled) rc_runFrame(snes); else snes_runFrame(snes);
       frame++; ran++;
       phase_skip_frame(snes->ram);
@@ -1036,6 +1059,7 @@ int main(int argc, char** argv) {
       ms.fps = fps; ms.speed = speed; ms.compiledBlocks = rc_stats.blocks; ms.interpOps = rc_stats.interp; ms.wideActive = wideOn;
       ms.musicTracks = music_count(); ms.musicNow = music_playing(); ms.musicReq = music_last_request();
       ms.musicNowFile = music_file(ms.musicNow); ms.musicReqFile = music_file(ms.musicReq);
+      ms.campaignChoice = campaignSupported && campaign_title_step(snes->ram) ? snes->ram[CAMPAIGN_CHOOSER] : 0;
       int act = menu_frame(&ms);
       if(act & MA_SAVE_STATE) { char t[64]; snprintf(t, sizeof t, state_io(snes, slot, 1) ? "Saved state %d" : "Couldn't save state %d", slot); menu_notify(t); }
       if(act & (MA_LOAD_STATE | MA_RESET)) growth_vram_forget();

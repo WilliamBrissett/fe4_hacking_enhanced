@@ -445,6 +445,52 @@ static void love_popup(void) {
   ImGui::PopStyleVar();
 }
 
+static void campaign_menu(const MenuState* st) {
+  const ImGuiIO& io = ImGui::GetIO();
+  const float sx = io.DisplayFramebufferScale.x;
+  const float sy = io.DisplayFramebufferScale.y;
+  const ImVec2 center((st->viewX + st->viewW * 0.5f) / sx, (st->viewY + st->viewH * 0.5f) / sy);
+  const float width = ImMin(st->viewW * 0.90f / sx, baseFont * 27);
+  const ImVec4 gold(0.98f, 0.77f, 0.28f, 1);
+  const ImVec4 ivory(1.0f, 0.94f, 0.77f, 1);
+  ImGui::SetNextWindowPos(center, ImGuiCond_Always, ImVec2(0.5f, 0.5f));
+  ImGui::SetNextWindowSize(ImVec2(width, 0));
+  ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(baseFont, baseFont * 0.8f));
+  ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0);
+  ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 2);
+  ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.15f, 0.10f, 0.05f, 0.99f));
+  ImGui::PushStyleColor(ImGuiCol_Border, gold);
+  ImGui::PushStyleColor(ImGuiCol_Text, ivory);
+  ImGui::Begin("##campaign", NULL, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_AlwaysAutoResize |
+               ImGuiWindowFlags_NoInputs | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing);
+  ImGui::SetWindowFontScale(ImMin(1.0f, width / (baseFont * 19)));
+  const char* title = "Select a game mode";
+  ImGui::SetCursorPosX((width - ImGui::CalcTextSize(title).x) * 0.5f);
+  ImGui::TextColored(gold, "%s", title);
+  ImGui::Separator();
+  ImGui::Spacing();
+  ImGui::TextColored(st->campaignChoice == 2 ? gold : ivory, "%s Classic Mode", st->campaignChoice == 2 ? ">" : "  ");
+  ImGui::Indent();
+  ImGui::TextWrapped("Fallen allies stay defeated. Valkyrie can revive one fallen ally.");
+  ImGui::Unindent();
+  ImGui::Spacing();
+  ImGui::TextColored(st->campaignChoice == 3 ? gold : ivory, "%s Casual Mode", st->campaignChoice == 3 ? ">" : "  ");
+  ImGui::Indent();
+  ImGui::TextWrapped("Fallen allies return after each chapter. Losing Sigurd or Seliph ends the game. Valkyrie fully heals and cures every ally on the map.");
+  ImGui::Unindent();
+  ImGui::Spacing();
+  ImGui::Separator();
+  ImGui::TextColored(gold, "A / Start  Confirm     B  Back");
+  ImDrawList* draw = ImGui::GetWindowDrawList();
+  const ImVec2 p = ImGui::GetWindowPos();
+  const ImVec2 size = ImGui::GetWindowSize();
+  draw->AddRect(ImVec2(p.x + 5, p.y + 5), ImVec2(p.x + size.x - 5, p.y + size.y - 5),
+                IM_COL32(123, 84, 26, 255));
+  ImGui::End();
+  ImGui::PopStyleColor(3);
+  ImGui::PopStyleVar(3);
+}
+
 extern "C" int menu_frame(MenuState* st) {
   int act = 0;
   ImGui_ImplSDLRenderer2_NewFrame();
@@ -753,6 +799,7 @@ extern "C" int menu_frame(MenuState* st) {
     ImGui::TextUnformatted(toast);
     ImGui::End();
   }
+  if(st->campaignChoice >= 2 && !visible) campaign_menu(st);
   ImGui::Render();
   return act;
 }
