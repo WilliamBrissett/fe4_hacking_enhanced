@@ -207,11 +207,12 @@ until a space opens. The convoy and its items carry into Chapter 6.
 Use the updated PC port and the matching Li'l Nordion patch together.
 
 Growth Modifier is the fourth row. Use Left and Right to cycle the options.
-The selected setting applies to level-ups, including those factored into
-children's starting stats, and to class growths for generic units.
+The selected setting applies to the player army and current allies. It
+affects level-ups, children's starting levels, and allied generic units'
+class growths. Enemy and neutral armies use their original rates.
 
   Default     Original base growth plus Holy Blood bonuses.
-  Doubled     Twice the base growth, with Holy Blood bonuses omitted.
+  Doubled     Twice the base growth plus Holy Blood bonuses.
   Halved      Half the total after Holy Blood bonuses, rounded down.
   100%        A base of 100% plus Holy Blood bonuses, including for children.
   0%          Zero growth, including for units with Holy Blood.

@@ -22,17 +22,11 @@
 
 enum {
   GROWTH_HOOK = 0x04A488, CAMPAIGN_FLAGS = 0x52B4, GROWTH_MODE_SHIFT = 1, GROWTH_MODE_MASK = 7,
-  DOUBLE_GROWTHS = 1, HALF_GROWTHS, HUNDRED_GROWTHS, ZERO_GROWTHS
+  DOUBLE_GROWTHS = 1, HALF_GROWTHS, HUNDRED_GROWTHS, ZERO_GROWTHS, LEGACY_DOUBLE_GROWTHS,
+  FACTION_DIRECTORY = 0x2180
 };
 
 static int w16(const uint8_t* r, uint32_t a) { return r[a] | r[a + 1] << 8; }
-
-static int growth_mode(const uint8_t* ram, const uint8_t* rom, int len) {
-  if(len < GROWTH_HOOK + 4 || rom[GROWTH_HOOK] != 0x22) return 0;
-  int hook = w16(rom, GROWTH_HOOK + 1) | (rom[GROWTH_HOOK + 3] << 16);
-  if(hook < 0x700000 || hook + 9 > len || memcmp(rom + hook + 2, "FE4GROW", 7)) return 0;
-  return (ram[CAMPAIGN_FLAGS] >> GROWTH_MODE_SHIFT) & GROWTH_MODE_MASK;
-}
 
 // Match $84:A649: each present bloodline contributes signed ROM bonuses
 // in HP, Str, Mag, Skl, Spd, Def, Res, Luck order. Major blood doubles them.
@@ -57,7 +51,8 @@ static void blood_growths(const uint8_t* d, const uint8_t* rom, int romLen, int 
 static int growth_rate(int base, int blood, int mode) {
   int total = base + blood;
   switch(mode) {
-    case DOUBLE_GROWTHS: return 2 * base;
+    case DOUBLE_GROWTHS: total += base; break;
+    case LEGACY_DOUBLE_GROWTHS: return 2 * base;
     case HALF_GROWTHS: total /= 2; break;
     case HUNDRED_GROWTHS: total = 100 + blood; break;
     case ZERO_GROWTHS: return 0;
@@ -81,6 +76,28 @@ static int32_t follow(const uint8_t* r, uint32_t a, int romLen, int* inRom) {
   *inRom = 1; return rom_off(b, p, romLen);
 }
 
+static int growth_mode(const uint8_t* ram, const uint8_t* rom, int len, uint32_t handle) {
+  int mode = (ram[CAMPAIGN_FLAGS] >> GROWTH_MODE_SHIFT) & GROWTH_MODE_MASK;
+  if(!mode || mode > ZERO_GROWTHS || len < GROWTH_HOOK + 4 || rom[GROWTH_HOOK] != 0x22) return 0;
+  int hook = w16(rom, GROWTH_HOOK + 1) | (rom[GROWTH_HOOK + 3] << 16);
+  if(hook < 0x700000 || hook + 9 > len) return 0;
+  if(!memcmp(rom + hook + 2, "FE4GROW", 7)) return mode == DOUBLE_GROWTHS ? LEGACY_DOUBLE_GROWTHS : mode;
+  if(memcmp(rom + hook + 2, "FE4GRW2", 7)) return 0;
+
+  int inRom;
+  int32_t object = follow(ram, handle + 1, len, &inRom);
+  if(object < 0 || inRom) return 0;
+  unsigned army = ram[object + 6];
+  if(!army) return mode;
+  if(army >= 7) return 0;
+  // Match $84:C15F. The player army's hostile bits precede its allied bits.
+  unsigned player = w16(ram, FACTION_DIRECTORY);
+  if(player < 16 || player >= 0x1000) return 0;
+  const uint8_t* relations = ram + FACTION_DIRECTORY + player + 2;
+  unsigned mask = 1u << army;
+  return !(relations[0] & mask) && (relations[1] & mask) ? mode : 0;
+}
+
 void growth_read(const uint8_t* r, const uint8_t* rom, int romLen, int bg2v, int bg2on, GrowthInfo* g) {
   memset(g, 0, sizeof *g);
   if(w16(r, 0x300) != 7 || w16(r, 0x302) != 9 || r[0x304] != 0 || (bg2v & 0x3FF) != 0x3FF || !bg2on) return;
@@ -88,7 +105,7 @@ void growth_read(const uint8_t* r, const uint8_t* rom, int romLen, int bg2v, int
   if(h < 0x2000 || h > 0xFFC0) return;
   static const int order[7] = { 0, 1, 2, 3, 6, 4, 5 };   // screen order: Str Mag Skl Spd Lck Def Res
   int type = r[h], inRom;
-  int mode = growth_mode(r, rom, romLen);
+  int mode = growth_mode(r, rom, romLen, h);
   if(type <= 2) {
     int32_t p = follow(r, h + 7, romLen, &inRom);
     if(p < 0) return;

@@ -6,6 +6,8 @@ OPTIONS = ('Default', 'Doubled', 'Halved', '100%', '0%')
 DOUBLED, HALVED, HUNDRED, ZERO = range(1, len(OPTIONS))
 MODE_SHIFT = 1  # bit 0 of CAMPAIGN_FLAGS is Global Convoy
 MODE_MASK = 0x0E
+GROWTH_CONTEXT = 0x7FFD20
+FORCE_FRIENDLY, FORCE_STOCK = 1, 2
 
 
 def emit(a):
@@ -13,7 +15,7 @@ def emit(a):
     # $0574 = blood, and the personal record's bank still in DB.
     a.label('growth_personal')
     a.bra('rel', 'growth_personal_read')
-    a.data(b'FE4GROW')  # lets the port identify the modifier on patched ROMs
+    a.data(b'FE4GRW2')  # lets the port identify the faction-aware modifier
     a.label('growth_personal_read')
     a.phy()
     a.pha()
@@ -39,8 +41,7 @@ def emit(a):
     a.label('growth_adjust')
     a.tax()  # combined rate, before the stock floor at zero
     a.phy()  # signed Holy Blood bonus at $01,S
-    a.lda('long', CAMPAIGN_FLAGS)
-    a.op('and', '#', MODE_MASK)
+    a.jsr('abs', 'growth_mode')
     for option, label in ((DOUBLED, 'double'), (HALVED, 'half'), (HUNDRED, 'hundred'), (ZERO, 'zero')):
         a.cmp('#', option << MODE_SHIFT)
         a.beq('rel', f'growth_{label}')
@@ -51,6 +52,8 @@ def emit(a):
     a.sec()
     a.sbc('sr', 1)
     a.asl()
+    a.clc()
+    a.adc('sr', 1)
     a.bra('rel', 'growth_floor')
     a.label('growth_half')
     a.txa()
@@ -69,16 +72,80 @@ def emit(a):
     a.ply()
     a.rts()
 
+    a.label('growth_mode')
+    a.lda('long', CAMPAIGN_FLAGS)
+    a.op('and', '#', MODE_MASK)
+    a.beq('rel', 'growth_mode_done')
+    a.pha()
+    a.phx()
+    a.lda('long', GROWTH_CONTEXT)
+    a.cmp('#', FORCE_FRIENDLY)
+    a.beq('rel', 'growth_friendly')
+    a.cmp('#', FORCE_STOCK)
+    a.beq('rel', 'growth_other_army')
+    a.jsl('long', 0x849716)  # selected unit's current army slot
+    a.cmp('#', 0)
+    a.beq('rel', 'growth_friendly')
+    a.cmp('#', 7)
+    a.bcs('rel', 'growth_other_army')
+    a.tax()
+    a.lda('#', 0)  # player army's relationship to X
+    a.jsl('long', 0x84C15F)
+    a.cmp('#', 2)  # explicit ally, as shown in green on the map
+    a.beq('rel', 'growth_friendly')
+    a.label('growth_other_army')
+    a.plx()
+    a.pla()
+    a.lda('#', 0)
+    a.rts()
+    a.label('growth_friendly')
+    a.plx()
+    a.pla()
+    a.label('growth_mode_done')
+    a.rts()
+
+    # Inherited children are created for the player before their army has
+    # recruited them. Apply the campaign mode during their starting levels.
+    a.label('growth_init_child')
+    a.php()
+    a.pha()
+    a.lda('#', FORCE_FRIENDLY)
+    a.sta('long', GROWTH_CONTEXT)
+    a.pla()
+    a.plp()
+    a.jsl('long', 0x87A6E6)
+    a.php()
+    a.pha()
+    a.lda('#', 0)
+    a.sta('long', GROWTH_CONTEXT)
+    a.pla()
+    a.plp()
+    a.rtl()
+
     # Keep one RNG draw per stat. Each full 100% grants a point, and the
-    # original roll at $84:ACF6 checks the remaining percentage.
+    # original roll at $84:ACF6 checks the remaining percentage. Preserve
+    # the stock routine for Default and units outside the modifier's scope.
     a.label('growth_roll')
     a.stz('abs', 0x0574)
+    a.cmp('#', 100)
+    a.bcc('rel', 'growth_roll_remainder')
+    a.inc('abs', 0x0574)
+    a.sbc('#', 100)
+    a.cmp('#', 100)
+    a.bcc('rel', 'growth_roll_remainder')
+    a.pha()
+    a.jsr('abs', 'growth_mode')
+    a.cmp('#', 0)
+    a.beq('rel', 'growth_roll_original')
+    a.pla()
     a.label('growth_roll_loop')
     a.cmp('#', 100)
     a.bcc('rel', 'growth_roll_remainder')
     a.inc('abs', 0x0574)
     a.sbc('#', 100)
     a.bra('rel', 'growth_roll_loop')
+    a.label('growth_roll_original')
+    a.pla()
     a.label('growth_roll_remainder')
     a.jml('long', 0x84ACF6)
 
@@ -111,10 +178,132 @@ def emit(a):
     a.label('growth_child_two_lookups')
     a.jml('long', 0x87A811)
 
+    generic_hp(a)
+
+
+def generic_hp(a):
+    # Generic soldiers compute max HP from class growth on demand. Keep their
+    # stored current HP in step when their allegiance changes the max HP.
+    a.label('growth_set_faction')
+    a.php()
+    a.pha()  # new army slot
+    a.phx()
+    a.jsr('abs', 'growth_generic_max_hp')
+    a.pha()
+    a.lda('sr', 5)
+    a.jsl('long', 'growth_write_faction')
+    a.pla()
+    a.beq('rel', 'growth_faction_done')
+    a.jsr('abs', 'growth_adjust_hp')
+    a.label('growth_faction_done')
+    a.plx()
+    a.pla()
+    a.plp()
+    a.rtl()
+
+    a.label('growth_write_faction')
+    # Recreate the displaced PHB/PHP/PHK/PLB with the original data bank.
+    a.phb()
+    a.php()
+    a.pha()
+    a.sep('#8', 0x20)
+    a.lda('#', 0x84)
+    a.pha()
+    a.rep('#8', 0x20)
+    a.plb()
+    a.pla()
+    a.jml('long', 0x84972D)
+
+    a.label('growth_set_relation')
+    # The army's masks have changed. The selected unit's deployment flags
+    # still hold the old relationship when $84:C216 reads them.
+    deployment = 0x7E489B
+    a.lda('long', CAMPAIGN_FLAGS)
+    a.op('and', '#', MODE_MASK)
+    a.beq('rel', 'growth_read_deployment')
+    a.lda('long,x', deployment)
+    a.op('and', '#', 3)
+    a.cmp('#', 2)
+    a.beq('rel', 'growth_was_ally')
+    a.lda('dp', 2)  # new relationship to the player
+    a.cmp('#', 2)
+    a.bne('rel', 'growth_read_deployment')
+    a.lda('#', FORCE_STOCK)
+    a.bra('rel', 'growth_relation_hp')
+    a.label('growth_was_ally')
+    a.lda('dp', 2)
+    a.cmp('#', 2)
+    a.beq('rel', 'growth_read_deployment')
+    a.lda('#', FORCE_FRIENDLY)
+    a.label('growth_relation_hp')
+    a.phx()
+    a.sta('long', GROWTH_CONTEXT)
+    a.jsr('abs', 'growth_generic_max_hp')
+    a.pha()
+    a.lda('#', 0)
+    a.sta('long', GROWTH_CONTEXT)
+    a.pla()
+    a.beq('rel', 'growth_relation_done')
+    a.jsr('abs', 'growth_adjust_hp')
+    a.label('growth_relation_done')
+    a.plx()
+    a.label('growth_read_deployment')
+    a.lda('long,x', deployment)
+    a.rtl()
+
+    a.label('growth_generic_max_hp')
+    a.lda('long', CAMPAIGN_FLAGS)
+    a.op('and', '#', MODE_MASK)
+    a.beq('rel', 'growth_max_hp_return')
+    a.lda('long', 0x7E056F)
+    a.tax()
+    a.lda('long,x', 0x7E0000)
+    a.op('and', '#', 0xFF)
+    a.cmp('#', 3)
+    a.bne('rel', 'growth_non_generic')
+    a.jsl('long', 0x849AE5)
+    a.label('growth_max_hp_return')
+    a.rts()
+    a.label('growth_non_generic')
+    a.lda('#', 0)
+    a.rts()
+
+    a.label('growth_adjust_hp')
+    a.pha()  # old max HP
+    a.jsl('long', 0x849AE5)
+    a.cmp('sr', 1)
+    a.beq('rel', 'growth_hp_done')
+    a.pha()  # new max HP
+    a.jsl('long', 0x8498C6)
+    a.cmp('#', 0)
+    a.beq('rel', 'growth_hp_unchanged')
+    a.clc()
+    a.adc('sr', 1)
+    a.sec()
+    a.sbc('sr', 3)  # keep missing HP, capping the result at 1..new max
+    a.beq('rel', 'growth_hp_minimum')
+    a.bpl('rel', 'growth_hp_write')
+    a.label('growth_hp_minimum')
+    a.lda('#', 1)
+    a.label('growth_hp_write')
+    a.cmp('sr', 1)
+    a.bcc('rel', 'growth_hp_store')
+    a.lda('sr', 1)
+    a.label('growth_hp_store')
+    a.jsl('long', 0x8498D9)
+    a.label('growth_hp_unchanged')
+    a.pla()
+    a.label('growth_hp_done')
+    a.pla()
+    a.rts()
+
 
 def hooks(hook):
     hook(0x84A488, '10 03 A9 00 00', 'growth_personal')
     for stat in range(7):
         hook(0x87A5DA + 24 * stat, '29 FF 00 FA 28 AB 6B', 'growth_class', jump=True)
     hook(0x84ACE7, '9C 74 05 C9 64 00 90 07 EE 74 05 38 E9 64 00', 'growth_roll', jump=True)
+    hook(0x849038, '22 E6 A6 87', 'growth_init_child')
     hook(0x87A80A, '64 18 C9 65 00 90 09', 'growth_child_levels', jump=True)
+    hook(0x849729, '8B 08 4B AB', 'growth_set_faction', jump=True)
+    hook(0x84C216, 'BF 9B 48 7E', 'growth_set_relation')
