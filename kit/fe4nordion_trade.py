@@ -191,11 +191,7 @@ def action_label(rom, far, label, row_address, tile):
     from fe4names import render, to_tiles
 
     pixels, width = render(label)
-    tiles = to_tiles(pixels, width)
-    row_size = width * 16
-    # Project Naga's paired-tile text renderer places the second row 16 tiles
-    # after the first. Both menus use this otherwise empty region of BG3.
-    graphics = tiles[:row_size].ljust(16 * 16, b'\0') + tiles[row_size:]
+    graphics = to_tiles(pixels, width)
     address = far.alloc(len(graphics))
     rom[address:address + len(graphics)] = graphics
     text = label_codes(tile, width)
@@ -203,7 +199,7 @@ def action_label(rom, far, label, row_address, tile):
     # menu variables through its mirrors, so the descriptor must stay in $85.
     row = b'\x7E\xE2\x85\x01\x01\x81\x40' + text + b'\0\0'
     patch_bytes(rom, row_address, bytes(len(row)), row)
-    return label_codes(CASTLE_LABEL_TILE, width), address, len(graphics)
+    return label_codes(CASTLE_LABEL_TILE, width), address, width * 16
 
 
 def label_codes(first, width):
@@ -367,16 +363,26 @@ def action_hooks(a, trade_label, convoy_label):
         for dp in (0, 2, 0x24, 0x25):
             a.lda('dp', dp)
             a.pha()
+        # Naga draws the bottom half 16 tiles after the top. Transfer each
+        # half on its own so padding can't erase the neighboring label.
         a.sty('dp', 2)
-        a.lda('#', graphics & 0xFFFF)
-        a.sta('dp', 0x24)
-        a.sep('#8', 0x20)
-        a.lda('#', graphics >> 16)
-        a.sta('dp', 0x26)
-        a.rep('#8', 0x20)
-        a.lda('#', size)
-        a.sta('dp', 0)
-        a.jsl('long', 0x80A58C)
+        a.phy()
+        for half in range(2):
+            if half:
+                a.pla()
+                a.clc()
+                a.adc('#', 16 * 8)
+                a.sta('dp', 2)
+            source = graphics + half * size
+            a.lda('#', source & 0xFFFF)
+            a.sta('dp', 0x24)
+            a.sep('#8', 0x20)
+            a.lda('#', source >> 16)
+            a.sta('dp', 0x26)
+            a.rep('#8', 0x20)
+            a.lda('#', size)
+            a.sta('dp', 0)
+            a.jsl('long', 0x80A58C)
         for dp in (0x25, 0x24, 2, 0):
             a.pla()
             a.sta('dp', dp)

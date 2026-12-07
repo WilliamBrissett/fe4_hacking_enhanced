@@ -20,11 +20,23 @@
 #define BLOOD_GROWTH_OFFSETS 0x0389C9
 #define BLOOD_COUNT 13
 
+enum {
+  GROWTH_HOOK = 0x04A488, CAMPAIGN_FLAGS = 0x52B4, GROWTH_MODE_SHIFT = 1, GROWTH_MODE_MASK = 7,
+  DOUBLE_GROWTHS = 1, HALF_GROWTHS, HUNDRED_GROWTHS, ZERO_GROWTHS
+};
+
 static int w16(const uint8_t* r, uint32_t a) { return r[a] | r[a + 1] << 8; }
+
+static int growth_mode(const uint8_t* ram, const uint8_t* rom, int len) {
+  if(len < GROWTH_HOOK + 4 || rom[GROWTH_HOOK] != 0x22) return 0;
+  int hook = w16(rom, GROWTH_HOOK + 1) | (rom[GROWTH_HOOK + 3] << 16);
+  if(hook < 0x700000 || hook + 9 > len || memcmp(rom + hook + 2, "FE4GROW", 7)) return 0;
+  return (ram[CAMPAIGN_FLAGS] >> GROWTH_MODE_SHIFT) & GROWTH_MODE_MASK;
+}
 
 // Match $84:A649: each present bloodline contributes signed ROM bonuses
 // in HP, Str, Mag, Skl, Spd, Def, Res, Luck order. Major blood doubles them.
-static void add_blood_growths(const uint8_t* d, const uint8_t* rom, int romLen, int rates[8]) {
+static void blood_growths(const uint8_t* d, const uint8_t* rom, int romLen, int bonuses[8]) {
   if(romLen < BLOOD_GROWTH_OFFSETS + 2 * BLOOD_COUNT) return;
   uint32_t blood = w16(d, 18) | (uint32_t)w16(d, 20) << 16;
   for(int i = 0; i < BLOOD_COUNT; i++, blood >>= 2) {
@@ -36,9 +48,21 @@ static void add_blood_growths(const uint8_t* d, const uint8_t* rom, int romLen, 
     for(int stat = 0; stat < 8; stat++) {
       int bonus = rom[offset + stat];
       if(bonus >= 128) bonus -= 256;
-      rates[stat] += rank >= 2 ? 2 * bonus : bonus;
+      bonuses[stat] += rank >= 2 ? 2 * bonus : bonus;
     }
   }
+}
+
+// Same rounding and ordering as kit/fe4nordion_growth.py.
+static int growth_rate(int base, int blood, int mode) {
+  int total = base + blood;
+  switch(mode) {
+    case DOUBLE_GROWTHS: return 2 * base;
+    case HALF_GROWTHS: total /= 2; break;
+    case HUNDRED_GROWTHS: total = 100 + blood; break;
+    case ZERO_GROWTHS: return 0;
+  }
+  return total > 0 ? total : 0;
 }
 
 static int32_t rom_off(uint8_t bank, int addr, int romLen) {
@@ -64,17 +88,19 @@ void growth_read(const uint8_t* r, const uint8_t* rom, int romLen, int bg2v, int
   if(h < 0x2000 || h > 0xFFC0) return;
   static const int order[7] = { 0, 1, 2, 3, 6, 4, 5 };   // screen order: Str Mag Skl Spd Lck Def Res
   int type = r[h], inRom;
+  int mode = growth_mode(r, rom, romLen);
   if(type <= 2) {
     int32_t p = follow(r, h + 7, romLen, &inRom);
     if(p < 0) return;
     const uint8_t* d = (inRom ? rom : r) + p;
     g->kind = type == 1 || !inRom ? GROWTH_CHILD : GROWTH_PERSONAL;
-    int rates[8];
-    for(int i = 0; i < 8; i++) rates[i] = d[7 + i];
-    add_blood_growths(d, rom, romLen, rates);
-    for(int i = 0; i < 8; i++) if(rates[i] < 0) rates[i] = 0;
-    g->hp = rates[0];
-    for(int i = 0; i < 7; i++) g->stat[i] = rates[1 + order[i]];
+    int bonuses[8] = {0};
+    blood_growths(d, rom, romLen, bonuses);
+    g->hp = growth_rate(d[7], bonuses[0], mode);
+    for(int i = 0; i < 7; i++) {
+      int stat = 1 + order[i];
+      g->stat[i] = growth_rate(d[7 + stat], bonuses[stat], mode);
+    }
   } else if(type == 3) {
     int32_t p = follow(r, h + 10, romLen, &inRom);
     if(p < 0 || !inRom) return;
@@ -82,8 +108,8 @@ void growth_read(const uint8_t* r, const uint8_t* rom, int romLen, int bg2v, int
     if(cls >= 128 || CLASSES_OFF + (cls + 1) * CLASS_SIZE > romLen) return;
     const uint8_t* c = rom + CLASSES_OFF + cls * CLASS_SIZE;
     g->kind = GROWTH_CLASS;
-    g->hp = c[8];
-    for(int i = 0; i < 7; i++) g->stat[i] = order[i] == 6 ? -1 : c[9 + order[i]];
+    g->hp = growth_rate(c[8], 0, mode);
+    for(int i = 0; i < 7; i++) g->stat[i] = order[i] == 6 ? -1 : growth_rate(c[9 + order[i]], 0, mode);
   } else return;
   g->handle = (uint16_t)h;
   g->ok = 1;

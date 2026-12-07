@@ -3,6 +3,7 @@
 from asm65816 import Asm
 import fe4nordion_gold as gold
 import fe4nordion_convoy as convoy
+import fe4nordion_growth as growth
 import fe4nordion_trade as trade
 from fe4nordion_bugfixes import patch_bytes
 from fe4names import render, to_tiles
@@ -13,6 +14,7 @@ from fe4names import render, to_tiles
 MODE = 0x7E52B6
 DEFEATS = 0x7E52A7
 CHOOSER = 0x7E52B5  # transient title graphics and selection state
+GROWTH_CHOICE = trade.PAGE + 1
 SELECTED = 0x056F
 ITEM = 0x0583
 VALKYRIE = 0x62
@@ -31,6 +33,10 @@ MODE_TILE_VRAM = 0x5000 + MODE_TILE * 8
 TITLE_PALETTE = 0x013A  # colors 1–3 of the title screen's unused BG3 palette 7
 COLOR_MATH = 0x9B  # CGADSUB shadow
 BG3_COLOR_MATH = 0x0004
+MODIFIER_BAND = 0x1C0  # tilemap rows 7–14, first three modifiers
+GROWTH_BAND = 0x3C0    # tilemap rows 15–16, growth modifier
+GROWTH_BAND_END = 0x440
+MODIFIER_MAPS = 4 * 8  # four cursor rows and three binary modifiers
 
 
 def mode_pictures():
@@ -45,10 +51,13 @@ def mode_pictures():
                 if pixel == 2:
                     pixels[y + dy][x + dx] = color
 
-    # After the campaign maps, three modifier bits and three cursor rows.
-    for option in range(26):
+    # Draw the first three modifiers separately from the five growth values.
+    # Each band includes the cursor when it is on a row in that band.
+    first_growth_map = 2 + MODIFIER_MAPS
+    for option in range(first_growth_map + 2 * len(growth.OPTIONS)):
         second = option >= 2
         alternate = option == 1
+        growth_band = option >= first_growth_map
         pixels = [bytearray(256) for _ in range(256)]
         left, right, top, bottom = 32, 235, 25, 204
         for y in range(top, bottom):
@@ -61,6 +70,10 @@ def mode_pictures():
         if second:
             write_text(pixels, 'Gameplay modifiers', 87, 35, 3)
             values = option - 2
+            growth_value = 0
+            if growth_band:
+                growth_value, selected = divmod(option - first_growth_map, 2)
+                values = 24 * selected
             cursor_y = 60 + (values >> 3) * 20
             rows = (('Pawn Shop', not (values & 1)), ('Global Gold', bool(values & 2)),
                     ('Global Convoy', bool(values & 4)))
@@ -71,6 +84,14 @@ def mode_pictures():
                 for dy, dx in enumerate((3, 2, 1, 0, 1, 2, 3)):
                     pixels[y + 1 + dy][171 + dx] = 3
                     pixels[y + 1 + dy][207 - dx] = 3
+            option_text = growth.OPTIONS[growth_value]
+            text_pixels, _ = render(option_text)
+            width = 1 + max(x for row in text_pixels for x, pixel in enumerate(row) if pixel == 2)
+            write_text(pixels, 'Growth Modifier', 55, 120)
+            write_text(pixels, option_text, 189 - width // 2, 120, 3)
+            for dy, dx in enumerate((3, 2, 1, 0, 1, 2, 3)):
+                pixels[121 + dy][160 + dx] = 3
+                pixels[121 + dy][218 - dx] = 3
         else:
             cursor_y = 106 if alternate else 60
             write_text(pixels, 'Select a game mode', 84, 35, 3)
@@ -99,7 +120,12 @@ def mode_pictures():
                 tilemap += entry.to_bytes(2, 'little')
         if option == 2:
             maps.append(tilemap)  # full modifier screen, including the border
-        maps.append(tilemap[0x1C0:0x3C0] if second else tilemap)
+        if growth_band:
+            maps.append(tilemap[GROWTH_BAND:GROWTH_BAND_END])
+        elif second:
+            maps.append(tilemap[MODIFIER_BAND:GROWTH_BAND])
+        else:
+            maps.append(tilemap)
     if MODE_TILE + len(tiles) >= 0x03FF:
         raise ValueError('campaign menu tiles exceed the title BG3 tile space')
     return b''.join(tiles), maps
@@ -141,11 +167,11 @@ def campaign_menu(a, gfx, size, classic, casual, modifier_base, *modifiers):
     a.bne('rel', 'modifier_input')
     a.lda('dp', 0xE8)
     a.bit('#', 0x0800)
-    a.bne('rel', 'first_option')
+    a.bne('far', 'first_option')
     a.bit('#', 0x0400)
-    a.beq('rel', 'wait')
+    a.beq('far', 'wait')
     a.lda('#', 0x11)
-    a.bra('rel', 'draw_option')
+    a.bra('far', 'draw_option')
     a.label('modifier_input')
     a.lda('dp', 0xE8)
     a.bit('#', 0x0800)
@@ -153,9 +179,11 @@ def campaign_menu(a, gfx, size, classic, casual, modifier_base, *modifiers):
     a.bit('#', 0x0400)
     a.bne('rel', 'modifier_down')
     a.bit('#', 0x0300)  # Left or Right
-    a.beq('rel', 'wait')
+    a.beq('far', 'wait')
     a.lda('long', CHOOSER)
     a.op('and', '#', 0x18)
+    a.cmp('#', 0x18)
+    a.beq('rel', 'cycle_growth')
     for _ in range(3):
         a.lsr()
     a.asl()
@@ -165,6 +193,29 @@ def campaign_menu(a, gfx, size, classic, casual, modifier_base, *modifiers):
     a.lda('long', CHOOSER)
     a.op('and', '#', 0x3F)
     a.op('eor', 'abs', 0x0000)
+    a.bra('far', 'draw_option')
+    a.label('cycle_growth')
+    a.lda('dp', 0xE8)
+    a.bit('#', 0x0200)  # Left
+    a.bne('rel', 'cycle_growth_left')
+    a.lda('long', GROWTH_CHOICE)
+    a.op('and', '#', 0xFF)
+    a.inc()
+    a.cmp('#', len(growth.OPTIONS))
+    a.bcc('rel', 'save_growth_choice')
+    a.lda('#', 0)
+    a.bra('rel', 'save_growth_choice')
+    a.label('cycle_growth_left')
+    a.lda('long', GROWTH_CHOICE)
+    a.op('and', '#', 0xFF)
+    a.bne('rel', 'previous_growth')
+    a.lda('#', len(growth.OPTIONS))
+    a.label('previous_growth')
+    a.dec()
+    a.label('save_growth_choice')
+    store_byte(a, GROWTH_CHOICE)
+    a.lda('long', CHOOSER)
+    a.op('and', '#', 0xFF)
     a.bra('rel', 'draw_option')
     a.label('modifier_up')
     a.lda('long', CHOOSER)
@@ -177,7 +228,7 @@ def campaign_menu(a, gfx, size, classic, casual, modifier_base, *modifiers):
     a.label('modifier_down')
     a.lda('long', CHOOSER)
     a.op('and', '#', 0x3F)
-    a.cmp('#', 0x30)
+    a.cmp('#', 0x38)
     a.bcs('rel', 'wait')
     a.clc()
     a.adc('#', 8)
@@ -223,24 +274,43 @@ def campaign_menu(a, gfx, size, classic, casual, modifier_base, *modifiers):
     a.label('draw_modifier')
     a.pla()
     a.op('and', '#', 0x1F)
-    a.asl()
-    a.tax()
-    a.lda('long,x', 'modifiers_low')
-    a.sta('dp', 0x24)
-    a.lda('long,x', 'modifiers_high')
-    a.sta('dp', 0x25)
-    a.lda('#', 0x200)
+    a.jsr('abs', 'draw_modifier_rows')
+    a.lda('long', CHOOSER)
+    a.op('and', '#', 0x18)
+    a.cmp('#', 0x18)
+    a.lda('#', 0)
+    a.rol()  # carry set for the fourth row, selecting its cursor variant
     a.sta('dp', 0)
-    a.lda('#', TITLE_MAP + 0xE0)
-    a.sta('dp', 2)
-    a.jsl('long', 0x80A58C)
+    a.lda('long', GROWTH_CHOICE)
+    a.op('and', '#', 0xFF)
+    a.asl()
+    a.adc('dp', 0)
+    a.jsr('abs', 'draw_growth_row')
     a.rts()
+
+    for name, start, end, addresses in (
+        ('modifier_rows', MODIFIER_BAND, GROWTH_BAND, modifiers[:MODIFIER_MAPS]),
+        ('growth_row', GROWTH_BAND, GROWTH_BAND_END, modifiers[MODIFIER_MAPS:]),
+    ):
+        a.label(f'draw_{name}')
+        a.asl()
+        a.tax()
+        a.lda('long,x', f'{name}_low')
+        a.sta('dp', 0x24)
+        a.lda('long,x', f'{name}_high')
+        a.sta('dp', 0x25)
+        a.lda('#', end - start)
+        a.sta('dp', 0)
+        a.lda('#', TITLE_MAP + start // 2)
+        a.sta('dp', 2)
+        a.jsl('long', 0x80A58C)
+        a.rts()
+        a.label(f'{name}_low')
+        a.data(b''.join((address & 0xFFFF).to_bytes(2, 'little') for address in addresses))
+        a.label(f'{name}_high')
+        a.data(b''.join((address >> 8).to_bytes(2, 'little') for address in addresses))
     a.label('modifier_bits')
     a.data(bytes.fromhex('01 00 02 00 04 00'))
-    a.label('modifiers_low')
-    a.data(b''.join((address & 0xFFFF).to_bytes(2, 'little') for address in modifiers))
-    a.label('modifiers_high')
-    a.data(b''.join((address >> 8).to_bytes(2, 'little') for address in modifiers))
 
     a.label('cancel')
     a.lda('long', trade.PAGE)
@@ -274,6 +344,8 @@ def campaign_menu(a, gfx, size, classic, casual, modifier_base, *modifiers):
     for _ in range(7):
         a.asl()
     store_byte(a, MODE)
+    a.lda('#', 0)
+    store_byte(a, GROWTH_CHOICE)
     a.lda('#', 1)
     store_byte(a, trade.PAGE)
     a.lda('#', 0x20)
@@ -312,6 +384,12 @@ def campaign_menu(a, gfx, size, classic, casual, modifier_base, *modifiers):
     a.lsr()
     a.lsr()
     a.op('and', '#', 1)
+    a.sta('dp', 0)
+    a.lda('long', GROWTH_CHOICE)
+    a.op('and', '#', 0xFF)
+    for _ in range(growth.MODE_SHIFT):
+        a.asl()
+    a.op('ora', 'dp', 0)
     store_byte(a, convoy.MODE)
     a.lda('#', 0)
     a.sta('long', gold.LOW)
@@ -665,6 +743,7 @@ def apply(rom, far, traded_names):
         trade.action_label(rom, far, 'Trade', trade.ACTION_ROW, trade.MAP_LABEL_TILE),
         trade.action_label(rom, far, 'Convoy', trade.CONVOY_ACTION_ROW, trade.CONVOY_LABEL_TILE))
     convoy.emit(a)
+    growth.emit(a)
     a.origin = far.alloc(len(a.assemble()))
     code = a.assemble()
     rom[a.origin:a.origin + len(code)] = code
@@ -685,6 +764,7 @@ def apply(rom, far, traded_names):
     hook(0x84C010, '22 D8 CD 8B', 'convoy_recruit')
     hook(0x87FBEC, '48 BD 03 00', 'convoy_save_owner', jump=True)
     hook(0x87FC8B, 'BD 03 00 89 00 FE', 'convoy_load_owner', jump=True)
+    growth.hooks(hook)
     hook(0x87EF57, 'BD 05 00 29 FF 00', 'castle_services')
     hook(0x91E6D8, '9C 5A 18 9C 64 18', 'new_game', jump=True)
     hook(0x84B944, '22 82 A9 84', 'record_defeat')

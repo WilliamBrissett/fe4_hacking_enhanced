@@ -206,6 +206,19 @@ menu. If a reward is sent to Supply while the convoy is full, it waits
 until a space opens. The convoy and its items carry into Chapter 6.
 Use the updated PC port and the matching Li'l Nordion patch together.
 
+Growth Modifier is the fourth row. Use Left and Right to cycle the options.
+The selected setting applies to level-ups, including those factored into
+children's starting stats, and to class growths for generic units.
+
+  Default     Original base growth plus Holy Blood bonuses.
+  Doubled     Twice the base growth, with Holy Blood bonuses omitted.
+  Halved      Half the total after Holy Blood bonuses, rounded down.
+  100%        A base of 100% plus Holy Blood bonuses, including for children.
+  0%          Zero growth, including for units with Holy Blood.
+
+The status screen shows the effective rates when you press Select. The
+modifier is saved with the campaign.
+
 With Free Trading enabled, move a unit next to an ally during the player
 phase and choose Trade from the unit's action menu. At the base castle, choose Visit town and then
 Trade when another ally is inside.
@@ -299,12 +312,12 @@ growth in place of its points and the "Fighting Skill" heading reads
 showing; Select again (or turning the page, or leaving) brings the normal
 numbers back.
 
-  Your units, named bosses .... personal growth rates plus Holy Blood bonuses
-  Second-generation children .. inherited growth rates plus their own Holy Blood bonuses
+  Your units, named bosses .... personal growth rates and Holy Blood bonuses
+  Second-generation children .. inherited growth rates and their own Holy Blood bonuses
   Generic soldiers ............ their class's growth rates (no Luck growth)
 
-The rates are read from the game itself, so a hack's or the randomizer's
-growth rates show as they are. Menu > Enhancements > Status screen switches
+The rates are read from the game and reflect the active Growth Modifier
+when available. Menu > Enhancements > Status screen switches
 it off.
 
 
