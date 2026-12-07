@@ -435,7 +435,7 @@ static void game_step(Cpu* cpu) {
   if(trade_hook_at(&tradeHooks, pc) && !cpu->e && !cpu->mf && !cpu->xf &&
      !cpu->intWanted && !cpu->resetWanted && !cpu->stopped && !cpu->waiting) {
     Snes* snes = cpu->mem;
-    trade_prepare(&tradeHooks, pc, snes->ram);
+    trade_prepare(&tradeHooks, pc, snes->ram, snes->cart->rom, romLen);
   }
 }
 
@@ -921,8 +921,9 @@ int main(int argc, char** argv) {
         frzFrame = frame + n;
         campaign_begin_frame(snes->ram, campaignSupported);
         if(tradeHooks.labels >= 0) snes->ram[TRADE_HOST] = TRADE_HOST_VERSION;
+        if(tradeHooks.categories >= 0) snes->ram[CONVOY_HOST] = CONVOY_HOST_VERSION;
         if(recompiled) rc_runFrame(snes); else snes_runFrame(snes);
-        if(tradeHooks.labels >= 0) trade_frame(&trade, snes->ram, snes->cart->rom, romLen, tradeHooks.labels);
+        if(tradeHooks.labels >= 0) trade_frame(&trade, snes->ram, snes->cart->rom, romLen, &tradeHooks);
         n++;
       }
       frame += n; toRun = 0; due = 1;
@@ -962,10 +963,11 @@ int main(int argc, char** argv) {
       if(skipping) snes->apu->dsp->sampleCount = 0;
       campaign_begin_frame(snes->ram, campaignSupported);
       if(tradeHooks.labels >= 0) snes->ram[TRADE_HOST] = TRADE_HOST_VERSION;
+      if(tradeHooks.categories >= 0) snes->ram[CONVOY_HOST] = CONVOY_HOST_VERSION;
       if(recompiled) rc_runFrame(snes); else snes_runFrame(snes);
       frame++; ran++;
       phase_skip_frame(snes->ram);
-      if(tradeHooks.labels >= 0) trade_frame(&trade, snes->ram, snes->cart->rom, romLen, tradeHooks.labels);
+      if(tradeHooks.labels >= 0) trade_frame(&trade, snes->ram, snes->cart->rom, romLen, &tradeHooks);
       { const uint8_t* r = snes->ram;
         uint32_t tp = r[0x186A] | r[0x186B] << 8 | r[0x186C] << 16;
         if(tp != lastTextPtr) { lastTextPtr = tp; textRecent = 12; } else if(textRecent) textRecent--;

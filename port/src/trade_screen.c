@@ -112,6 +112,60 @@ static void inventory(const TradeScreen* screen, const TradeView* view, int pane
   }
 }
 
+static void convoy(const TradeScreen* screen, const TradeView* view) {
+  static const char* filters[] = {
+    "All", "Swords", "Lances", "Axes", "Bows", "Staves", "Fire", "Thunder",
+    "Wind", "Light", "Dark", "Rings", "Items"
+  };
+  char capacity[24];
+  snprintf(capacity, sizeof capacity, "%d of %d", view->convoyTotal, CONVOY_CAPACITY);
+  text(screen, "Convoy", 25, 34, 108);
+  text(screen, capacity, 118, 34, 224);
+  fill(screen, 131, 52, 106, 16, view->pane ? PANEL_LIGHT : PANEL_BLUE);
+  text(screen, filters[view->filter], 136, 53, 213);
+  text(screen, "Uses", 212, 53, 237);
+  for(int row = 0; row < CONVOY_ROWS; row++) {
+    int slot = view->convoyTop + row;
+    int y = 70 + row * 15;
+    bool selected = view->pane && view->slot[1] == slot;
+    fill(screen, 131, y, 106, 14, selected ? PANEL_LIGHT : PANEL_BLUE);
+    if(selected) cursor(screen, 134, y + 3);
+    if(slot < view->convoyCount) {
+      const TradeItem* item = &view->items[view->convoyCopies[slot]];
+      text(screen, item->name, 142, y, 209);
+      char uses[4];
+      snprintf(uses, sizeof uses, "%u", item->uses);
+      text(screen, uses, 220, y, 235);
+    } else if(!row) {
+      text(screen, "No items", 142, y, 213);
+    }
+  }
+  if(view->convoyCount > CONVOY_ROWS) {
+    int height = (104 * CONVOY_ROWS) / view->convoyCount;
+    int offset = ((104 - height) * view->convoyTop) / (view->convoyCount - CONVOY_ROWS);
+    fill(screen, 238, 70, 1, 104, GOLD_DARK);
+    fill(screen, 237, 70 + offset, 2, height, GOLD);
+  }
+
+  fill(screen, 19, 176, 218, 1, GOLD_DARK);
+  if(view->error) {
+    const TradeUnit* actor = &view->roster[view->unit[0]];
+    const char* message = "No item selected.";
+    if(view->pane && actor->count == TRADE_SLOTS) message = "Inventory is full.";
+    else if(!view->pane && view->convoyTotal == CONVOY_CAPACITY) message = "Convoy is full.";
+    text(screen, message, 25, 179, 231);
+  } else {
+    text(screen, view->pane ? "A: Take" : "A: Store", 25, 179, 89);
+    text(screen, "B: Back", 90, 179, 155);
+    text(screen, "L or R: Filter", 157, 179, 236);
+    if(view->convoyPending) {
+      char pending[24];
+      snprintf(pending, sizeof pending, "%d waiting", view->convoyPending);
+      text(screen, pending, 171, 34, 236);
+    }
+  }
+}
+
 void trade_draw(const TradeView* view, const uint8_t* rom, uint32_t* pixels, int stride, int scale) {
   if(!view->open) return;
   // Both aspect modes use the central 256 pixels for menus. The original game
@@ -122,8 +176,12 @@ void trade_draw(const TradeView* view, const uint8_t* rom, uint32_t* pixels, int
   fill(&screen, 15, 29, 226, 166, GOLD);
   fill(&screen, 17, 31, 222, 162, PANEL_DARK);
   fill(&screen, 19, 33, 218, 17, PANEL_BLUE);
-  text(&screen, "Trade", 25, 34, 108);
   inventory(&screen, view, 0, 19);
+  if(view->convoy) {
+    convoy(&screen, view);
+    return;
+  }
+  text(&screen, "Trade", 25, 34, 108);
   inventory(&screen, view, 1, 131);
   fill(&screen, 19, 176, 218, 1, GOLD_DARK);
   if(view->error) text(&screen, "Cannot trade those items.", 25, 179, 231);

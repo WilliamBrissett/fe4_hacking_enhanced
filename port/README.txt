@@ -192,6 +192,20 @@ army, and enemies keep their individual gold for Steal. The shared wallet
 holds up to 999,999 gold. One-tenth of the balance carries into the second
 generation, rounded down to whole gold.
 
+Global Convoy defaults to No. Choose Yes to replace personal Supply with
+a shared convoy that holds 100 item copies. On the map, choose Convoy from
+the action menu as Sigurd, Seliph, or an ally one tile directly beside the
+current lord. At a castle the lord is inside, the town's Supply service
+opens the convoy for units inside that castle. Using it leaves the unit's
+action available.
+
+In Convoy, use Left and Right to switch between the unit's inventory and
+the convoy, Up and Down to scroll, and L and R to cycle All and the weapon
+and item categories. A stores or takes the highlighted item. B closes the
+menu. If a reward is sent to Supply while the convoy is full, it waits
+until a space opens. The convoy and its items carry into Chapter 6.
+Use the updated PC port and the matching Li'l Nordion patch together.
+
 With Free Trading enabled, move a unit next to an ally during the player
 phase and choose Trade from the unit's action menu. At the base castle, choose Visit town and then
 Trade when another ally is inside.

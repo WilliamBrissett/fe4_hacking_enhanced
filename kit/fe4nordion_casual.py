@@ -2,6 +2,7 @@
 
 from asm65816 import Asm
 import fe4nordion_gold as gold
+import fe4nordion_convoy as convoy
 import fe4nordion_trade as trade
 from fe4nordion_bugfixes import patch_bytes
 from fe4names import render, to_tiles
@@ -44,10 +45,8 @@ def mode_pictures():
                 if pixel == 2:
                     pixels[y + dy][x + dx] = color
 
-    # After the two campaign maps, one map for each pair of modifier values
-    # and each cursor row. Bit 0 disables Pawn Shop, bit 1 enables Global
-    # Gold, and bit 2 selects its row.
-    for option in range(10):
+    # After the campaign maps, three modifier bits and three cursor rows.
+    for option in range(26):
         second = option >= 2
         alternate = option == 1
         pixels = [bytearray(256) for _ in range(256)]
@@ -62,8 +61,9 @@ def mode_pictures():
         if second:
             write_text(pixels, 'Gameplay modifiers', 87, 35, 3)
             values = option - 2
-            cursor_y = 80 if values & 4 else 60
-            rows = (('Pawn Shop', not (values & 1)), ('Global Gold', bool(values & 2)))
+            cursor_y = 60 + (values >> 3) * 20
+            rows = (('Pawn Shop', not (values & 1)), ('Global Gold', bool(values & 2)),
+                    ('Global Convoy', bool(values & 4)))
             for row, (label, enabled) in enumerate(rows):
                 y = 60 + row * 20
                 write_text(pixels, label, 55, y)
@@ -97,7 +97,9 @@ def mode_pictures():
                 else:
                     entry = 0x03FF  # native title menu's transparent tile
                 tilemap += entry.to_bytes(2, 'little')
-        maps.append(tilemap)
+        if option == 2:
+            maps.append(tilemap)  # full modifier screen, including the border
+        maps.append(tilemap[0x1C0:0x3C0] if second else tilemap)
     if MODE_TILE + len(tiles) >= 0x03FF:
         raise ValueError('campaign menu tiles exceed the title BG3 tile space')
     return b''.join(tiles), maps
@@ -117,7 +119,7 @@ def queue_title_graphic(a, source, size, target):
     a.jsl('long', 0x80A58C)
 
 
-def campaign_menu(a, gfx, size, classic, casual, *modifiers):
+def campaign_menu(a, gfx, size, classic, casual, modifier_base, *modifiers):
     chunks = (size + 2399) // 2400
     a.label('new_game')
     a.lda('long', CHOOSER)
@@ -147,28 +149,38 @@ def campaign_menu(a, gfx, size, classic, casual, *modifiers):
     a.label('modifier_input')
     a.lda('dp', 0xE8)
     a.bit('#', 0x0800)
-    a.bne('rel', 'pawn_row')
+    a.bne('rel', 'modifier_up')
     a.bit('#', 0x0400)
-    a.bne('rel', 'gold_row')
+    a.bne('rel', 'modifier_down')
     a.bit('#', 0x0300)  # Left or Right
     a.beq('rel', 'wait')
     a.lda('long', CHOOSER)
-    a.op('and', '#', 0x17)
-    a.bit('#', 4)
-    a.bne('rel', 'toggle_gold')
-    a.op('eor', '#', 1)
-    a.bra('rel', 'draw_option')
-    a.label('toggle_gold')
-    a.op('eor', '#', 2)
-    a.bra('rel', 'draw_option')
-    a.label('pawn_row')
+    a.op('and', '#', 0x18)
+    for _ in range(3):
+        a.lsr()
+    a.asl()
+    a.tax()
+    a.lda('long,x', 'modifier_bits')
+    a.sta('dp', 0)
     a.lda('long', CHOOSER)
-    a.op('and', '#', 0x13)
+    a.op('and', '#', 0x3F)
+    a.op('eor', 'abs', 0x0000)
     a.bra('rel', 'draw_option')
-    a.label('gold_row')
+    a.label('modifier_up')
     a.lda('long', CHOOSER)
-    a.op('and', '#', 0x13)
-    a.op('ora', '#', 4)
+    a.op('and', '#', 0x3F)
+    a.cmp('#', 0x28)
+    a.bcc('rel', 'wait')
+    a.sec()
+    a.sbc('#', 8)
+    a.bra('rel', 'draw_option')
+    a.label('modifier_down')
+    a.lda('long', CHOOSER)
+    a.op('and', '#', 0x3F)
+    a.cmp('#', 0x30)
+    a.bcs('rel', 'wait')
+    a.clc()
+    a.adc('#', 8)
     a.bra('rel', 'draw_option')
     a.label('first_option')
     a.lda('#', 0x10)
@@ -210,19 +222,21 @@ def campaign_menu(a, gfx, size, classic, casual, *modifiers):
     a.rts()
     a.label('draw_modifier')
     a.pla()
-    a.op('and', '#', 7)
+    a.op('and', '#', 0x1F)
     a.asl()
     a.tax()
     a.lda('long,x', 'modifiers_low')
     a.sta('dp', 0x24)
     a.lda('long,x', 'modifiers_high')
     a.sta('dp', 0x25)
-    a.lda('#', 0x800)
+    a.lda('#', 0x200)
     a.sta('dp', 0)
-    a.lda('#', TITLE_MAP)
+    a.lda('#', TITLE_MAP + 0xE0)
     a.sta('dp', 2)
     a.jsl('long', 0x80A58C)
     a.rts()
+    a.label('modifier_bits')
+    a.data(bytes.fromhex('01 00 02 00 04 00'))
     a.label('modifiers_low')
     a.data(b''.join((address & 0xFFFF).to_bytes(2, 'little') for address in modifiers))
     a.label('modifiers_high')
@@ -262,16 +276,28 @@ def campaign_menu(a, gfx, size, classic, casual, *modifiers):
     store_byte(a, MODE)
     a.lda('#', 1)
     store_byte(a, trade.PAGE)
-    a.bra('far', 'first_option')
+    a.lda('#', 0x20)
+    store_byte(a, CHOOSER)
+    queue_title_graphic(a, modifier_base, 0x800, TITLE_MAP)
+    a.bra('far', 'wait')
     a.label('confirm_modifier')
     a.lda('long', CHOOSER)
-    a.op('and', '#', 1)
+    a.bit('#', 4)
+    a.beq('rel', 'check_trade_host')
+    a.lda('long', convoy.HOST)
+    a.op('and', '#', 0xFF)
+    a.cmp('#', convoy.HOST_VERSION)
+    a.bne('rel', 'modifier_unavailable')
+    a.label('check_trade_host')
+    a.lda('long', CHOOSER)
+    a.bit('#', 1)
     a.beq('rel', 'start')
     a.lda('long', trade.HOST)
     a.op('and', '#', 0xFF)
     a.cmp('#', trade.HOST_VERSION)
     a.beq('rel', 'start')
-    a.lda('#', 0x22)  # old executables cannot open the trade window
+    a.label('modifier_unavailable')
+    a.lda('#', 0x22)
     a.jsl('long', 0x808FAD)
     a.bra('far', 'wait')
     a.label('start')
@@ -282,6 +308,11 @@ def campaign_menu(a, gfx, size, classic, casual, *modifiers):
     a.lsr()
     a.op('and', '#', 1)
     store_byte(a, gold.ENABLED)
+    a.lda('long', CHOOSER)
+    a.lsr()
+    a.lsr()
+    a.op('and', '#', 1)
+    store_byte(a, convoy.MODE)
     a.lda('#', 0)
     a.sta('long', gold.LOW)
     a.sta('long', gold.HIGH)
@@ -630,7 +661,10 @@ def apply(rom, far, traded_names):
     casualty_hooks(a)
     staff_hooks(a, description_slot)
     trade.emit(a, trade.item_labels(rom, far, traded_names))
-    trade.action_hooks(a, *trade.action_label(rom, far))
+    trade.action_hooks(a,
+        trade.action_label(rom, far, 'Trade', trade.ACTION_ROW, trade.MAP_LABEL_TILE),
+        trade.action_label(rom, far, 'Convoy', trade.CONVOY_ACTION_ROW, trade.CONVOY_LABEL_TILE))
+    convoy.emit(a)
     a.origin = far.alloc(len(a.assemble()))
     code = a.assemble()
     rom[a.origin:a.origin + len(code)] = code
@@ -647,6 +681,10 @@ def apply(rom, far, traded_names):
     hook(trade.CASTLE_MENU, '22 46 EF 87', 'trade_castle_menu')
     hook(trade.CASTLE_INPUT, '22 46 EF 87', 'trade_castle_input')
     hook(0x8A988D, '22 54 93 87', 'trade_castle_draw')
+    hook(0x87E1B5, 'E2 20 A5 00 9D 02 00 C2 20', 'convoy_set_supply', jump=True)
+    hook(0x84C010, '22 D8 CD 8B', 'convoy_recruit')
+    hook(0x87FBEC, '48 BD 03 00', 'convoy_save_owner', jump=True)
+    hook(0x87FC8B, 'BD 03 00 89 00 FE', 'convoy_load_owner', jump=True)
     hook(0x87EF57, 'BD 05 00 29 FF 00', 'castle_services')
     hook(0x91E6D8, '9C 5A 18 9C 64 18', 'new_game', jump=True)
     hook(0x84B944, '22 82 A9 84', 'record_defeat')

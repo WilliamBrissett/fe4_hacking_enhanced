@@ -1,6 +1,7 @@
 """Free trading uses the game's inventory operations from the in-game trade menu."""
 
 from fe4nordion_bugfixes import patch_bytes
+import fe4nordion_convoy as convoy
 
 TRADE_MODE = 0x7E52B3  # permanent event flag 224
 HOST = 0x7FFD00
@@ -21,6 +22,7 @@ def item_labels(rom, far, names):
     labels = b'FE4TRADE' + b''.join(names.get(i, '').encode().ljust(32, b'\0') for i in range(256))
     if len(labels) != 8 + 256 * 32:
         raise ValueError('trade item label exceeds 32 bytes')
+    labels += convoy.categories(rom)
     address = far.alloc(len(labels))
     rom[address:address + len(labels)] = labels
     return address
@@ -39,10 +41,18 @@ def emit(a, labels):
     a.pha()
     a.lda('long', REQUEST)
     a.cmp('#', 1)
-    a.bne('rel', 'trade_frame_end')
+    a.beq('rel', 'check_trade_mode')
+    a.cmp('#', convoy.STORE)
+    a.bcc('far', 'trade_frame_end')
+    a.cmp('#', convoy.TAKE + 1)
+    a.bcs('far', 'trade_frame_end')
+    a.lda('long', convoy.MODE)
+    a.bra('rel', 'check_exchange_mode')
+    a.label('check_trade_mode')
     a.lda('long', TRADE_MODE)
+    a.label('check_exchange_mode')
     a.bit('#', 1)
-    a.beq('rel', 'trade_frame_end')
+    a.beq('far', 'trade_frame_end')
     a.phx()
     a.phy()
     a.phb()
@@ -93,6 +103,9 @@ def emit(a, labels):
     a.lda('abs', 0x0D91)
     a.op('ora', 'abs', 0x171A)
     a.bne('far', 'trade_invalid')
+    a.lda('long', REQUEST)
+    a.cmp('#', convoy.STORE)
+    a.bcs('far', 'convoy_apply')
     a.lda('long', SOURCE)
     a.cmp('long', TARGET)
     a.beq('far', 'trade_invalid')
@@ -169,13 +182,15 @@ HOST_VERSION = 0x72
 
 ACTION_ROW = 0x85F100
 MAP_LABEL_TILE = 0xD0
+CONVOY_ACTION_ROW = 0x85F120
+CONVOY_LABEL_TILE = 0xD6
 CASTLE_LABEL_TILE = 0x1E0
 
 
-def action_label(rom, far):
+def action_label(rom, far, label, row_address, tile):
     from fe4names import render, to_tiles
 
-    pixels, width = render('Trade')
+    pixels, width = render(label)
     tiles = to_tiles(pixels, width)
     row_size = width * 16
     # Project Naga's paired-tile text renderer places the second row 16 tiles
@@ -183,11 +198,11 @@ def action_label(rom, far):
     graphics = tiles[:row_size].ljust(16 * 16, b'\0') + tiles[row_size:]
     address = far.alloc(len(graphics))
     rom[address:address + len(graphics)] = graphics
-    text = label_codes(MAP_LABEL_TILE, width)
+    text = label_codes(tile, width)
     # The native list builder switches DB to this bank and reads the low WRAM
     # menu variables through its mirrors, so the descriptor must stay in $85.
     row = b'\x7E\xE2\x85\x01\x01\x81\x40' + text + b'\0\0'
-    patch_bytes(rom, ACTION_ROW, bytes(len(row)), row)
+    patch_bytes(rom, row_address, bytes(len(row)), row)
     return label_codes(CASTLE_LABEL_TILE, width), address, len(graphics)
 
 
@@ -195,33 +210,42 @@ def label_codes(first, width):
     return b''.join((0x100 + first + i).to_bytes(2, 'big') for i in range(width))
 
 
-def action_hooks(a, text, graphics, size):
+def action_hooks(a, trade_label, convoy_label):
+    text, graphics, size = trade_label
+    _, convoy_graphics, convoy_size = convoy_label
     a.label('trade_action_add')
     a.lda('#', 0xFFFF)
     a.sta('long', ROW)
-    a.lda('long', OFFER)
-    a.beq('rel', 'trade_action_continue')
-    # The host has inspected the actor at the proposed destination. Append
-    # the option to the same list as Attack, Equip, and Wait.
+    a.sta('long', convoy.ROW)
+    for name, offer, row, descriptor, tile in (
+        ('trade', OFFER, ROW, ACTION_ROW, MAP_LABEL_TILE),
+        ('convoy', convoy.OFFER, convoy.ROW, CONVOY_ACTION_ROW, CONVOY_LABEL_TILE),
+    ):
+        a.lda('long', offer)
+        a.beq('rel', f'skip_{name}_action')
+        a.jsl('long', 0x82F3BE)
+        a.asl()
+        a.inc()  # native cursor values are 1, 3, 5, ...
+        a.sta('long', row)
+        a.lda('#', descriptor & 0xFFFF)
+        a.jsr('abs', 'append_action')
+        a.lda('#', 0x4000 + 8 * tile)
+        a.jsr('abs', f'{name}_upload_label')
+        a.label(f'skip_{name}_action')
+    a.plx()  # displaced PLX and menu count read
     a.jsl('long', 0x82F3BE)
-    a.asl()
-    a.inc()  # native cursor values are 1, 3, 5, ...
-    a.sta('long', ROW)
+    a.jml('long', 0x85E254)
+
+    a.label('append_action')
+    a.sta('abs', 0x0540)
     a.sep('#8', 0x20)
     a.lda('#', ACTION_ROW >> 16)
     a.sta('abs', 0x0542)
     a.rep('#8', 0x20)
-    a.lda('#', ACTION_ROW & 0xFFFF)
-    a.sta('abs', 0x0540)
     a.jsl('long', 0x82F343)
     a.inc('abs', 0x0545)
     a.inc('abs', 0x0545)
-    a.lda('#', 0x4000 + 8 * MAP_LABEL_TILE)
-    a.jsr('abs', 'trade_upload_label')
-    a.label('trade_action_continue')
-    a.plx()  # displaced PLX and menu count read
-    a.jsl('long', 0x82F3BE)
-    a.jml('long', 0x85E254)
+    a.rts()
 
     a.label('trade_action_input')
     a.lda('dp', 0xE8)
@@ -229,14 +253,24 @@ def action_hooks(a, text, graphics, size):
     a.beq('rel', 'trade_action_original')
     a.lda('abs,x', 0x1097)
     a.cmp('long', ROW)
+    a.beq('rel', 'open_trade_action')
+    a.cmp('long', convoy.ROW)
     a.bne('rel', 'trade_action_original')
+    a.jsl('long', 0x8582AC)
+    a.jsl('long', 0x858516)
+    a.bne('rel', 'trade_action_original')
+    a.lda('long', convoy.OFFER)
+    a.beq('rel', 'trade_action_original')
+    a.sta('long', convoy.OPEN)
+    a.bra('rel', 'exchange_sound')
+    a.label('open_trade_action')
     a.jsl('long', 0x8582AC)
     a.jsl('long', 0x858516)
     a.bne('rel', 'trade_action_original')
     a.lda('long', OFFER)
     a.beq('rel', 'trade_action_original')
-    # Keep the unit's action menu open so it can still fight or wait after Trade.
     a.sta('long', OPEN)
+    a.label('exchange_sound')
     a.lda('#', 0x0A)
     a.jsl('long', 0x808FAD)
     a.rtl()
@@ -249,10 +283,24 @@ def action_hooks(a, text, graphics, size):
     a.lda('#', 0x4000 + 8 * CASTLE_LABEL_TILE)
     a.jsr('abs', 'trade_upload_label')
     a.label('trade_castle_services')
-    a.jml('long', 0x87EF46)
+    a.jsl('long', 0x87EF46)
+    a.pha()
+    a.lda('long', convoy.MODE)
+    a.bit('#', 1)
+    a.beq('rel', 'castle_service_flags')
+    a.lda('long', convoy.OFFER)
+    a.bne('rel', 'castle_service_flags')
+    a.pla()
+    a.op('and', '#', 0xFFEF)
+    a.rtl()
+    a.label('castle_service_flags')
+    a.pla()
+    a.rtl()
 
     a.label('trade_castle_input')
     a.lda('abs', 0x0895)
+    a.cmp('#', 2)
+    a.beq('rel', 'castle_supply_input')
     a.cmp('#', 1)
     a.bne('rel', 'trade_castle_original')
     a.lda('long', OFFER)
@@ -262,6 +310,24 @@ def action_hooks(a, text, graphics, size):
     a.jsl('long', 0x808FAD)
     a.label('trade_castle_original')
     a.jml('long', 0x87EF46)
+
+    a.label('castle_supply_input')
+    a.lda('long', convoy.MODE)
+    a.bit('#', 1)
+    a.beq('rel', 'trade_castle_original')
+    a.jsl('long', 0x87EF46)
+    a.pha()
+    a.bit('#', 0x10)
+    a.beq('rel', 'castle_supply_done')
+    a.lda('long', convoy.OFFER)
+    a.beq('rel', 'castle_supply_done')
+    a.sta('long', convoy.OPEN)
+    a.lda('#', 0x0A)
+    a.jsl('long', 0x808FAD)
+    a.label('castle_supply_done')
+    a.pla()
+    a.op('and', '#', 0xFFEF)
+    a.rtl()
 
     a.label('trade_castle_draw')
     a.cpx('#', 0x150B)  # the castle window's former Pawn Shop cell
@@ -293,29 +359,30 @@ def action_hooks(a, text, graphics, size):
     a.label('trade_castle_blank')
     a.jml('long', 0x879354)
 
-    a.label('trade_upload_label')
-    a.phx()
-    a.phy()
-    a.tay()
-    for dp in (0, 2, 0x24, 0x25):
-        a.lda('dp', dp)
-        a.pha()
-    a.sty('dp', 2)
-    a.lda('#', graphics & 0xFFFF)
-    a.sta('dp', 0x24)
-    a.sep('#8', 0x20)
-    a.lda('#', graphics >> 16)
-    a.sta('dp', 0x26)
-    a.rep('#8', 0x20)
-    a.lda('#', size)
-    a.sta('dp', 0)
-    a.jsl('long', 0x80A58C)
-    for dp in (0x25, 0x24, 2, 0):
-        a.pla()
-        a.sta('dp', dp)
-    a.ply()
-    a.plx()
-    a.rts()
+    for name, graphics, size in (('trade', graphics, size), ('convoy', convoy_graphics, convoy_size)):
+        a.label(f'{name}_upload_label')
+        a.phx()
+        a.phy()
+        a.tay()
+        for dp in (0, 2, 0x24, 0x25):
+            a.lda('dp', dp)
+            a.pha()
+        a.sty('dp', 2)
+        a.lda('#', graphics & 0xFFFF)
+        a.sta('dp', 0x24)
+        a.sep('#8', 0x20)
+        a.lda('#', graphics >> 16)
+        a.sta('dp', 0x26)
+        a.rep('#8', 0x20)
+        a.lda('#', size)
+        a.sta('dp', 0)
+        a.jsl('long', 0x80A58C)
+        for dp in (0x25, 0x24, 2, 0):
+            a.pla()
+            a.sta('dp', dp)
+        a.ply()
+        a.plx()
+        a.rts()
 
     a.label('trade_castle_text')
     a.data(text + b'\0\0')
