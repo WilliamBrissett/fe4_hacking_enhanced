@@ -417,7 +417,12 @@ def apply_chapters(rom, mappings, font, far, space):
     record_result = titles._record(rom, data)
     if record_result.startswith('left'):
         raise ValueError(f'chapter turn record: {record_result}')
-    titles._write_cards(rom, far, space, {ch: title_pixels(title, font) for ch, title in chapter_names.items()})
+    if font:
+        titles._write_cards(rom, far, space, {ch: title_pixels(title, font) for ch, title in chapter_names.items()})
+    else:
+        sheet = graphics_asset(rom, far, 'ChapterCards.4bpp.fe4', titles.SHEET_TILES * 32, compressed=True)
+        layout = graphics_asset(rom, far, 'ChapterCards.tilemap.fe4', titles.CHAPTERS * titles.BLOCK, compressed=True)
+        titles.install_shared_art(rom, sheet, layout)
     return chapter_names
 
 
@@ -579,7 +584,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('rom', type=Path)
     parser.add_argument('output', type=Path, help='output IPS patch')
-    parser.add_argument('--font', default='DejaVuSerif.ttf', help='TrueType font for chapter title cards (Pillow)')
+    parser.add_argument('--font', help='render the localized chapter subtitles with this TrueType font instead of the imported cards (Pillow)')
     args = parser.parse_args()
     copier, rom = lib.load_rom(args.rom)
     source = bytes(rom)
@@ -618,7 +623,9 @@ def main():
     lib.fix_checksum(rom)
     fe4hack.write_ips(bytes(copier) + source, bytes(copier) + rom, args.output)
     skill_count = sum(row['kind'] == 'skill' for row in mappings)
-    print(f'{len(slots)} name slots, {len(chapters)} chapter titles, {skill_count} skill labels, {count} messages')
+    card_count = len(chapters) if args.font else titles.CHAPTERS
+    print(f'{len(slots)} name slots, {len(chapters)} chapter titles, {card_count} chapter cards, '
+          f'{skill_count} skill labels, {count} messages')
     if overflow:
         print('Messages that need manual line layout:')
         for addr, keys in overflow:

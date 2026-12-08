@@ -295,6 +295,21 @@ def _bank_alloc(space, n):
     raise SystemExit('chapter titles: no room left in banks $80-$88')
 
 
+def _write_map_ptr(rom, addr):
+    lo, mid, bank = addr.to_bytes(3, 'little')
+    for ref, value in zip(MAP_REFS, (mid, bank, lo, mid)):
+        rom[_fo(ref)] = value
+
+
+def install_shared_art(rom, sheet, layout):
+    """Point the native card loader at a shared 4bpp sheet and twelve-card layout."""
+    if not known(rom):
+        raise ValueError('unexpected chapter card loader')
+    offset = _fo(SHEET_REF)
+    rom[offset:offset + 3] = sheet.to_bytes(3, 'little')
+    _write_map_ptr(rom, layout)
+
+
 def _write_cards(rom, far, space, cards):
     """Each changed chapter gets its own letter sheet; a hook picks the sheet by chapter ($0D6A)."""
     sheet, mp = read(rom)
@@ -312,9 +327,7 @@ def _write_cards(rom, far, space, cards):
         # so the entry must sit in a bank with WRAM at $0000-$1FFF ($80-$BF)
         fo, scripts[ch] = _bank_alloc(space, 8)
         rom[fo:fo + 8] = bytes(rom[so:so + 5]) + a.to_bytes(3, 'little')
-    a = _put(rom, far, fe4lz.compress(bytes(mp)))
-    for ref, val in zip(MAP_REFS, (a >> 8 & 0xFF, a >> 16, a & 0xFF, a >> 8 & 0xFF)):
-        rom[_fo(ref)] = val
+    _write_map_ptr(rom, _put(rom, far, fe4lz.compress(mp)))
     table = b''.join(s.to_bytes(3, 'little') + b'\0' for s in scripts)
     tbl = _put(rom, far, table)
     t0, t2 = tbl.to_bytes(3, 'little'), (tbl + 2).to_bytes(3, 'little')

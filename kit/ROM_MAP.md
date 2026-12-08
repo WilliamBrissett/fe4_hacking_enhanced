@@ -1562,8 +1562,9 @@ Prologue (lsrun `--apu`, `--dsp`, `--wav`).
   e.g. E0 fade). The opening narration (song 94) runs from a script at `$8D:FC70`, outside the scene table.
 - Battle music: `$84:D694` sets `$7E:4EB3` (then `$96:95F5` plays it): the first rule that fits wins:
   attacker `$4EBD` Seliph (`$19`) or Julia (`$2B`) against `$4F1D` Julius (`$18E`/`$1C6`) 53; defender
-  Julia 80; Arvis (`$190`) 52; a boss 54 (20 `CMP #unit` at `$84:D741-$84:D7A0`); a case at `$84:D6F2`
-  62; one at `$84:D721` 51; attacker side (`$438B,X & 3` = 1 or 3) 50, else 49 (operands `$84:D6C9`-`D6EC`).
+  Julia 80; Arvis (`$190`) 52; a major boss 54 (20 `CMP #unit` at `$84:D741-$84:D7A0`); recruitable enemy
+  (`$84:D6F2`) 62; other boss (`$84:D721`) 51; enemy or other hostile attacker (`$438B,X & 3` = 1 or 3)
+  50, else player-side attacker 49 (operands `$84:D6C9`-`D6EC`).
   Other battles store their own: `$84:E023` 51 (event battles, the Prologue's first fight), and `$84:AC15`,
   `B542`, `E1BD`, `E996`, `E9DB`, `EA2F`, `EAD0`, `EB67`, `EBCD`, `EC78`, `EDA6`, `EE2A`, `EEA9` (not identified).
 - **MSU-1 hooks** (the PC port 0.10 adds them; `port/tools/music_patch.py`, kit `fe4msu_data.py`):

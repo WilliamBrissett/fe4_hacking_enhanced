@@ -89,10 +89,9 @@ FIXED = [(0x9BFB8B, 'Opening (the story pictures before the title)'), (0x9BFBAA,
          (0x91E70A, 'The Jugdral Chronology (a new game)')]
 # $84:D694 picks a battle's music: the first rule that fits wins
 BATTLE = [(0x84D6EC, 'Seliph or Julia fights Julius'), (0x84D6E7, 'Someone fights Julia'),
-          (0x84D6E2, 'Someone fights Arvis'), (0x84D6DD, 'Someone fights a boss (the list below)'),
-          (0x84D6D3, 'A special case for your side, chosen in the game\'s code'),
-          (0x84D6D8, 'Another special case for your side, chosen in the game\'s code'),
-          (0x84D6CE, 'Your army or an ally fights'), (0x84D6C9, 'Other battles')]
+          (0x84D6E2, 'Someone fights Arvis'), (0x84D6DD, 'Someone fights a major boss (the list below)'),
+          (0x84D6D3, 'Someone fights a recruitable enemy'), (0x84D6D8, 'Someone fights another boss'),
+          (0x84D6CE, 'An enemy or other hostile unit attacks'), (0x84D6C9, 'A player-side unit attacks')]
 # battles that set their music elsewhere (LDA #song / STA $4EB3)
 BATTLE_MORE = [(0x84E024, 'A battle started by an event (like the Prologue\'s first fight)')] + [
     (a, 'Set at $%02X:%04X (not identified yet)' % (a >> 16, (a - 1) & 0xFFFF))
