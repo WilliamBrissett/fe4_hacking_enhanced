@@ -9,7 +9,7 @@ ACTIVE_PROCS = 0x7ECCDC
 ASTRA, LUNA, SOL = (0x01, 0x02, 0x04)
 SKILLS = (
     (19, ASTRA, 'Astra', ['Strikes five times.', 'Chance: Skill%.']),
-    (20, LUNA, 'Luna', ['Ignores Def and Res.', 'Attacks always hit.', 'Chance: Skill%.']),
+    (20, LUNA, 'Luna', ['Ignores Defense and', 'Resistance. Sure hit.', 'Chance: Skill%.']),
     (21, SOL, 'Sol', ['Drains HP on hit.', 'Attacks always hit.', 'Chance: Skill%.']),
 )
 
@@ -74,6 +74,8 @@ def patch_effects(rom, far):
     replace(rom, 0x84E2BE, bytes.fromhex('c91300 d009'), bytes((0x89, ASTRA, 0, 0xF0, 9)))
     replace(rom, 0x84E568, bytes.fromhex('c91400 f073 c91500 f06e'),
             bytes((0x89, LUNA | SOL, 0, 0xD0, 0x73)) + b'\xea' * 5)
+    # The target's +3C contains Defense or Resistance, selected for the
+    # attacking weapon at $84:D9B6. Both types bypass it on the same branch.
     replace(rom, 0x84E6D2, bytes.fromhex('c91400 f015'), bytes((0x89, LUNA, 0, 0xD0, 0x15)))
     replace(rom, 0x84EF03, bytes.fromhex('c91500 d00a'), bytes((0x89, SOL, 0, 0xF0, 0x0A)))
 
