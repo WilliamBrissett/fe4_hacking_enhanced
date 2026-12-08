@@ -15,6 +15,11 @@ MODE = 0x7E52B6
 DEFEATS = 0x7E52A7
 CHOOSER = 0x7E52B5  # transient title graphics and selection state
 GROWTH_CHOICE = trade.PAGE + 1
+MIRACLE_CHOICE = 0x7FFD22
+FOLLOW_UP_CHOICE = 0x7FFD23
+MIRACLE_BIT = 4    # saved in $7E52B4 above the Convoy and Growth settings
+FOLLOW_UP_BIT = 5
+FOLLOW_UP_SKILL = 0x0008  # class skill bit for skill ID 4
 SELECTED = 0x056F
 ITEM = 0x0583
 VALKYRIE = 0x62
@@ -34,9 +39,26 @@ TITLE_PALETTE = 0x013A  # colors 1–3 of the title screen's unused BG3 palette 
 COLOR_MATH = 0x9B  # CGADSUB shadow
 BG3_COLOR_MATH = 0x0004
 MODIFIER_BAND = 0x1C0  # tilemap rows 7–14, first three modifiers
-GROWTH_BAND = 0x3C0    # tilemap rows 15–16, growth modifier
-GROWTH_BAND_END = 0x440
-MODIFIER_MAPS = 4 * 8  # four cursor rows and three binary modifiers
+FOLLOW_UP_BAND = 0x3C0  # tilemap rows 15–16
+MIRACLE_BAND = 0x440    # tilemap rows 17–19
+GROWTH_BAND = 0x500     # tilemap rows 20–21
+GROWTH_BAND_END = 0x580
+MODIFIER_MAPS = 4 * 8  # three cursor rows plus no cursor, eight toggle states each
+MODIFIER_START = 0x40
+MODIFIER_STRIDE = 8
+FOLLOW_UP_ROW = MODIFIER_START + 3 * MODIFIER_STRIDE
+MIRACLE_ROW = MODIFIER_START + 4 * MODIFIER_STRIDE
+GROWTH_ROW = MODIFIER_START + 5 * MODIFIER_STRIDE
+
+# The longer option labels use the same panel with separate two-state cursor
+# graphics for each value. The first three rows retain their shared band.
+EXTRA_ROWS = (
+    ('follow_up', FOLLOW_UP_ROW, FOLLOW_UP_CHOICE, 'Global Follow-Up', ('No', 'Yes'), 171, 207),
+    ('miracle', MIRACLE_ROW, MIRACLE_CHOICE, 'Miracle Avoid', ('First Combat', 'Always Active'), 145, 224),
+    ('growth', GROWTH_ROW, GROWTH_CHOICE, 'Growth Modifier', growth.OPTIONS, 160, 218),
+)
+BAND_BOUNDS = (MODIFIER_BAND, FOLLOW_UP_BAND, MIRACLE_BAND, GROWTH_BAND, GROWTH_BAND_END)
+BAND_MAP_COUNTS = (MODIFIER_MAPS, *(2 * len(row[4]) for row in EXTRA_ROWS))
 
 
 def mode_pictures():
@@ -51,13 +73,20 @@ def mode_pictures():
                 if pixel == 2:
                     pixels[y + dy][x + dx] = color
 
-    # Draw the first three modifiers separately from the five growth values.
-    # Each band includes the cursor when it is on a row in that band.
-    first_growth_map = 2 + MODIFIER_MAPS
-    for option in range(first_growth_map + 2 * len(growth.OPTIONS)):
-        second = option >= 2
-        alternate = option == 1
-        growth_band = option >= first_growth_map
+    def write_option(pixels, text, y, left, right):
+        rows, _ = render(text)
+        width = 1 + max(x for row in rows for x, pixel in enumerate(row) if pixel == 2)
+        write_text(pixels, text, (left + right - width) // 2, y, 3)
+        for dy, dx in enumerate((3, 2, 1, 0, 1, 2, 3)):
+            pixels[y + 1 + dy][left + dx] = 3
+            pixels[y + 1 + dy][right - dx] = 3
+
+    # The first two full maps are the difficulty screen. The modifier maps
+    # contain one band each, with a full default map for opening the panel.
+    variants = [(None, 0), (None, 1)] + [
+        (band, variant) for band, count in enumerate(BAND_MAP_COUNTS) for variant in range(count)
+    ]
+    for band, variant in variants:
         pixels = [bytearray(256) for _ in range(256)]
         left, right, top, bottom = 32, 235, 25, 204
         for y in range(top, bottom):
@@ -67,14 +96,10 @@ def mode_pictures():
         for y in (52, 176):
             pixels[y][left + 12:right - 12] = bytes((3,)) * (right - left - 24)
 
-        if second:
+        if band is not None:
             write_text(pixels, 'Gameplay modifiers', 87, 35, 3)
-            values = option - 2
-            growth_value = 0
-            if growth_band:
-                growth_value, selected = divmod(option - first_growth_map, 2)
-                values = 24 * selected
-            cursor_y = 60 + (values >> 3) * 20
+            values = variant if band == 0 else 0
+            cursor_row = values >> 3
             rows = (('Pawn Shop', not (values & 1)), ('Global Gold', bool(values & 2)),
                     ('Global Convoy', bool(values & 4)))
             for row, (label, enabled) in enumerate(rows):
@@ -84,15 +109,17 @@ def mode_pictures():
                 for dy, dx in enumerate((3, 2, 1, 0, 1, 2, 3)):
                     pixels[y + 1 + dy][171 + dx] = 3
                     pixels[y + 1 + dy][207 - dx] = 3
-            option_text = growth.OPTIONS[growth_value]
-            text_pixels, _ = render(option_text)
-            width = 1 + max(x for row in text_pixels for x, pixel in enumerate(row) if pixel == 2)
-            write_text(pixels, 'Growth Modifier', 55, 120)
-            write_text(pixels, option_text, 189 - width // 2, 120, 3)
-            for dy, dx in enumerate((3, 2, 1, 0, 1, 2, 3)):
-                pixels[121 + dy][160 + dx] = 3
-                pixels[121 + dy][218 - dx] = 3
+            for index, (_, row, _, label, options, left_arrow, right_arrow) in enumerate(EXTRA_ROWS, 1):
+                row_index = (row - MODIFIER_START) // MODIFIER_STRIDE
+                y = 60 + row_index * 20
+                value, selected = divmod(variant, 2) if band == index else (0, False)
+                if selected:
+                    cursor_row = row_index
+                write_text(pixels, label, 55, y)
+                write_option(pixels, options[value], y, left_arrow, right_arrow)
+            cursor_y = 60 + cursor_row * 20
         else:
+            alternate = variant == 1
             cursor_y = 106 if alternate else 60
             write_text(pixels, 'Select a game mode', 84, 35, 3)
             write_text(pixels, 'Classic Mode', 55, 60, 2 if alternate else 3)
@@ -118,14 +145,9 @@ def mode_pictures():
                 else:
                     entry = 0x03FF  # native title menu's transparent tile
                 tilemap += entry.to_bytes(2, 'little')
-        if option == 2:
+        if band == 0 and variant == 0:
             maps.append(tilemap)  # full modifier screen, including the border
-        if growth_band:
-            maps.append(tilemap[GROWTH_BAND:GROWTH_BAND_END])
-        elif second:
-            maps.append(tilemap[MODIFIER_BAND:GROWTH_BAND])
-        else:
-            maps.append(tilemap)
+        maps.append(tilemap if band is None else tilemap[BAND_BOUNDS[band]:BAND_BOUNDS[band + 1]])
     if MODE_TILE + len(tiles) >= 0x03FF:
         raise ValueError('campaign menu tiles exceed the title BG3 tile space')
     return b''.join(tiles), maps
@@ -175,15 +197,19 @@ def campaign_menu(a, gfx, size, classic, casual, modifier_base, *modifiers):
     a.label('modifier_input')
     a.lda('dp', 0xE8)
     a.bit('#', 0x0800)
-    a.bne('rel', 'modifier_up')
+    a.bne('far', 'modifier_up')
     a.bit('#', 0x0400)
-    a.bne('rel', 'modifier_down')
+    a.bne('far', 'modifier_down')
     a.bit('#', 0x0300)  # Left or Right
     a.beq('far', 'wait')
     a.lda('long', CHOOSER)
-    a.op('and', '#', 0x18)
-    a.cmp('#', 0x18)
-    a.beq('rel', 'cycle_growth')
+    a.op('and', '#', 0x38)
+    a.cmp('#', GROWTH_ROW - MODIFIER_START)
+    a.beq('far', 'cycle_growth')
+    a.cmp('#', MIRACLE_ROW - MODIFIER_START)
+    a.beq('rel', 'toggle_miracle')
+    a.cmp('#', FOLLOW_UP_ROW - MODIFIER_START)
+    a.beq('rel', 'toggle_follow_up')
     for _ in range(3):
         a.lsr()
     a.asl()
@@ -191,9 +217,16 @@ def campaign_menu(a, gfx, size, classic, casual, modifier_base, *modifiers):
     a.lda('long,x', 'modifier_bits')
     a.sta('dp', 0)
     a.lda('long', CHOOSER)
-    a.op('and', '#', 0x3F)
+    a.op('and', '#', 0xFF)
     a.op('eor', 'abs', 0x0000)
     a.bra('far', 'draw_option')
+    for name, choice in (('miracle', MIRACLE_CHOICE), ('follow_up', FOLLOW_UP_CHOICE)):
+        a.label(f'toggle_{name}')
+        a.lda('long', choice)
+        a.op('and', '#', 1)
+        a.op('eor', '#', 1)
+        store_byte(a, choice)
+        a.bra('rel', 'redraw_modifier')
     a.label('cycle_growth')
     a.lda('dp', 0xE8)
     a.bit('#', 0x0200)  # Left
@@ -214,24 +247,25 @@ def campaign_menu(a, gfx, size, classic, casual, modifier_base, *modifiers):
     a.dec()
     a.label('save_growth_choice')
     store_byte(a, GROWTH_CHOICE)
+    a.label('redraw_modifier')
     a.lda('long', CHOOSER)
     a.op('and', '#', 0xFF)
     a.bra('rel', 'draw_option')
     a.label('modifier_up')
     a.lda('long', CHOOSER)
-    a.op('and', '#', 0x3F)
-    a.cmp('#', 0x28)
+    a.op('and', '#', 0xFF)
+    a.cmp('#', MODIFIER_START + MODIFIER_STRIDE)
     a.bcc('rel', 'wait')
     a.sec()
-    a.sbc('#', 8)
+    a.sbc('#', MODIFIER_STRIDE)
     a.bra('rel', 'draw_option')
     a.label('modifier_down')
     a.lda('long', CHOOSER)
-    a.op('and', '#', 0x3F)
-    a.cmp('#', 0x38)
+    a.op('and', '#', 0xFF)
+    a.cmp('#', GROWTH_ROW)
     a.bcs('rel', 'wait')
     a.clc()
-    a.adc('#', 8)
+    a.adc('#', MODIFIER_STRIDE)
     a.bra('rel', 'draw_option')
     a.label('first_option')
     a.lda('#', 0x10)
@@ -273,25 +307,38 @@ def campaign_menu(a, gfx, size, classic, casual, modifier_base, *modifiers):
     a.rts()
     a.label('draw_modifier')
     a.pla()
-    a.op('and', '#', 0x1F)
+    a.op('and', '#', 0x3F)
+    a.cmp('#', FOLLOW_UP_ROW - MODIFIER_START)
+    a.bcc('rel', 'draw_binary_band')
+    a.op('and', '#', MODIFIER_STRIDE - 1)
+    a.op('ora', '#', FOLLOW_UP_ROW - MODIFIER_START)  # none of the first three rows is selected
+    a.label('draw_binary_band')
     a.jsr('abs', 'draw_modifier_rows')
-    a.lda('long', CHOOSER)
-    a.op('and', '#', 0x18)
-    a.cmp('#', 0x18)
-    a.lda('#', 0)
-    a.rol()  # carry set for the fourth row, selecting its cursor variant
-    a.sta('dp', 0)
-    a.lda('long', GROWTH_CHOICE)
-    a.op('and', '#', 0xFF)
-    a.asl()
-    a.adc('dp', 0)
-    a.jsr('abs', 'draw_growth_row')
+    for name, row, choice, *_ in EXTRA_ROWS:
+        # Convert equality into an offset of one for the selected artwork.
+        a.lda('long', CHOOSER)
+        a.op('and', '#', 0xF8)
+        a.cmp('#', row)
+        a.bne('rel', f'{name}_unselected')
+        a.lda('#', 1)
+        a.bra('rel', f'{name}_cursor_offset')
+        a.label(f'{name}_unselected')
+        a.lda('#', 0)
+        a.label(f'{name}_cursor_offset')
+        a.sta('dp', 0)
+        a.lda('long', choice)
+        a.op('and', '#', 0xFF)
+        a.asl()
+        a.adc('dp', 0)
+        a.jsr('abs', f'draw_{name}_row')
     a.rts()
 
-    for name, start, end, addresses in (
-        ('modifier_rows', MODIFIER_BAND, GROWTH_BAND, modifiers[:MODIFIER_MAPS]),
-        ('growth_row', GROWTH_BAND, GROWTH_BAND_END, modifiers[MODIFIER_MAPS:]),
-    ):
+    offset = 0
+    names = ('modifier_rows', *(f'{row[0]}_row' for row in EXTRA_ROWS))
+    for band, (name, count) in enumerate(zip(names, BAND_MAP_COUNTS)):
+        start, end = BAND_BOUNDS[band:band + 2]
+        addresses = modifiers[offset:offset + count]
+        offset += count
         a.label(f'draw_{name}')
         a.asl()
         a.tax()
@@ -346,9 +393,11 @@ def campaign_menu(a, gfx, size, classic, casual, modifier_base, *modifiers):
     store_byte(a, MODE)
     a.lda('#', 0)
     store_byte(a, GROWTH_CHOICE)
+    store_byte(a, MIRACLE_CHOICE)
+    store_byte(a, FOLLOW_UP_CHOICE)
     a.lda('#', 1)
     store_byte(a, trade.PAGE)
-    a.lda('#', 0x20)
+    a.lda('#', MODIFIER_START)
     store_byte(a, CHOOSER)
     queue_title_graphic(a, modifier_base, 0x800, TITLE_MAP)
     a.bra('far', 'wait')
@@ -390,6 +439,13 @@ def campaign_menu(a, gfx, size, classic, casual, modifier_base, *modifiers):
     for _ in range(growth.MODE_SHIFT):
         a.asl()
     a.op('ora', 'dp', 0)
+    for choice, bit in ((MIRACLE_CHOICE, MIRACLE_BIT), (FOLLOW_UP_CHOICE, FOLLOW_UP_BIT)):
+        a.sta('dp', 0)
+        a.lda('long', choice)
+        a.op('and', '#', 1)
+        for _ in range(bit):
+            a.asl()
+        a.op('ora', 'dp', 0)
     store_byte(a, convoy.MODE)
     a.lda('#', 0)
     a.sta('long', gold.LOW)
@@ -717,6 +773,43 @@ def description_picture():
     return picture
 
 
+def miracle_hooks(a):
+    a.label('miracle_activation_flags')
+    a.lda('long', convoy.MODE)
+    a.bit('#', 1 << MIRACLE_BIT)
+    a.beq('rel', 'miracle_original_flags')
+    # The strike routine has already checked the defender's Miracle skill.
+    # Treat its activation flag as set for a living defender. The caller
+    # still checks the HP threshold and uses the original Avoid table.
+    a.jsl('long', 0x8498C6)
+    a.cmp('#', 0)
+    a.beq('rel', 'miracle_flags_done')
+    a.lda('#', 0x0080)
+    a.label('miracle_flags_done')
+    a.rtl()
+    a.label('miracle_original_flags')
+    a.jml('long', 0x8495E5)
+
+
+def follow_up_hooks(a):
+    # OR into the live class skill word used by HasSkill and the status list.
+    # The underlying character, class and inheritance records stay intact.
+    a.label('global_follow_up')
+    a.lda('abs,x', 0x001C)
+    a.pha()
+    a.lda('long', convoy.MODE)
+    a.bit('#', 1 << FOLLOW_UP_BIT)
+    a.beq('rel', 'follow_up_original')
+    a.pla()
+    a.op('ora', '#', FOLLOW_UP_SKILL)
+    a.bra('rel', 'follow_up_return')
+    a.label('follow_up_original')
+    a.pla()
+    a.label('follow_up_return')
+    a.plx()
+    a.jml('long', 0x87A6E3)
+
+
 def apply(rom, far, traded_names):
     description_slot = 138  # first unused Naga item-help slot, not an item ID
     picture = description_picture()
@@ -744,6 +837,8 @@ def apply(rom, far, traded_names):
         trade.action_label(rom, far, 'Convoy', trade.CONVOY_ACTION_ROW, trade.CONVOY_LABEL_TILE))
     convoy.emit(a)
     growth.emit(a)
+    miracle_hooks(a)
+    follow_up_hooks(a)
     a.origin = far.alloc(len(a.assemble()))
     code = a.assemble()
     rom[a.origin:a.origin + len(code)] = code
@@ -765,6 +860,8 @@ def apply(rom, far, traded_names):
     hook(0x87FBEC, '48 BD 03 00', 'convoy_save_owner', jump=True)
     hook(0x87FC8B, 'BD 03 00 89 00 FE', 'convoy_load_owner', jump=True)
     growth.hooks(hook)
+    hook(0x84E583, '22 E5 95 84', 'miracle_activation_flags')
+    hook(0x87A6DF, 'BD 1C 00 FA', 'global_follow_up', jump=True)
     hook(0x87EF57, 'BD 05 00 29 FF 00', 'castle_services')
     hook(0x91E6D8, '9C 5A 18 9C 64 18', 'new_game', jump=True)
     hook(0x84B944, '22 82 A9 84', 'record_defeat')

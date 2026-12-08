@@ -206,7 +206,17 @@ menu. If a reward is sent to Supply while the convoy is full, it waits
 until a space opens. The convoy and its items carry into Chapter 6.
 Use the updated PC port and the matching Li'l Nordion patch together.
 
-Growth Modifier is the fourth row. Use Left and Right to cycle the options.
+Global Follow-Up is the fourth row and defaults to No. Yes gives the
+Follow-Up skill to every unit, including enemies. Follow-up attacks still
+require higher attack speed and a usable weapon. The choice is saved with
+the campaign.
+
+Miracle Avoid is the fifth row. First Combat keeps the original activation
+rules. Always Active gives a unit with Miracle its normal Avoid bonus at
+1–10 HP, including when it retries the Arena after losing. The choice is
+saved with the campaign.
+
+Growth Modifier is the sixth row. Use Left and Right to cycle the options.
 The selected setting applies to the player army and current allies. It
 affects level-ups, children's starting levels, and allied generic units'
 class growths. Enemy and neutral armies use their original rates.
