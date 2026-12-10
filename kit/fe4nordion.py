@@ -295,11 +295,29 @@ def graphics_asset(rom, far, name, size, compressed=False):
     return dest
 
 
-def apply_world_map(rom, far):
-    # The narration grid occupies one 32-column BG3 page. Wrap its scrolling
-    # within that page so a widened viewport cannot sample adjacent graphics.
+def apply_narration_layers(rom, far):
+    # During the map band, BG3 wraps within the grid's own page so scrolling
+    # cannot sample the second page at the edges.
     bugfixes.patch_bytes(rom, 0x80B5A2, bytes.fromhex('29 FC 09 01 85 78'),
                          bytes.fromhex('29 FC EA EA 85 78'))
+    # During the lower panel, the IRQ blanks the display to switch BG2 to the
+    # dialogue frame. Widen BG3 here so the text on its second page is visible.
+    # VBlank restores the grid's one-page setting from $78 for the next frame.
+    a = Asm(0, m16=False)
+    a.lda('dp', 0x78)
+    a.ora('#', 1)
+    a.sta('abs', 0x2109)
+    a.lda('#', 0)
+    a.sta('abs', 0x210F)  # displaced low-byte write to BG2 horizontal scroll
+    a.rtl()
+    code = a.assemble()
+    address = far.alloc(len(code), upper_half=True)
+    rom[address:address + len(code)] = code
+    bugfixes.patch_bytes(rom, 0x8B96A0, bytes.fromhex('A9 00 8D 0F 21'),
+                         b'\x22' + address.to_bytes(3, 'little') + b'\xEA')
+
+
+def apply_world_map(rom, far):
     tiles = graphics_asset(rom, far, 'WorldMap.4bpp.fe4', 0x6000, compressed=True)
     pointer = snes_to_file(0x80B623)
     if rom[pointer:pointer + 3] != bytes.fromhex('10 00 41'):
@@ -628,6 +646,7 @@ def main():
     casual.apply(rom, far, traded_names)
     gold.apply(rom, far)
     status.apply(rom, far)
+    apply_narration_layers(rom, far)
     lib.fix_checksum(rom)
     fe4hack.write_ips(bytes(copier) + source, bytes(copier) + rom, args.output)
     skill_count = sum(row['kind'] == 'skill' for row in mappings)
