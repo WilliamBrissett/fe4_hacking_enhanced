@@ -14,6 +14,8 @@
 #define MAP_GRID_ROW  0x80
 #define MAP_MASK      0x0596   // $7E:0596: the metatile mask the game's draw code ANDs each cell with ($3FF);
                                // the bits above it are area flags (chapters 2-5 and 7-11 use them)
+#define GAME_MODE     0x0300
+#define WORLD_MAP_MODE 0x0D
 #define CAM_LIMITS    0x0740   // $7E:0740: camera min x, max x, min y, max y (pixels)
 #define RANGE_GRID    0x179EE  // $7E:79EE + y*64 + x: 0 = none, $80 = attack border, else reachable
 
@@ -39,6 +41,12 @@ static int is_map_line(const Ppu* p) {
 static int is_battle_bg_line(const Ppu* p) {
   const BgLayer* b = &p->bgLayer[1];
   return p->mode == 1 && b->tilemapAdr == 0x6000 && b->tilemapWider && p->layer[1].mainScreenEnabled;
+}
+
+static bool has_world_map_grid(const Ppu* p, const Snes* s) {
+  const BgLayer* b = &p->bgLayer[2];
+  return rd16(s, GAME_MODE) == WORLD_MAP_MODE && b->tilemapAdr == 0x5800 &&
+    b->tileAdr == 0x4000 && !b->tilemapHigher;
 }
 
 static uint16_t map_tile(Ppu* p, int layer, int px, int py, bool* opaque, void* ctx);
@@ -80,9 +88,10 @@ static void policy(Ppu* p, int line, PpuWideLine* out, void* ctx) {
     out->innerFix = fe4wide_selftest ? 128 : 8; // the game masks 8 columns at each edge to hide tile streaming
     out->layerMode[0] = PPU_WIDE_VIRTUAL;
     out->layerMode[1] = PPU_WIDE_HIDE;
-    // BG3 scrolling with the map = movement/attack range overlay
+    // Narration has a separate BG3 grid. On the tactical map BG3 can show attack ranges.
     const BgLayer* b3 = &p->bgLayer[2];
-    out->layerMode[2] = (b3->tilemapAdr == 0x5800 && b3->hScroll == p->bgLayer[0].hScroll && b3->vScroll == p->bgLayer[0].vScroll && c->rangeOk)
+    out->layerMode[2] = (has_world_map_grid(p, s) ||
+        (b3->tilemapAdr == 0x5800 && b3->hScroll == p->bgLayer[0].hScroll && b3->vScroll == p->bgLayer[0].vScroll && c->rangeOk))
       ? PPU_WIDE_VIRTUAL : PPU_WIDE_HIDE;
     out->layerMode[3] = PPU_WIDE_HIDE;
     return;
@@ -111,11 +120,16 @@ static void policy(Ppu* p, int line, PpuWideLine* out, void* ctx) {
   }
 }
 
-// map tile word for world pixel (px, py): BG1 = terrain, BG3 = range overlay
+// map tile word for world pixel (px, py): BG1 = terrain, BG3 = grid or range overlay
 static uint16_t map_tile(Ppu* p, int layer, int px, int py, bool* opaque, void* ctx) {
   Snes* s = (Snes*)ctx;
   if(ctx >= (void*)ctxs && ctx < (void*)(ctxs + 4)) s = ((Ctx*)ctx)->s;
-  (void)p;
+  if(layer == 2 && has_world_map_grid(p, s)) {
+    // The grid repeats across the first 32 columns. The adjacent VRAM page
+    // contains other data that the normal left-edge mask keeps offscreen.
+    *opaque = true;
+    return p->vram[0x5800 + ((py >> 3) & 31) * 32 + ((px >> 3) & 31)];
+  }
   *opaque = false;
   Bounds bd;
   py &= 0x3ff; // vertical scroll wraps (camera y = vScroll + 1)

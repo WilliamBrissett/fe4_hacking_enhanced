@@ -14,10 +14,12 @@ import fe4hack
 import fe4lib as lib
 import fe4lz
 import fe4names as names
+import fe4nordion_adept as adept
 import fe4nordion_ai as enemy_ai
 import fe4nordion_battle as battle
 import fe4nordion_bugfixes as bugfixes
 import fe4nordion_casual as casual
+import fe4nordion_convoy as convoy
 import fe4nordion_gold as gold
 import fe4nordion_magic as magic_swords
 import fe4nordion_weapons as killer_weapons
@@ -294,6 +296,10 @@ def graphics_asset(rom, far, name, size, compressed=False):
 
 
 def apply_world_map(rom, far):
+    # The narration grid occupies one 32-column BG3 page. Wrap its scrolling
+    # within that page so a widened viewport cannot sample adjacent graphics.
+    bugfixes.patch_bytes(rom, 0x80B5A2, bytes.fromhex('29 FC 09 01 85 78'),
+                         bytes.fromhex('29 FC EA EA 85 78'))
     tiles = graphics_asset(rom, far, 'WorldMap.4bpp.fe4', 0x6000, compressed=True)
     pointer = snes_to_file(0x80B623)
     if rom[pointer:pointer + 3] != bytes.fromhex('10 00 41'):
@@ -607,6 +613,7 @@ def main():
     chapters = apply_chapters(rom, mappings, args.font, far, space)
     apply_skills(rom, mappings)
     count, hits, overflow = dialogue_changes(source, mappings, far, rom)
+    adept.apply(rom, far, space, convoy.MODE, casual.FOLLOW_UP_BIT, fit_dialogue)
     bugfixes.apply(rom, far)
     hits.update(blood_labels)
     killer_weapons.apply(rom, far, space)
@@ -617,6 +624,7 @@ def main():
                     for kind, id_, slot in names.rows_for(rom) if kind == 'item'}
     traded_names.update((row['id'], row['name']) for row in slots if row['kind'] == 'item')
     traded_names.update((item, label) for item, label, *_ in killer_weapons.WEAPONS)
+    traded_names[adept.ADEPT_RING] = adept.RING_NAME
     casual.apply(rom, far, traded_names)
     gold.apply(rom, far)
     status.apply(rom, far)

@@ -4,6 +4,7 @@ import fe4lib as lib
 import fe4names as names
 from asm65816 import Asm
 from dis65816 import snes_to_file
+import fe4nordion_adept as adept
 
 # ID, name, ordinary weapon whose graphics we reuse, weight, might, hit.
 WEAPONS = (
@@ -38,8 +39,24 @@ def install(rom, far, asm):
     return address.to_bytes(3, 'little')
 
 
+def write_item_name(rom, far, item, name):
+    pix, width = names.render(name)
+    slot = names.SLOTS + (1024 + item) * 16
+    if any(rom[slot:slot + 16]):
+        raise ValueError(f'occupied name slot for {name}')
+    right = names.right_align(pix, width * 8)
+    for variant, image in enumerate((pix, right)):
+        tiles = names.to_tiles(image, width)
+        address = far.alloc(len(tiles))
+        rom[address:address + len(tiles)] = tiles
+        offset = slot + 4 * variant
+        rom[offset:offset + 4] = bytes([width]) + address.to_bytes(3, 'little')
+    rom[slot + 8:slot + 16] = names.encode_name(name, 8).ljust(8, b'\0')
+
+
 def add_records(rom, far, space):
-    first, records = space.alloc(0x830000, lib.ITEM_SIZE * len(WEAPONS))
+    ring_offset = lib.ITEM_SIZE * len(WEAPONS)
+    first, records = space.alloc(0x830000, ring_offset + lib.RING_SIZE)
     for index, (item, name, art, weight, might, hit) in enumerate(WEAPONS):
         offset = lib.ITEMS + art * lib.ITEM_SIZE
         record = bytearray(rom[offset:offset + lib.ITEM_SIZE])
@@ -51,25 +68,19 @@ def add_records(rom, far, space):
         offset = first + index * lib.ITEM_SIZE
         rom[offset:offset + lib.ITEM_SIZE] = record
 
-        pix, width = names.render(name)
-        slot = names.SLOTS + (1024 + item) * 16
-        if any(rom[slot:slot + 16]):
-            raise ValueError(f'occupied name slot for {name}')
-        right = names.right_align(pix, width * 8)
-        for variant, image in enumerate((pix, right)):
-            tiles = names.to_tiles(image, width)
-            address = far.alloc(len(tiles))
-            rom[address:address + len(tiles)] = tiles
-            offset = slot + 4 * variant
-            rom[offset:offset + 4] = bytes([width]) + address.to_bytes(3, 'little')
-        rom[slot + 8:slot + 16] = names.encode_name(name, 8).ljust(8, b'\0')
+        write_item_name(rom, far, item, name)
+
+    rom[first + ring_offset:first + ring_offset + lib.RING_SIZE] = adept.record(rom)
+    write_item_name(rom, far, adept.ADEPT_RING, adept.RING_NAME)
 
     # Return the bank-$83 record pointer through the existing getter's epilogue.
     a = Asm(0)
-    for index, (item, *_rest) in enumerate(WEAPONS):
+    offsets = [(item, index * lib.ITEM_SIZE) for index, (item, *_rest) in enumerate(WEAPONS)]
+    offsets.append((adept.ADEPT_RING, ring_offset))
+    for item, offset in offsets:
         a.cmp('#', item)
         a.bne('rel', f'next_{item}')
-        a.lda('#', (records & 0xffff) + index * lib.ITEM_SIZE)
+        a.lda('#', (records & 0xffff) + offset)
         a.jml('long', 0x87E33A)
         a.label(f'next_{item}')
     a.asl()
@@ -83,7 +94,10 @@ def add_presentation(rom, far):
     # Menu icons and battle-weapon graphics have separate, bounded ID tables.
     for site, table in ((0x8BBEA3, 0x8BBED5), (0xD586BB, 0x998725)):
         a = Asm(0)
-        for item, _, art, *_stats in WEAPONS:
+        icons = [(item, art) for item, _, art, *_stats in WEAPONS]
+        if site == 0x8BBEA3:
+            icons.append((adept.ADEPT_RING, adept.PURSUIT_RING))
+        for item, art in icons:
             a.cpx('#', 2 * item)
             a.bne('rel', f'next_{item}')
             a.lda('long', table + 2 * art)
@@ -100,10 +114,14 @@ def add_presentation(rom, far):
         (0x87E46D, '0a 18 6f 0e 80 83', 0x87E473),
     ):
         a = Asm(0)
-        for item, _, art, *_stats in WEAPONS:
+        aliases = [(item, art if site == 0x9E8E01 else CRITICAL_TEMPLATE)
+                   for item, _, art, *_stats in WEAPONS]
+        if site == 0x87E46D:
+            aliases.append((adept.ADEPT_RING, adept.PURSUIT_RING))
+        for item, template in aliases:
             a.cmp('#', item)
             a.bne('rel', f'next_{item}')
-            a.lda('#', art if site == 0x9E8E01 else CRITICAL_TEMPLATE)
+            a.lda('#', template)
             a.bra('rel', 'done')
             a.label(f'next_{item}')
         a.label('done')

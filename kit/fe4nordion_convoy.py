@@ -1,6 +1,7 @@
 """Shared Supply backed by the game's saved physical item records."""
 
 from fe4nordion_weapons import WEAPONS
+from fe4nordion_adept import ADEPT_RING, PURSUIT_RING
 
 MODE = 0x7E52B4  # permanent event flag 232
 HOST = 0x7FFD18
@@ -18,7 +19,7 @@ ITEM_BYTES = 144 * 6  # physical copies covered by the stock save codec
 
 
 def categories(rom):
-    """Match the bank $83 item lookup, including broken weapons and new killers."""
+    """Match the bank $83 item lookup, including broken weapons and new items."""
     def word(addr):
         return int.from_bytes(rom[addr:addr + 2], 'little')
 
@@ -33,6 +34,7 @@ def categories(rom):
             kinds[item] = 1 + rom[record + 10]
     for item, _, art, *_ in WEAPONS:
         kinds[item] = kinds[art]
+    kinds[ADEPT_RING] = kinds[PURSUIT_RING]
     return b'FE4CNVY1' + kinds
 
 
