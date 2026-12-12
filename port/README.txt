@@ -121,8 +121,10 @@ Voice Acting defaults to Off. On mutes the dialogue typing sound and plays
 any available recordings alongside the game's music, custom music and
 other effects. The setting applies to this installation.
 
-Put recordings under voices next to FE4.exe. Launch with --voice-log to
-see the exact folder and filename for each dialogue cue in fe4port.log.
+Copy the repository's voices folder next to FE4.exe. CUES.tsv lists the
+recording paths by chapter and scene. Keep routes.tsv with the folder so
+the port can find recordings in the grouped paths. Launch with --voice-log
+to see the exact path for dialogue as it plays in fe4port.log.
 For example, the first Prologue world-map narration cue in the Li'l
 Nordion build uses voices/chapter-00/scene-narration/783EC5.ogg. WAV, FLAC
 and MP3 also work. See voices/README.md in the source repository for the

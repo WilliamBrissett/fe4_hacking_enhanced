@@ -1,6 +1,7 @@
 #include "voices.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #ifdef _WIN32
 #include <direct.h>
@@ -22,6 +23,7 @@ enum {
   MODE = 0x0300, STEP = 0x0304, OPTIONS = 0x29, WORLD_MAP = 0x0d,
   CHAPTER = 0x0d6a, EVENT_ACTIVE = 0x171a, EVENT_ID = 0x1732, EVENT_SCRIPT = 0x1738,
   SCENE_TABLE = 0xfe8bf, SCENE_COUNT = 562,
+  EPILOGUE = 12, SHARED = 13,
   CURSOR = 0x18400, CURSOR_MOVE = 0x18428, SHOW_ENEMY_AI = 0x1842c,
   B = 1, SELECT = 4, UP = 16, DOWN = 32, LEFT = 64, RIGHT = 128,
   A = 256, L = 1024, R = 2048
@@ -30,6 +32,15 @@ enum {
 static bool supported, enabled, logCues, newLine, skipping, focused;
 static uint16_t previousButtons, suppressedButtons;
 static char root[1100];
+static unsigned messageStart;
+
+typedef struct {
+  unsigned chapter, key;
+  char kind, folder[48];
+} VoiceRoute;
+
+static VoiceRoute* routes;
+static size_t routeCount;
 
 static unsigned word(const uint8_t* ram, unsigned at) {
   return ram[at] | (unsigned)ram[at + 1] << 8;
@@ -45,6 +56,42 @@ void voices_reset(void) {
   skipping = false;
   focused = false;
   previousButtons = suppressedButtons = 0;
+  messageStart = 0;
+}
+
+static void load_routes(void) {
+  free(routes);
+  routes = NULL;
+  routeCount = 0;
+  char path[1200];
+  snprintf(path, sizeof path, "%s/routes.tsv", root);
+  FILE* f = fopen(path, "r");
+  if(!f) return;
+  size_t capacity = 0;
+  char line[256];
+  while(fgets(line, sizeof line, f)) {
+    VoiceRoute entry = {0};
+    if(sscanf(line, "%u %c%x %47s", &entry.chapter, &entry.kind, &entry.key, entry.folder) != 4 ||
+       entry.chapter > SHARED || (entry.kind != 'S' && entry.kind != 'T') ||
+       entry.folder[0] == '/' ||
+       strspn(entry.folder, "abcdefghijklmnopqrstuvwxyz0123456789-ABCDEF/") != strlen(entry.folder)) continue;
+    if(routeCount == capacity) {
+      size_t next = capacity ? capacity * 2 : 256;
+      VoiceRoute* grown = realloc(routes, next * sizeof *routes);
+      if(!grown) break;
+      routes = grown;
+      capacity = next;
+    }
+    routes[routeCount++] = entry;
+  }
+  fclose(f);
+}
+
+static const VoiceRoute* find_route(unsigned chapter, char kind, unsigned key) {
+  for(size_t i = 0; i < routeCount; i++)
+    if(routes[i].chapter == chapter && routes[i].kind == kind && routes[i].key == key)
+      return &routes[i];
+  return NULL;
 }
 
 bool voices_init(const uint8_t* rom, int len, const char* directory, bool log, bool on) {
@@ -68,6 +115,7 @@ bool voices_init(const uint8_t* rom, int len, const char* directory, bool log, b
   logCues = log;
   snprintf(root, sizeof root, "%s", directory);
   if(logCues) MKDIR(root);
+  load_routes();
   return true;
 }
 
@@ -76,37 +124,69 @@ bool voices_interpret(uint32_t pc) {
     (pc == DIALOGUE_START || pc == DIALOGUE_CHARACTER || pc == DIALOGUE_CONTROL || pc == DIALOGUE_SOUND);
 }
 
+static void chapter_folder(char* folder, size_t length, unsigned chapter) {
+  if(chapter < EPILOGUE) snprintf(folder, length, "chapter-%02u", chapter);
+  else snprintf(folder, length, "%s", chapter == SHARED ? "shared" : "epilogue");
+}
+
+static void make_scene_folders(char* path) {
+  // The root can be absolute. Only create the components appended to it.
+  for(char* p = path + strlen(root) + 1; *p; p++) {
+    if(*p == '/') { *p = 0; MKDIR(path); *p = '/'; }
+  }
+  MKDIR(path);
+}
+
+static bool open_clip(const char* folder, const char* scene, unsigned address) {
+  static const char* extensions[] = { "ogg", "flac", "wav", "mp3" };
+  char path[1240];
+  for(unsigned i = 0; i < sizeof extensions / sizeof *extensions; i++) {
+    snprintf(path, sizeof path, "%s/%s/%s/%06X.%s", root, folder, scene, address, extensions[i]);
+    if(voice_clip_start(path)) return true;
+  }
+  return false;
+}
+
 static void play_line(Snes* s, unsigned address) {
   const uint8_t* ram = s->ram;
   unsigned chapter = word(ram, CHAPTER);
+  if(chapter >= EPILOGUE) chapter = EPILOGUE;
   unsigned scene = word(ram, EVENT_ID);
-  char folder[20], sceneFolder[24];
-  if(chapter < 12) snprintf(folder, sizeof folder, "chapter-%02u", chapter);
-  else snprintf(folder, sizeof folder, "epilogue");
-  if(word(ram, MODE) == WORLD_MAP) snprintf(sceneFolder, sizeof sceneFolder, "scene-narration");
-  else if(word(ram, EVENT_ACTIVE) && scene < SCENE_COUNT &&
-          pointer(s->cart->rom, SCENE_TABLE + scene * 3) == pointer(ram, EVENT_SCRIPT))
-    snprintf(sceneFolder, sizeof sceneFolder, "scene-%03u", scene);
-  else snprintf(sceneFolder, sizeof sceneFolder, "scene-other");
+  bool narration = word(ram, MODE) == WORLD_MAP;
+  bool numbered = word(ram, EVENT_ACTIVE) && scene < SCENE_COUNT &&
+                  pointer(s->cart->rom, SCENE_TABLE + scene * 3) == pointer(ram, EVENT_SCRIPT);
+  char folder[20], legacyFolder[20], legacyScene[24], fallback[48];
+  chapter_folder(legacyFolder, sizeof legacyFolder, chapter);
+  if(narration) snprintf(legacyScene, sizeof legacyScene, "scene-narration");
+  else if(numbered) snprintf(legacyScene, sizeof legacyScene, "scene-%03u", scene);
+  else snprintf(legacyScene, sizeof legacyScene, "scene-other");
+
+  const VoiceRoute* route = chapter >= 11 ? find_route(EPILOGUE, 'T', address) : NULL;
+  if(!route && !narration) route = find_route(chapter, 'T', address);
+  if(!route && !narration && numbered) {
+    route = find_route(chapter, 'S', scene);
+    if(!route && chapter >= 11) route = find_route(EPILOGUE, 'S', scene);
+    if(!route) route = find_route(SHARED, 'S', scene);
+  }
+  if(!route && !narration) route = find_route(SHARED, 'T', address);
+  chapter_folder(folder, sizeof folder, route ? route->chapter : chapter);
+  if(narration) snprintf(fallback, sizeof fallback, "%s", legacyScene);
+  else if(numbered) snprintf(fallback, sizeof fallback, "events/%s", legacyScene);
+  else snprintf(fallback, sizeof fallback, "other/dialogue-%06X", messageStart ? messageStart : address);
+  const char* sceneFolder = route ? route->folder : fallback;
 
   voice_clip_stop();
-  char scenePath[1160];
-  snprintf(scenePath, sizeof scenePath, "%s/%s/%s", root, folder, sceneFolder);
   if(logCues) {
-    char chapterPath[1120];
-    snprintf(chapterPath, sizeof chapterPath, "%s/%s", root, folder);
-    MKDIR(chapterPath);
-    MKDIR(scenePath);
+    char scenePath[1200];
+    snprintf(scenePath, sizeof scenePath, "%s/%s/%s", root, folder, sceneFolder);
+    make_scene_folders(scenePath);
     printf("Voice cue at frame %u: voices/%s/%s/%06X\n", s->frames, folder, sceneFolder, address);
     fflush(stdout);
   }
   if(!enabled || skipping) return;
-  static const char* extensions[] = { "ogg", "flac", "wav", "mp3" };
-  char path[1200];
-  for(unsigned i = 0; i < sizeof extensions / sizeof *extensions; i++) {
-    snprintf(path, sizeof path, "%s/%06X.%s", scenePath, address, extensions[i]);
-    if(voice_clip_start(path)) break;
-  }
+  if(!open_clip(folder, sceneFolder, address) &&
+     (strcmp(folder, legacyFolder) || strcmp(sceneFolder, legacyScene)))
+    open_clip(legacyFolder, legacyScene, address);
 }
 
 void voices_step(Cpu* cpu) {
@@ -121,6 +201,7 @@ void voices_step(Cpu* cpu) {
   const uint8_t* ram = s->ram;
   if(pc == DIALOGUE_START) {
     voice_clip_stop();
+    messageStart = pointer(ram, TEXT_POINTER);
     newLine = true;
   } else if(pc == DIALOGUE_CONTROL) {
     // Normal line wraps stay in the same clip. A new speaker, page or
