@@ -1,6 +1,7 @@
 // Draw the trade inventory in the game's 256x224 picture, before video scaling.
 #include <stdio.h>
 #include "trade.h"
+#include "voices.h"
 
 enum {
   PANEL_DARK = 0x11192B, PANEL_BLUE = 0x243C60, PANEL_LIGHT = 0x375E89,
@@ -192,5 +193,22 @@ void trade_draw(const TradeView* view, const uint8_t* rom, uint32_t* pixels, int
     text(&screen, "A: Select", 25, 179, 86);
     text(&screen, "B: Back", 87, 179, 146);
     if(view->count > 2) text(&screen, "L or R: Change ally", 147, 179, 236);
+  }
+}
+
+void voices_options_draw(const uint8_t* rom, uint32_t* pixels, int stride, int scale, bool enabled) {
+  TradeScreen screen = { pixels + (stride - 256 * scale) / 2, stride, scale, rom };
+  bool focused = voices_options_focused();
+  // Reuse the right header so every native setting can show its full help text.
+  fill(&screen, 159, 8, 89, 16, focused ? PANEL_LIGHT : PANEL_BLUE);
+  if(focused) cursor(&screen, 162, 13);
+  text(&screen, "Voice Acting", 167, 10, 227);
+  text(&screen, enabled ? "On" : "Off", 230, 10, 248);
+  if(focused) {
+    fill(&screen, 159, 33, 89, 119, PANEL_DARK);
+    text(&screen, "Left or Right", 165, 36, 246);
+    text(&screen, "Mutes typing", 165, 60, 246);
+    text(&screen, "sounds when On.", 165, 76, 246);
+    text(&screen, "Up to go back", 165, 128, 246);
   }
 }

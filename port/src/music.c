@@ -171,7 +171,7 @@ static int src_open_path(Src* s, const char* path, const char* name) {
     s->type = T_PCM; s->f = f; s->rate = 44100; s->ch = 2; s->len = (uint64_t)(n - 8) / 4;
     s->loopStart = hd[4] | hd[5] << 8 | hd[6] << 16 | (uint32_t)hd[7] << 24;
   } else return 0;
-  if(s->ch < 1 || s->rate < 8000) { src_close(s); return 0; }
+  if(s->ch < 1 || s->ch > 8 || s->rate < 8000) { src_close(s); return 0; }
   if(s->type != T_PCM && s->type != T_OGG) read_sidecar(s, path);
   else if(s->type == T_OGG && !s->loopStart && !s->loopEnd) read_sidecar(s, path);
   if(s->loopEnd > s->len || s->loopEnd <= s->loopStart) s->loopEnd = 0;
@@ -302,6 +302,60 @@ void music_mix(int16_t* buf, int n, int volume) {
     while(frac >= 1.0) {
       frac -= 1.0; cur[0] = nxt[0]; cur[1] = nxt[1];
       if(!next_frame(nxt)) { playing = 0; return; }
+    }
+  }
+}
+
+// A one-shot voice channel with its own decoder, buffer and resampler.
+// Music starts, fades and loop points have no effect on this channel.
+static Src voice;
+static int16_t voiceBuf[2048], voiceCur[2], voiceNext[2];
+static int voiceCount, voiceIndex;
+static double voicePhase;
+
+static int voice_sample(int16_t* frame) {
+  if(voiceIndex == voiceCount) {
+    voiceCount = src_read(&voice, voiceBuf, 1024);
+    voiceIndex = 0;
+    if(!voiceCount) return 0;
+  }
+  frame[0] = voiceBuf[2 * voiceIndex];
+  frame[1] = voiceBuf[2 * voiceIndex + 1];
+  voiceIndex++;
+  return 1;
+}
+
+void voice_clip_stop(void) {
+  if(voice.type) src_close(&voice);
+}
+
+int voice_clip_start(const char* path) {
+  voice_clip_stop();
+  if(!src_open_path(&voice, path, path)) return 0;
+  voiceCount = voiceIndex = 0;
+  voicePhase = 0;
+  if(!voice_sample(voiceCur)) { voice_clip_stop(); return 0; }
+  if(!voice_sample(voiceNext)) memset(voiceNext, 0, sizeof voiceNext);
+  return 1;
+}
+
+void voice_clip_mix(int16_t* buf, int n) {
+  if(!voice.type) return;
+  const double step = (double)voice.rate / 48000.0;
+  for(int i = 0; i < n; i++) {
+    for(int ch = 0; ch < 2; ch++) {
+      int sample = voiceCur[ch] + (int)((voiceNext[ch] - voiceCur[ch]) * voicePhase);
+      int mixed = buf[2 * i + ch] + sample;
+      buf[2 * i + ch] = mixed > 32767 ? 32767 : mixed < -32768 ? -32768 : mixed;
+    }
+    voicePhase += step;
+    while(voicePhase >= 1.0) {
+      voicePhase -= 1.0;
+      memcpy(voiceCur, voiceNext, sizeof voiceCur);
+      if(!voice_sample(voiceNext)) {
+        memset(voiceNext, 0, sizeof voiceNext);
+        if(!voiceCur[0] && !voiceCur[1]) { voice_clip_stop(); return; }
+      }
     }
   }
 }

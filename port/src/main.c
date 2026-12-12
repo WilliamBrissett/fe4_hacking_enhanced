@@ -41,6 +41,7 @@
 #include "music_game.h"
 #include "phase_skip.h"
 #include "trade.h"
+#include "voices.h"
 #include "fe4music_patch.h"
 
 #define PORT_VERSION "1.1"
@@ -58,6 +59,7 @@ typedef struct {
   int loveTracker, loveCorner, loveLayout, lovePopup;   // love tracker overlay (F10) and pop-ups when love goes up
   int growthStatus;     // Select on the status screen shows growth rates
   int customMusic, musicVolume;   // music folder tracks on/off, their volume 0-100
+  int voiceActing;
   int ffText, ffBattle, ffEnemy, ffCursor;  // automatic speed-ups (1 = off)
   SDL_Keycode keys[12];
   int pad[PAD_BINDINGS];          // gamepad bindings (padmap.h)
@@ -88,6 +90,7 @@ static void config_save(void) {
   fprintf(f, "# hover_stats=1 adds MT/HIT/AS/AVO to the unit box on the map (also in the F1 menu)\nhover_stats=%d\n", cfg.hoverstats);
   fprintf(f, "# volume 0-100\nvolume=%d\nmute=%d\n", cfg.volume, cfg.mute);
   fprintf(f, "# custom music from the music folder (1 = on) and its volume 0-100\ncustom_music=%d\nmusic_volume=%d\n", cfg.customMusic, cfg.musicVolume);
+  fprintf(f, "# in-game Voice Acting option (0 = off, 1 = on)\nvoice_acting=%d\n", cfg.voiceActing);
   fprintf(f, "# in-game menu (F1): pause the game while it is open; FPS counter\npause_in_menu=%d\nshow_fps=%d\n", cfg.pauseInMenu, cfg.showFps);
   fprintf(f, "# rank tracker overlay (F9): on/off; corner 0 top left, 1 top right, 2 bottom left, 3 bottom right\nrank_tracker=%d\nrank_corner=%d\n", cfg.rankTracker, cfg.rankCorner);
   fprintf(f, "# love tracker overlay (F10): on/off; corner as above; layout 0 = each woman's top 3, 1 = every couple; pop-up when love goes up\nlove_tracker=%d\nlove_corner=%d\nlove_layout=%d\nlove_popup=%d\n", cfg.loveTracker, cfg.loveCorner, cfg.loveLayout, cfg.lovePopup);
@@ -134,6 +137,7 @@ static void config_load(void) {
     else if(!strcmp(line, "volume")) cfg.volume = atoi(v);
     else if(!strcmp(line, "custom_music")) cfg.customMusic = atoi(v);
     else if(!strcmp(line, "music_volume")) cfg.musicVolume = atoi(v);
+    else if(!strcmp(line, "voice_acting")) cfg.voiceActing = atoi(v) != 0;
     else if(!strcmp(line, "fast_forward")) cfg.turbo = atoi(v);
     else if(!strcmp(line, "faster_text")) cfg.ffText = atoi(v);
     else if(!strcmp(line, "faster_battles")) cfg.ffBattle = atoi(v);
@@ -425,18 +429,27 @@ static TradeHooks tradeHooks;
 
 static bool game_interpret(uint32_t pc) {
   return (nativeMusic && music_game_interpret(pc)) ||
-         (phaseSkipSupported && phase_skip_interpret(pc)) || trade_hook_at(&tradeHooks, pc);
+         (phaseSkipSupported && phase_skip_interpret(pc)) ||
+         voices_interpret(pc) || trade_hook_at(&tradeHooks, pc);
 }
 
 static void game_step(Cpu* cpu) {
   if(nativeMusic) music_game_step(cpu);
   if(phaseSkipSupported) phase_skip_step(cpu);
+  voices_step(cpu);
   uint32_t pc = (uint32_t)cpu->k << 16 | cpu->pc;
   if(trade_hook_at(&tradeHooks, pc) && !cpu->e && !cpu->mf && !cpu->xf &&
      !cpu->intWanted && !cpu->resetWanted && !cpu->stopped && !cpu->waiting) {
     Snes* snes = cpu->mem;
     trade_prepare(&tradeHooks, pc, snes->ram, snes->cart->rom, romLen);
   }
+}
+
+static uint16_t options_buttons(const uint8_t* ram, uint16_t buttons) {
+  int previous = cfg.voiceActing;
+  buttons = voices_options_input(ram, buttons, &cfg.voiceActing);
+  if(previous != cfg.voiceActing) config_save();
+  return buttons;
 }
 
 static void request_music(Snes* snes, int song) {
@@ -454,7 +467,7 @@ static int state_io(Snes* snes, int slot, int save) {
   }
   int n; uint8_t* d = read_file(p, &n); if(!d) return 0;
   int ok = snes_loadState(snes, d, n); free(d);
-  if(ok) phase_skip_reset();
+  if(ok) { phase_skip_reset(); voices_reset(); }
   if(ok && musicAvail) {
     music_game_reset();
     char q[1220]; snprintf(q, sizeof q, "%s.music", p); int mn; uint8_t* m = read_file(q, &mn);
@@ -624,6 +637,8 @@ static void usage(void) {
     "  --freeze ADDR VAL FROM from frame FROM, writes to RAM ADDR (hex) store VAL (hex)\n"
     "  --title TEXT           text for the window title\n"
     "  --music DIR            custom music from DIR instead of the music folder\n"
+    "  --voices DIR           dialogue clips from DIR instead of the voices folder\n"
+    "  --voice-log            print voice clip paths as each dialogue cue plays\n"
     "  --make-pcm IN OUT      write an MSU-1 track (.pcm) for emulators from a music file, then quit\n"
     "  --state-cache FILE     with --turbo-until: start from FILE if it holds that frame, else save it there\n", PORT_VERSION);
 }
@@ -638,6 +653,7 @@ int main(int argc, char** argv) {
   }
   const char* romArg = NULL; int forceInterp = 0, maxFrames = 0, fast = 0, forceSpeed = 0;
   const char* movieArg = NULL; const char* shotArg = NULL; const char* wavArg = NULL; const char* musicArg = NULL;
+  const char* voiceArg = NULL; bool voiceLog = false;
   int turboUntil = 0, loopAt = 0; const char* titleArg = NULL; const char* stateCache = NULL;
   const char* shotDir = NULL; int shotEvery = 0; const char* stateArg = NULL;
   int noMods = 0, testPlay = 0;
@@ -654,6 +670,8 @@ int main(int argc, char** argv) {
     else if(!strcmp(argv[i], "--shotdir") && i + 2 < argc) { shotDir = argv[++i]; shotEvery = atoi(argv[++i]); }
     else if(!strcmp(argv[i], "--wav") && i + 1 < argc) wavArg = argv[++i];
     else if(!strcmp(argv[i], "--music") && i + 1 < argc) musicArg = argv[++i];
+    else if(!strcmp(argv[i], "--voices") && i + 1 < argc) voiceArg = argv[++i];
+    else if(!strcmp(argv[i], "--voice-log")) voiceLog = true;
     else if(!strcmp(argv[i], "--turbo-until") && i + 1 < argc) turboUntil = atoi(argv[++i]);
     else if(!strcmp(argv[i], "--loop-at") && i + 1 < argc) loopAt = atoi(argv[++i]);
     else if(!strcmp(argv[i], "--title") && i + 1 < argc) titleArg = argv[++i];
@@ -740,7 +758,20 @@ int main(int argc, char** argv) {
   music_set_enabled(cfg.customMusic);
   printf("custom music: %s, %d track(s) in the music folder\n",
          nativeMusic ? "native" : legacyMusic ? "legacy MSU-1" : "ROM sound code not recognised", music_count());
-  if(nativeMusic || phaseSkipSupported || tradeHooks.labels >= 0) { cpu_execHook = game_step; rc_forceInterpret = game_interpret; }
+  char voiceDir[1100];
+  if(voiceArg) snprintf(voiceDir, sizeof voiceDir, "%s", voiceArg);
+  else {
+    snprintf(voiceDir, sizeof voiceDir, "%svoices", baseDir);
+    // A build launched from the checkout can also use the repository's folder.
+    if(!file_exists(voiceDir) && file_exists("voices/README.md"))
+      snprintf(voiceDir, sizeof voiceDir, "voices");
+  }
+  bool voicesSupported = voices_init(romData, romLen, voiceDir, voiceLog, cfg.voiceActing);
+  if(!voicesSupported && voiceLog) fprintf(stderr, "Voice cues unavailable for this ROM.\n");
+  if(nativeMusic || phaseSkipSupported || voicesSupported || tradeHooks.labels >= 0) {
+    cpu_execHook = game_step;
+    rc_forceInterpret = game_interpret;
+  }
   if(legacyMusic) { snes_msuRead = music_read; snes_msuWrite = music_write; }
   set_rom_flags(NULL);
 
@@ -917,12 +948,15 @@ int main(int argc, char** argv) {
         snes->ppu->skipRender = (n % 8) != 7;
         uint16_t m = movieArg ? movie_mask(frame + n) : 0;
         if(tradeHooks.labels >= 0) m = trade_buttons(&trade, snes->ram, m);
+        m = options_buttons(snes->ram, m);
         for(int b = 0; b < 12; b++) snes_setButtonState(snes, 1, b, (m >> b) & 1);
         frzFrame = frame + n;
         campaign_begin_frame(snes->ram, campaignSupported);
         if(tradeHooks.labels >= 0) snes->ram[TRADE_HOST] = TRADE_HOST_VERSION;
         if(tradeHooks.categories >= 0) snes->ram[CONVOY_HOST] = CONVOY_HOST_VERSION;
+        voices_before_frame(true);
         if(recompiled) rc_runFrame(snes); else snes_runFrame(snes);
+        voices_after_frame(snes->ram);
         if(tradeHooks.labels >= 0) trade_frame(&trade, snes->ram, snes->cart->rom, romLen, &tradeHooks);
         n++;
       }
@@ -936,7 +970,7 @@ int main(int argc, char** argv) {
         if(!loopAt) { free(loopState); loopState = NULL; }
       }
     }
-    if(loopAt && loopState && frame >= loopAt) { snes_loadState(snes, loopState, loopLen); phase_skip_reset(); trade.open = false; frame = turboUntil; }
+    if(loopAt && loopState && frame >= loopAt) { snes_loadState(snes, loopState, loopLen); phase_skip_reset(); voices_reset(); trade.open = false; frame = turboUntil; }
     if(paused || (menu_visible() && cfg.pauseInMenu)) toRun = 0;
     int ran = 0;
     uint64_t skipDeadline = now + freq / 60;
@@ -944,6 +978,7 @@ int main(int argc, char** argv) {
       uint16_t m = keyState | padNow;
       if(movieArg) m = movie_mask(frame);
       if(tradeHooks.labels >= 0) m = trade_buttons(&trade, snes->ram, m);
+      m = options_buttons(snes->ram, m);
       bool wasActive = phase_skip_active();
       unsigned gameButtons = phase_skip_input(snes->ram, m, lastPadMask);
       if(wasActive != phase_skip_active()) {
@@ -964,7 +999,9 @@ int main(int argc, char** argv) {
       campaign_begin_frame(snes->ram, campaignSupported);
       if(tradeHooks.labels >= 0) snes->ram[TRADE_HOST] = TRADE_HOST_VERSION;
       if(tradeHooks.categories >= 0) snes->ram[CONVOY_HOST] = CONVOY_HOST_VERSION;
+      voices_before_frame(skipping);
       if(recompiled) rc_runFrame(snes); else snes_runFrame(snes);
+      voices_after_frame(snes->ram);
       frame++; ran++;
       phase_skip_frame(snes->ram);
       if(tradeHooks.labels >= 0) trade_frame(&trade, snes->ram, snes->cart->rom, romLen, &tradeHooks);
@@ -1000,7 +1037,10 @@ int main(int argc, char** argv) {
         snes_setSamples(snes, abuf, out);
         int queue = dev && SDL_GetQueuedAudioSize(dev) <= 48000 * 4 / 10;
         // music folder tracks play along with what is heard (the game's sound option "off" silences them too)
-        if(queue || wav) music_mix(abuf, out, (snes->ram[0x4EA] & 0x10) ? 0 : cfg.musicVolume);
+        if(queue || wav) {
+          music_mix(abuf, out, (snes->ram[0x4EA] & 0x10) ? 0 : cfg.musicVolume);
+          voice_clip_mix(abuf, out);
+        }
         int vol = cfg.mute ? 0 : cfg.volume;
         if(vol < 100) for(int i = 0; i < out * 2; i++) abuf[i] = abuf[i] * vol / 100;
         if(queue) SDL_QueueAudio(dev, abuf, out * 4);
@@ -1010,12 +1050,15 @@ int main(int argc, char** argv) {
     if(ran || fast) {
       snes_setPixels(snes, (uint8_t*)px);
       trade_draw(&trade, snes->cart->rom, picture, 512, 2);
+      bool voiceOptions = voices_options_visible(snes->ram);
+      if(voiceOptions) voices_options_draw(snes->cart->rom, picture, 512, 2, cfg.voiceActing);
       SDL_UpdateTexture(tex, NULL, picture, 512 * sizeof *picture);
       if(wideOn) {
         widePicture = wideBuf;
-        if(trade.open) {
+        if(trade.open || voiceOptions) {
           memcpy(wideTrade, wideBuf, sizeof wideTrade);
           trade_draw(&trade, snes->cart->rom, wideTrade, FE4WIDE_W, 1);
+          if(voiceOptions) voices_options_draw(snes->cart->rom, wideTrade, FE4WIDE_W, 1, cfg.voiceActing);
           widePicture = wideTrade;
         }
         SDL_UpdateTexture(wtex, NULL, widePicture, FE4WIDE_W * sizeof *widePicture);
@@ -1096,7 +1139,7 @@ int main(int argc, char** argv) {
       if(act & MA_SAVE_STATE) { char t[64]; snprintf(t, sizeof t, state_io(snes, slot, 1) ? "Saved state %d" : "Couldn't save state %d", slot); menu_notify(t); }
       if(act & (MA_LOAD_STATE | MA_RESET)) growth_vram_forget();
       if(act & MA_LOAD_STATE) { char t[64]; loveResync = 1; snprintf(t, sizeof t, state_io(snes, slot, 0) ? "Loaded state %d" : "No state in slot %d", slot); menu_notify(t); }
-      if(act & MA_RESET) { loveResync = 1; snes_reset(snes, false); phase_skip_reset(); music_game_reset(); music_stop(); menu_notify("Reset"); }
+      if(act & MA_RESET) { loveResync = 1; snes_reset(snes, false); phase_skip_reset(); voices_reset(); music_game_reset(); music_stop(); menu_notify("Reset"); }
       if(act & (MA_MUSIC_RESCAN | MA_MUSIC_TOGGLE)) {
         if(act & MA_MUSIC_RESCAN) music_rescan();
         music_set_enabled(cfg.customMusic);
@@ -1169,6 +1212,7 @@ int main(int argc, char** argv) {
   if(rc_recordMisses) save_learned();
   printf("frames %d; compiled blocks %llu, interpreted ops %llu\n", frame, rc_stats.blocks, rc_stats.interp);
   config_save();
+  voices_reset();
   menu_shutdown();
   if(intermediate) SDL_DestroyTexture(intermediate);
   if(dev) SDL_CloseAudioDevice(dev);

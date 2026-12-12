@@ -111,6 +111,24 @@ MSU-1 patch can still use its compatibility playback path.
 Formats are decoded with stb_vorbis, dr_flac, dr_mp3 and dr_wav (public
 domain / MIT-0).
 
+Voice acting
+------------
+Open Options from the in-game map menu. Press Select, or move Down past the
+last setting, then press Left for Off or Right for On. Press Up, A, or B
+to return to the other Options settings.
+
+Voice Acting defaults to Off. On mutes the dialogue typing sound and plays
+any available recordings alongside the game's music, custom music and
+other effects. The setting applies to this installation.
+
+Put recordings under voices next to FE4.exe. Launch with --voice-log to
+see the exact folder and filename for each dialogue cue in fe4port.log.
+For example, the first Prologue world-map narration cue in the Li'l
+Nordion build uses voices/chapter-00/scene-narration/783EC5.ogg. WAV, FLAC
+and MP3 also work. See voices/README.md in the source repository for the
+folder layout and recording workflow. --voices DIR selects a different
+recording folder.
+
 
 Widescreen
 ----------

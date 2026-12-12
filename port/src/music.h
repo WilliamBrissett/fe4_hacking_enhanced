@@ -19,6 +19,9 @@ void music_write(uint16_t adr, uint8_t v);
 
 // add n stereo frames at 48 kHz to buf (volume 0-100 for the music alone)
 void music_mix(int16_t* buf, int n, int volume);
+int voice_clip_start(const char* path);
+void voice_clip_stop(void);
+void voice_clip_mix(int16_t* buf, int n);
 int  music_playing(void);                  // track number playing from a file, 0 = none
 int  music_last_request(void);             // the last song the game asked for (any song)
 void music_note_request(int song);
