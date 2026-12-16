@@ -11,7 +11,7 @@ const char* music_file(int track);         // file name for a track number, or N
 void music_set_enabled(int on);
 int  music_enabled(void);
 int  music_start(int song, int resume);                // reports whether a replacement opened successfully
-void music_fade(void);
+void music_command(unsigned command);
 
 // the chip's registers ($2000-$2007)
 uint8_t music_read(uint16_t adr);

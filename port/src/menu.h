@@ -37,6 +37,7 @@ typedef struct MenuState {
   // cheats: the player's units right now (filled while the menu is open)
   int armyCount; int armyHurt; int selOk; CheatUnit sel;
   int cheatWhat, cheatAll;           // filled by the menu with MA_CHEAT
+  int* voiceActing; int voicesSupported;
   // custom music (music folder)
   int* customMusic; int* musicVolume; int musicAvail; int musicTracks;
   int musicNow;  const char* musicNowFile;   // track playing from a file (0 = none)

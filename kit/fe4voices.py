@@ -94,14 +94,19 @@ def scene_messages(commands):
             yield address + 1, u24(b, 3)
 
 
-def epilogue_map_messages(rom):
+def epilogue_map_pointers(rom):
     # Project Naga uses far pointer loaders for conditional map narration.
     code = read(rom, 0x8DB63D, 0x8DC964 - 0x8DB63D)
     for match in re.finditer(rb'\x22(..\x50)', code, re.DOTALL):
         loader = u24(match[1])
         instructions = read(rom, loader, 13)
         if re.fullmatch(rb'\xaf...\x85\x24\xaf...\x85\x25\x6b', instructions, re.DOTALL):
-            yield 0x8DB63D + match.start(), u24(read(rom, u24(instructions, 1), 3))
+            yield 0x8DB63D + match.start(), u24(instructions, 1)
+
+
+def epilogue_map_messages(rom):
+    for source, pointer in epilogue_map_pointers(rom):
+        yield source, u24(read(rom, pointer, 3))
 
 
 def death_messages(rom):

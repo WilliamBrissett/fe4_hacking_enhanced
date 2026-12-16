@@ -48,7 +48,8 @@ typedef struct {
 static Src src;                 // the track playing
 static int track, reqTrack, lastReq, missing, playing, repeat, resumable;
 static int vol = 255;           // $2006
-static float curVol = 1.0f;     // smoothed
+static float curVol = 1.0f, outputGain = 1.0f;
+static int rampFrames, nativePlayback;
 static double frac;             // resampling position between source frames
 static int16_t cur[2], nxt[2];  // the two source frames around the output position
 static int prevTrack; static uint64_t prevPos;   // the track before this one, for going back to it
@@ -236,6 +237,7 @@ static uint64_t play_pos(void) { return src.pos - (rbN - rbI); }
 void music_stop(void) {
   if(src.type) src_close(&src);
   track = 0; playing = 0; rbN = rbI = 0;
+  rampFrames = nativePlayback = 0;
 }
 static void load_track(int t, int resume) {
   music_note_request(t);
@@ -254,15 +256,32 @@ static void load_track(int t, int resume) {
 }
 
 int music_start(int song, int resume) {
+  int sameMap = resume && src.type && track == song;
   repeat = 1;
   load_track(song, resume);
   if(missing) return 0;
+  nativePlayback = 1;
   vol = 255;
+  if(!sameMap) curVol = resume ? 0.0f : 1.0f;
+  rampFrames = resume ? 14400 : 0;
   playing = 1;
   return 1;
 }
 
-void music_fade(void) { vol = 0; }
+void music_command(unsigned command) {
+  if(!playing) return;
+  // The original sound driver uses distinct transition, duck and restore cues.
+  switch(command & 0xff) {
+    case 0xc0: case 0xf8: vol = 0; rampFrames = 960; break;
+    case 0xe0: vol = 0; rampFrames = 12000; break;
+    case 0xe1: vol = 0; rampFrames = 28800; break;
+    case 0xe2: vol = 0; rampFrames = 48000; break;
+    case 0xe8: vol = 255; rampFrames = 14400; break;
+    case 0xf7: vol = command >> 8 ? command >> 8 : 127; rampFrames = 7200; break;
+    default: return;
+  }
+  nativePlayback = 1;
+}
 
 // Compatibility with independently patched MSU-1 ROMs and the test runner.
 uint8_t music_read(uint16_t adr) {
@@ -276,7 +295,7 @@ void music_write(uint16_t adr, uint8_t v) {
   switch(adr & 7) {
     case 4: reqTrack = (reqTrack & 0xff00) | v; break;
     case 5: reqTrack = (reqTrack & 0xff) | v << 8; load_track(reqTrack, 1); break;
-    case 6: vol = v; break;
+    case 6: vol = v; nativePlayback = 0; break;
     case 7:
       if(!src.type) { playing = 0; break; }
       repeat = (v & 2) != 0;
@@ -290,12 +309,23 @@ void music_write(uint16_t adr, uint8_t v) {
 void music_mix(int16_t* buf, int n, int volume) {
   if(!playing || !src.type) return;
   double step = (double)src.rate / 48000.0;
-  float target = vol / 255.0f * volume / 100.0f;
+  float target = vol / 255.0f;
   for(int i = 0; i < n; i++) {
-    if(target == 0.0f) { curVol -= 1.0f / (0.6f * 48000); if(curVol < 0) curVol = 0; }   // fade out (the game's fades)
-    else curVol += (target - curVol) * 0.002f;            // other changes: quick and smooth (no clicks)
+    if(nativePlayback) {
+      if(rampFrames) {
+        curVol += (target - curVol) / rampFrames;
+        rampFrames--;
+      } else curVol = target;
+      // Keep the suspended map position while silent.
+      if(!rampFrames && vol == 0) return;
+    } else if(target == 0.0f) {
+      curVol -= 1.0f / (0.6f * 48000);
+      if(curVol < 0) curVol = 0;
+    } else curVol += (target - curVol) * 0.002f;
+    outputGain += (volume / 100.0f - outputGain) * 0.002f;
+    float gain = curVol * outputGain;
     float l = cur[0] + (nxt[0] - cur[0]) * (float)frac, r = cur[1] + (nxt[1] - cur[1]) * (float)frac;
-    int a = buf[2 * i] + (int)(l * curVol), b = buf[2 * i + 1] + (int)(r * curVol);
+    int a = buf[2 * i] + (int)(l * gain), b = buf[2 * i + 1] + (int)(r * gain);
     buf[2 * i] = (int16_t)(a > 32767 ? 32767 : a < -32768 ? -32768 : a);
     buf[2 * i + 1] = (int16_t)(b > 32767 ? 32767 : b < -32768 ? -32768 : b);
     frac += step;
@@ -363,17 +393,26 @@ void voice_clip_mix(int16_t* buf, int n) {
 // ---------------------------------------------------------------- save states
 typedef struct { char tag[4]; int32_t track, playing, repeat, vol, prevTrack; uint64_t pos, prevPos; } MState;
 typedef struct { MState playback; int32_t resumable; } MusicState;
-int music_state_size(void) { return sizeof(MusicState); }
+typedef struct {
+  MusicState state;
+  int32_t nativePlayback, rampFrames;
+  float curVol;
+} MusicEnvelopeState;
+int music_state_size(void) { return sizeof(MusicEnvelopeState); }
 void music_state_save(uint8_t* d) {
-  MusicState m = { { { 'M', 'U', 'S', '2' }, track, playing, repeat, vol, prevTrack,
-                     src.type ? play_pos() : 0, prevPos }, resumable };
+  MusicEnvelopeState m = {
+    {{ { 'M', 'U', 'S', '3' }, track, playing, repeat, vol, prevTrack,
+       src.type ? play_pos() : 0, prevPos }, resumable },
+    nativePlayback, rampFrames, curVol
+  };
   memcpy(d, &m, sizeof m);
 }
 int music_state_load(const uint8_t* d, int n) {
   MState m; music_stop();
   prevTrack = 0; prevPos = 0; resumable = 0;
   if(n < (int)sizeof m) return 0;
-  if(n >= (int)sizeof(MusicState) && !memcmp(d, "MUS2", 4)) {
+  int envelope = n >= (int)sizeof(MusicEnvelopeState) && !memcmp(d, "MUS3", 4);
+  if(envelope || (n >= (int)sizeof(MusicState) && !memcmp(d, "MUS2", 4))) {
     MusicState state;
     memcpy(&state, d, sizeof state);
     resumable = state.resumable;
@@ -384,6 +423,13 @@ int music_state_load(const uint8_t* d, int n) {
   if(m.track && enabled && music_file(m.track) && src_open(&src, music_file(m.track))) {
     track = m.track; missing = 0; src_seek(&src, m.pos); frac = 0; next_frame(cur); next_frame(nxt);
     playing = m.playing; curVol = vol / 255.0f;
+    if(envelope) {
+      MusicEnvelopeState state;
+      memcpy(&state, d, sizeof state);
+      nativePlayback = state.nativePlayback;
+      rampFrames = state.rampFrames;
+      curVol = state.curVol;
+    }
     return 0;
   }
   return m.playing ? m.track : 0;

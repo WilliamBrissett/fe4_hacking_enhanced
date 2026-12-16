@@ -9,9 +9,6 @@ void voices_step(Cpu* cpu);
 void voices_reset(void);
 void voices_before_frame(bool skipping);
 void voices_after_frame(const uint8_t* ram);
-uint16_t voices_options_input(const uint8_t* ram, uint16_t buttons, int* enabled);
-bool voices_options_visible(const uint8_t* ram);
-void voices_options_draw(const uint8_t* rom, uint32_t* pixels, int stride, int scale, bool enabled);
-bool voices_options_focused(void);
+void voices_set_enabled(bool on);
 
 #endif

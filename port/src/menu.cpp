@@ -550,6 +550,9 @@ extern "C" int menu_frame(MenuState* st) {
       ImGui::SetNextItemWidth(baseFont * 10);
       if(ImGui::SliderInt("Volume", st->volume, 0, 100, "%d%%")) act |= MA_SAVE_CONFIG;
       if(check("Mute", st->mute)) act |= MA_SAVE_CONFIG;
+      if(!st->voicesSupported) ImGui::BeginDisabled();
+      if(check("Voice Acting", st->voiceActing)) act |= MA_SAVE_CONFIG;
+      if(!st->voicesSupported) ImGui::EndDisabled();
       ImGui::SeparatorText("Custom music");
       if(!st->musicAvail) ImGui::BeginDisabled();
       if(check("Play songs from the music folder", st->customMusic)) {

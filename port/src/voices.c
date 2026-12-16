@@ -20,17 +20,13 @@ enum {
   DIALOGUE_SOUND = 0x9189b4, DIALOGUE_SOUND_RETURN = 0x8a00,
   DIALOGUE_STATUS = 0x1882, DIALOGUE_ENABLED = 1,
   TEXT_POINTER = 0x24, ACTIVE_TEXT_POINTER = 0x186a,
-  MODE = 0x0300, STEP = 0x0304, OPTIONS = 0x29, WORLD_MAP = 0x0d,
+  MODE = 0x0300, WORLD_MAP = 0x0d,
   CHAPTER = 0x0d6a, EVENT_ACTIVE = 0x171a, EVENT_ID = 0x1732, EVENT_SCRIPT = 0x1738,
   SCENE_TABLE = 0xfe8bf, SCENE_COUNT = 562,
-  EPILOGUE = 12, SHARED = 13,
-  CURSOR = 0x18400, CURSOR_MOVE = 0x18428, SHOW_ENEMY_AI = 0x1842c,
-  B = 1, SELECT = 4, UP = 16, DOWN = 32, LEFT = 64, RIGHT = 128,
-  A = 256, L = 1024, R = 2048
+  EPILOGUE = 12, SHARED = 13
 };
 
-static bool supported, enabled, logCues, newLine, skipping, focused;
-static uint16_t previousButtons, suppressedButtons;
+static bool supported, enabled, logCues, newLine, skipping;
 static char root[1100];
 static unsigned messageStart;
 
@@ -54,8 +50,6 @@ void voices_reset(void) {
   voice_clip_stop();
   newLine = false;
   skipping = false;
-  focused = false;
-  previousButtons = suppressedButtons = 0;
   messageStart = 0;
 }
 
@@ -100,7 +94,6 @@ bool voices_init(const uint8_t* rom, int len, const char* directory, bool log, b
     { 0x1183e2, { 0xad, 0x53, 0x17, 0xf0, 0x08 } },
     { 0x118a01, { 0xc9, 0x00, 0x00, 0xd0, 0x0a } },
     { 0x1189b4, { 0xad, 0x8a, 0x18, 0xc9, 0xff } },
-    { 0x09eb5e, { 0x22, 0xbd, 0xa4, 0x80, 0x02 } }, // $89:EB5E
     { 0x119971, { 0x07, 0x06, 0x06, 0x06, 0x05 } }, // Latin font widths
   };
   voices_reset();
@@ -233,29 +226,7 @@ void voices_after_frame(const uint8_t* ram) {
   }
 }
 
-bool voices_options_visible(const uint8_t* ram) {
-  return supported && word(ram, MODE) == OPTIONS && word(ram, STEP) == 0;
-}
-
-bool voices_options_focused(void) { return focused; }
-
-uint16_t voices_options_input(const uint8_t* ram, uint16_t buttons, int* setting) {
-  unsigned pressed = buttons & ~previousButtons;
-  previousButtons = buttons;
-  suppressedButtons &= buttons;
-  if(!voices_options_visible(ram)) focused = false;
-  else if(focused) {
-    if(pressed & (UP | A | B | SELECT)) focused = false;
-    else if(pressed & (LEFT | RIGHT | L | R)) {
-      *setting = (pressed & (RIGHT | R)) != 0;
-      enabled = *setting;
-      if(!enabled) voice_clip_stop();
-    }
-    suppressedButtons |= buttons;
-  } else if((pressed & SELECT) || ((pressed & DOWN) && !word(ram, CURSOR_MOVE) &&
-                                   word(ram, CURSOR) == 7u + (word(ram, SHOW_ENEMY_AI) != 0))) {
-    focused = true;
-    suppressedButtons |= buttons;
-  }
-  return buttons & ~suppressedButtons;
+void voices_set_enabled(bool on) {
+  enabled = on;
+  if(!on) voice_clip_stop();
 }

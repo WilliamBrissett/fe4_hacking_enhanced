@@ -92,10 +92,11 @@ adding files, click "Look for new files" there (or restart).
         loop_start = 12.5          (seconds; loop_start_sample = 551250)
         loop_end = 190.0           (optional; loop_end_sample likewise)
     Without loop points a track starts again from the beginning.
-  * The game's fades (before a scene or a battle) fade your track too. Going
-    back to map music after a battle carries on where it was. Battle music
-    starts over for each battle. The game's sound option "off" silences
-    your music too.
+  * Native fade and volume cues also affect custom tracks. Returning to
+    the map after battle fades the map track in at its saved position.
+    Village, item, and castle events lower the music when the game sends
+    its volume cue. Battle music starts over for each battle. The game's
+    sound option "off" silences your music too.
   * Music volume and switching custom music off are in the menu (Audio).
   * The music works with hacks and randomized games as well. Builder of the
     Holy War's Music page keeps a hack's music files with the project and its
@@ -113,9 +114,7 @@ domain / MIT-0).
 
 Voice acting
 ------------
-Open Options from the in-game map menu. Press Select, or move Down past the
-last setting, then press Left for Off or Right for On. Press Up, A, or B
-to return to the other Options settings.
+Press F1 to open the port menu, then open Audio and toggle Voice Acting.
 
 Voice Acting defaults to Off. On mutes the dialogue typing sound and plays
 any available recordings alongside the game's music, custom music and

@@ -49,10 +49,7 @@ static void queue_music_stop(uint8_t* ram) {
 
 static void handle_command(Cpu* cpu, uint8_t* ram) {
   unsigned command = cpu->a & 0xff;
-  if(command >= 0xe0 && command <= 0xe2) {
-    music_fade();
-    return;
-  }
+  music_command(cpu->a);
 
   unsigned song = ram[SONG_REQUEST];
   bool map = (command >= 0xcb && command <= 0xcd) || command == 0xf1;

@@ -1,6 +1,6 @@
 # Voice recordings
 
-From the map menu, open **Options** and find **Voice Acting** at the top right. Press **Select** or press **Down** after the last setting to focus it. Press **Left** for **Off** or **Right** for **On**, then **Up**, **A**, or **B** to return to the other settings. The port remembers the choice in `fe4port.ini` across all saves.
+Open the port menu with **F1** and toggle **Voice Acting** under **Audio**. The port remembers the choice in `fe4port.ini` across all saves.
 
 **Off** is the default and plays the original typing sound. **On** plays recordings alongside original or custom music and mutes the typing sound, including for lines that have yet to be recorded. Dialogue still advances with the game's normal timing and controls. A clip plays once and stops when a new cue takes over or the dialogue closes.
 
@@ -17,7 +17,7 @@ To look up script text from your ROM, use the kit's extract command and
 search `events/dialogue.txt` for the **Message start** column, prefixed by
 `@`. The cue number counts from the start of that message.
 
-The index was generated from the Li'l Nordion narration v37 ROM. It covers
+The index was generated from the Li'l Nordion v38 ROM. It covers
 dialogue reached through the chapter event scripts, every numbered scene,
 chapter narration, and the indexed death quote and Epilogue branches. It
 includes alternate branches and some shared scenes with no fixed chapter

@@ -834,7 +834,8 @@ def apply(rom, far, traded_names):
     trade.emit(a, trade.item_labels(rom, far, traded_names))
     trade.action_hooks(a,
         trade.action_label(rom, far, 'Trade', trade.ACTION_ROW, trade.MAP_LABEL_TILE),
-        trade.action_label(rom, far, 'Convoy', trade.CONVOY_ACTION_ROW, trade.CONVOY_LABEL_TILE))
+        trade.action_label(rom, far, 'Convoy', trade.CONVOY_ACTION_ROW, trade.CONVOY_LABEL_TILE),
+        trade.castle_label(rom, far))
     convoy.emit(a)
     growth.emit(a)
     miracle_hooks(a)

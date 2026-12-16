@@ -90,7 +90,7 @@ static void config_save(void) {
   fprintf(f, "# hover_stats=1 adds MT/HIT/AS/AVO to the unit box on the map (also in the F1 menu)\nhover_stats=%d\n", cfg.hoverstats);
   fprintf(f, "# volume 0-100\nvolume=%d\nmute=%d\n", cfg.volume, cfg.mute);
   fprintf(f, "# custom music from the music folder (1 = on) and its volume 0-100\ncustom_music=%d\nmusic_volume=%d\n", cfg.customMusic, cfg.musicVolume);
-  fprintf(f, "# in-game Voice Acting option (0 = off, 1 = on)\nvoice_acting=%d\n", cfg.voiceActing);
+  fprintf(f, "# port Audio menu Voice Acting option (0 = off, 1 = on)\nvoice_acting=%d\n", cfg.voiceActing);
   fprintf(f, "# in-game menu (F1): pause the game while it is open; FPS counter\npause_in_menu=%d\nshow_fps=%d\n", cfg.pauseInMenu, cfg.showFps);
   fprintf(f, "# rank tracker overlay (F9): on/off; corner 0 top left, 1 top right, 2 bottom left, 3 bottom right\nrank_tracker=%d\nrank_corner=%d\n", cfg.rankTracker, cfg.rankCorner);
   fprintf(f, "# love tracker overlay (F10): on/off; corner as above; layout 0 = each woman's top 3, 1 = every couple; pop-up when love goes up\nlove_tracker=%d\nlove_corner=%d\nlove_layout=%d\nlove_popup=%d\n", cfg.loveTracker, cfg.loveCorner, cfg.loveLayout, cfg.lovePopup);
@@ -445,12 +445,6 @@ static void game_step(Cpu* cpu) {
   }
 }
 
-static uint16_t options_buttons(const uint8_t* ram, uint16_t buttons) {
-  int previous = cfg.voiceActing;
-  buttons = voices_options_input(ram, buttons, &cfg.voiceActing);
-  if(previous != cfg.voiceActing) config_save();
-  return buttons;
-}
 
 static void request_music(Snes* snes, int song) {
   snes->ram[0x4BA] = (uint8_t)song; snes->ram[0x4BB] = 0;
@@ -849,6 +843,7 @@ int main(int argc, char** argv) {
   ms.fullscreen = &cfg.fullscreen; ms.scale = &cfg.scale; ms.volume = &cfg.volume; ms.mute = &cfg.mute;
   ms.pad = cfg.pad; ms.padCount = 0;
   ms.ffText = &cfg.ffText; ms.ffBattle = &cfg.ffBattle; ms.ffEnemy = &cfg.ffEnemy; ms.ffCursor = &cfg.ffCursor;
+  ms.voiceActing = &cfg.voiceActing; ms.voicesSupported = voicesSupported;
   ms.customMusic = &cfg.customMusic; ms.musicVolume = &cfg.musicVolume; ms.musicAvail = musicAvail; ms.musicDir = music_dir();
   ms.turbo = &cfg.turbo; ms.ffToggle = &turboToggle; ms.hoverstats = &cfg.hoverstats; ms.pauseInMenu = &cfg.pauseInMenu;
   ms.showFps = &cfg.showFps; ms.paused = &paused; ms.slot = &slot; ms.keys = cfg.keys;
@@ -948,7 +943,6 @@ int main(int argc, char** argv) {
         snes->ppu->skipRender = (n % 8) != 7;
         uint16_t m = movieArg ? movie_mask(frame + n) : 0;
         if(tradeHooks.labels >= 0) m = trade_buttons(&trade, snes->ram, m);
-        m = options_buttons(snes->ram, m);
         for(int b = 0; b < 12; b++) snes_setButtonState(snes, 1, b, (m >> b) & 1);
         frzFrame = frame + n;
         campaign_begin_frame(snes->ram, campaignSupported);
@@ -978,7 +972,6 @@ int main(int argc, char** argv) {
       uint16_t m = keyState | padNow;
       if(movieArg) m = movie_mask(frame);
       if(tradeHooks.labels >= 0) m = trade_buttons(&trade, snes->ram, m);
-      m = options_buttons(snes->ram, m);
       bool wasActive = phase_skip_active();
       unsigned gameButtons = phase_skip_input(snes->ram, m, lastPadMask);
       if(wasActive != phase_skip_active()) {
@@ -1050,15 +1043,12 @@ int main(int argc, char** argv) {
     if(ran || fast) {
       snes_setPixels(snes, (uint8_t*)px);
       trade_draw(&trade, snes->cart->rom, picture, 512, 2);
-      bool voiceOptions = voices_options_visible(snes->ram);
-      if(voiceOptions) voices_options_draw(snes->cart->rom, picture, 512, 2, cfg.voiceActing);
       SDL_UpdateTexture(tex, NULL, picture, 512 * sizeof *picture);
       if(wideOn) {
         widePicture = wideBuf;
-        if(trade.open || voiceOptions) {
+        if(trade.open) {
           memcpy(wideTrade, wideBuf, sizeof wideTrade);
           trade_draw(&trade, snes->cart->rom, wideTrade, FE4WIDE_W, 1);
-          if(voiceOptions) voices_options_draw(snes->cart->rom, wideTrade, FE4WIDE_W, 1, cfg.voiceActing);
           widePicture = wideTrade;
         }
         SDL_UpdateTexture(wtex, NULL, widePicture, FE4WIDE_W * sizeof *widePicture);
@@ -1177,7 +1167,7 @@ int main(int argc, char** argv) {
       }
       if(act & MA_PAD_DEFAULT) { memcpy(cfg.pad, PAD_DEFAULTS, sizeof cfg.pad); menu_notify("Default gamepad buttons"); }
       if(act & MA_VIDEO) APPLY_VIDEO();
-      if(act & MA_SAVE_CONFIG) { set_rom_flags(snes); config_save(); }
+      if(act & MA_SAVE_CONFIG) { voices_set_enabled(cfg.voiceActing); set_rom_flags(snes); config_save(); }
       // game picture, letterboxed to its shape
       int ow, oh; SDL_GetRendererOutputSize(ren, &ow, &oh);
       SDL_Rect dst = video_viewport(ow, oh, video_aspect(wideOn, cfg.aspect43));

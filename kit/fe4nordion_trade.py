@@ -199,6 +199,18 @@ def action_label(rom, far, label, row_address, tile):
     # menu variables through its mirrors, so the descriptor must stay in $85.
     row = b'\x7E\xE2\x85\x01\x01\x81\x40' + text + b'\0\0'
     patch_bytes(rom, row_address, bytes(len(row)), row)
+    return address, width * 16
+
+
+def castle_label(rom, far):
+    from fe4names import render, to_tiles
+
+    pixels, width = render('Trade')
+    # The service slot's center is four pixels past the closest tile alignment.
+    pixels = [([0] * 4 + row)[:width * 8] for row in pixels]
+    graphics = to_tiles(pixels, width)
+    address = far.alloc(len(graphics))
+    rom[address:address + len(graphics)] = graphics
     return label_codes(CASTLE_LABEL_TILE, width), address, width * 16
 
 
@@ -206,9 +218,8 @@ def label_codes(first, width):
     return b''.join((0x100 + first + i).to_bytes(2, 'big') for i in range(width))
 
 
-def action_hooks(a, trade_label, convoy_label):
-    text, graphics, size = trade_label
-    _, convoy_graphics, convoy_size = convoy_label
+def action_hooks(a, trade_label, convoy_label, castle_trade_label):
+    text, castle_graphics, castle_size = castle_trade_label
     a.label('trade_action_add')
     a.lda('#', 0xFFFF)
     a.sta('long', ROW)
@@ -277,7 +288,7 @@ def action_hooks(a, trade_label, convoy_label):
     a.lda('long', OFFER)
     a.beq('rel', 'trade_castle_services')
     a.lda('#', 0x4000 + 8 * CASTLE_LABEL_TILE)
-    a.jsr('abs', 'trade_upload_label')
+    a.jsr('abs', 'castle_trade_upload_label')
     a.label('trade_castle_services')
     a.jsl('long', 0x87EF46)
     a.pha()
@@ -336,6 +347,7 @@ def action_hooks(a, trade_label, convoy_label):
     a.phx()
     a.inx()
     a.inx()
+    a.inx()
     a.lda('#', 'trade_castle_text')
     a.sta('dp', 0x24)
     a.sep('#8', 0x20)
@@ -355,7 +367,8 @@ def action_hooks(a, trade_label, convoy_label):
     a.label('trade_castle_blank')
     a.jml('long', 0x879354)
 
-    for name, graphics, size in (('trade', graphics, size), ('convoy', convoy_graphics, convoy_size)):
+    for name, (graphics, size) in (('trade', trade_label), ('convoy', convoy_label),
+                                    ('castle_trade', (castle_graphics, castle_size))):
         a.label(f'{name}_upload_label')
         a.phx()
         a.phy()

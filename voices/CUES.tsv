@@ -1,4 +1,4 @@
-# ROM SHA-1 f95f6cb7749ae1d571ab67609b009ac0f88e8bf3
+# ROM SHA-1 a689074b7b5f9cbe7974b13b084064c20e204453
 Recording path	Chapter	Trigger	Portrait speaker	Cue in message	Script or table entry	Message start	Cue address
 voices/chapter-00/battle-quotes/dialogue-605904/60590C.ogg	Prologue	any vs DiMaggio(65)	DiMaggio(65)	1	908125	605904	60590C
 voices/chapter-00/battle-quotes/dialogue-605952/60595A.ogg	Prologue	any vs Gerald(64)	Gerald(64)	1	908135	605952	60595A
@@ -1951,16 +1951,16 @@ voices/chapter-04/story/scene-183/7551ED.ogg	Chapter 4	Event at 86DC4F	Silvia(22
 voices/chapter-04/story/scene-183/755227.ogg	Chapter 4	Event at 86DC4F	Erinys(20)	10	8E9B3D	754F40	755227
 voices/chapter-04/story/scene-183/755240.ogg	Chapter 4	Event at 86DC4F	Silvia(22)	11	8E9B3D	754F40	755240
 voices/chapter-04/story/scene-183/755269.ogg	Chapter 4	Event at 86DC4F	Erinys(20)	12	8E9B3D	754F40	755269
-voices/chapter-04/talks/scene-448/774FD4.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Sigurd(1)	1	B0CC5D	774FC4	774FD4
-voices/chapter-04/talks/scene-448/775018.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Claud(12)	2	B0CC5D	774FC4	775018
-voices/chapter-04/talks/scene-448/77506E.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Claud(12)	3	B0CC5D	774FC4	77506E
-voices/chapter-04/talks/scene-448/7750BE.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Claud(12)	4	B0CC5D	774FC4	7750BE
-voices/chapter-04/talks/scene-448/77512A.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Sigurd(1)	5	B0CC5D	774FC4	77512A
-voices/chapter-04/talks/scene-448/77517C.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Sigurd(1)	6	B0CC5D	774FC4	77517C
-voices/chapter-04/talks/scene-448/7751D9.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Claud(12)	7	B0CC5D	774FC4	7751D9
-voices/chapter-04/talks/scene-448/775257.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Sigurd(1)	8	B0CC5D	774FC4	775257
-voices/chapter-04/talks/scene-448/77526E.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Claud(12)	9	B0CC5D	774FC4	77526E
-voices/chapter-04/talks/scene-448/7752C8.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Claud(12)	10	B0CC5D	774FC4	7752C8
+voices/chapter-04/talks/scene-448/798597.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Sigurd(1)	1	B0CC5D	798587	798597
+voices/chapter-04/talks/scene-448/7985DB.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Claud(12)	2	B0CC5D	798587	7985DB
+voices/chapter-04/talks/scene-448/798631.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Claud(12)	3	B0CC5D	798587	798631
+voices/chapter-04/talks/scene-448/798681.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Claud(12)	4	B0CC5D	798587	798681
+voices/chapter-04/talks/scene-448/7986ED.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Sigurd(1)	5	B0CC5D	798587	7986ED
+voices/chapter-04/talks/scene-448/79873F.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Sigurd(1)	6	B0CC5D	798587	79873F
+voices/chapter-04/talks/scene-448/79879C.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Claud(12)	7	B0CC5D	798587	79879C
+voices/chapter-04/talks/scene-448/79881A.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Sigurd(1)	8	B0CC5D	798587	79881A
+voices/chapter-04/talks/scene-448/798830.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Claud(12)	9	B0CC5D	798587	798830
+voices/chapter-04/talks/scene-448/79888A.ogg	Chapter 4	Sigurd(1) talks to Claud(12)	Claud(12)	10	B0CC5D	798587	79888A
 voices/chapter-04/talks/scene-449/775317.ogg	Chapter 4	Tailtiu(21) talks to Azelle(10)	Tailtiu(21)	1	B0CC77	775307	775317
 voices/chapter-04/talks/scene-449/775336.ogg	Chapter 4	Tailtiu(21) talks to Azelle(10)	Azelle(10)	2	B0CC77	775307	775336
 voices/chapter-04/talks/scene-449/775356.ogg	Chapter 4	Tailtiu(21) talks to Azelle(10)	Tailtiu(21)	3	B0CC77	775307	775356
@@ -2123,12 +2123,6 @@ voices/chapter-05/battle-quotes/dialogue-630000/630314.ogg	Chapter 5	Sigurd(1) v
 voices/chapter-05/battle-quotes/dialogue-630000/63036F.ogg	Chapter 5	Sigurd(1) vs Reptor(245)	Reptor(245)	10	86E102	630000	63036F
 voices/chapter-05/battle-quotes/dialogue-6303CA/6303DA.ogg	Chapter 5	Aida(243) vs Reptor(245)	Reptor(245)	1	86E113	6303CA	6303DA
 voices/chapter-05/battle-quotes/dialogue-6303CA/63040D.ogg	Chapter 5	Aida(243) vs Reptor(245)	Aida(243)	2	86E113	6303CA	63040D
-voices/chapter-05/battle-quotes/dialogue-73BC8F/73BC9F.ogg	Chapter 5	Tailtiu(21) vs Reptor(245)	Reptor(245)	1	86E0D0	73BC8F	73BC9F
-voices/chapter-05/battle-quotes/dialogue-73BC8F/73BCC8.ogg	Chapter 5	Tailtiu(21) vs Reptor(245)	Reptor(245)	2	86E0D0	73BC8F	73BCC8
-voices/chapter-05/battle-quotes/dialogue-73BC8F/73BD1F.ogg	Chapter 5	Tailtiu(21) vs Reptor(245)	Tailtiu(21)	3	86E0D0	73BC8F	73BD1F
-voices/chapter-05/battle-quotes/dialogue-73BC8F/73BD39.ogg	Chapter 5	Tailtiu(21) vs Reptor(245)	Reptor(245)	4	86E0D0	73BC8F	73BD39
-voices/chapter-05/battle-quotes/dialogue-73BC8F/73BDA8.ogg	Chapter 5	Tailtiu(21) vs Reptor(245)	Reptor(245)	5	86E0D0	73BC8F	73BDA8
-voices/chapter-05/battle-quotes/dialogue-73BC8F/73BE00.ogg	Chapter 5	Tailtiu(21) vs Reptor(245)	Tailtiu(21)	6	86E0D0	73BC8F	73BE00
 voices/chapter-05/battle-quotes/dialogue-73BE10/73BE20.ogg	Chapter 5	Lombard(219) vs Sigurd(1)	Lombard(219)	1	86E0F1	73BE10	73BE20
 voices/chapter-05/battle-quotes/dialogue-73BE10/73BE68.ogg	Chapter 5	Lombard(219) vs Sigurd(1)	Lombard(219)	2	86E0F1	73BE10	73BE68
 voices/chapter-05/battle-quotes/dialogue-73BE10/73BEC9.ogg	Chapter 5	Lombard(219) vs Sigurd(1)	Sigurd(1)	3	86E0F1	73BE10	73BEC9
@@ -2138,6 +2132,12 @@ voices/chapter-05/battle-quotes/dialogue-73BF0D/73BFE7.ogg	Chapter 5	Andrey(233)
 voices/chapter-05/battle-quotes/dialogue-73C017/73C027.ogg	Chapter 5	Andrey(233) vs Brigid(24)	Andrey(233)	1	86E135	73C017	73C027
 voices/chapter-05/battle-quotes/dialogue-73C017/73C0AA.ogg	Chapter 5	Andrey(233) vs Brigid(24)	Andrey(233)	2	86E135	73C017	73C0AA
 voices/chapter-05/battle-quotes/dialogue-73C017/73C103.ogg	Chapter 5	Andrey(233) vs Brigid(24)	Brigid(24)	3	86E135	73C017	73C103
+voices/chapter-05/battle-quotes/dialogue-7980A4/7980B4.ogg	Chapter 5	Tailtiu(21) vs Reptor(245)	Reptor(245)	1	86E0D0	7980A4	7980B4
+voices/chapter-05/battle-quotes/dialogue-7980A4/7980DD.ogg	Chapter 5	Tailtiu(21) vs Reptor(245)	Reptor(245)	2	86E0D0	7980A4	7980DD
+voices/chapter-05/battle-quotes/dialogue-7980A4/798134.ogg	Chapter 5	Tailtiu(21) vs Reptor(245)	Tailtiu(21)	3	86E0D0	7980A4	798134
+voices/chapter-05/battle-quotes/dialogue-7980A4/79814E.ogg	Chapter 5	Tailtiu(21) vs Reptor(245)	Reptor(245)	4	86E0D0	7980A4	79814E
+voices/chapter-05/battle-quotes/dialogue-7980A4/7981BD.ogg	Chapter 5	Tailtiu(21) vs Reptor(245)	Reptor(245)	5	86E0D0	7980A4	7981BD
+voices/chapter-05/battle-quotes/dialogue-7980A4/798215.ogg	Chapter 5	Tailtiu(21) vs Reptor(245)	Tailtiu(21)	6	86E0D0	7980A4	798215
 voices/chapter-05/death-quotes/dialogue-78828B/788293.ogg	Chapter 5	Event at 86E257	Reptor(245)	1	86E257	78828B	788293
 voices/chapter-05/death-quotes/scene-194/62CBCD.ogg	Chapter 5	Ethlyn(17)	Travant(239)	1	9DC3DB	62CBC5	62CBCD
 voices/chapter-05/death-quotes/scene-194/62CC3C.ogg	Chapter 5	Ethlyn(17)	Travant(239)	2	9DC3DB	62CBC5	62CC3C
@@ -3234,7 +3234,7 @@ voices/chapter-07/battle-quotes/dialogue-73CA1D/73CA25.ogg	Chapter 7	any vs Rais
 voices/chapter-07/battle-quotes/dialogue-73CA1D/73CA68.ogg	Chapter 7	any vs Raisa(290)	#595	2	86EA0E	73CA1D	73CA68
 voices/chapter-07/battle-quotes/dialogue-73CAB7/73CABF.ogg	Chapter 7	any vs Bramsel(300)	#591	1	86EA2E	73CAB7	73CABF
 voices/chapter-07/battle-quotes/dialogue-73CAB7/73CAE3.ogg	Chapter 7	any vs Bramsel(300)	#591	2	86EA2E	73CAB7	73CAE3
-voices/chapter-07/death-quotes/dialogue-7882AD/7882B5.ogg	Chapter 7	Event at 86EAC4	#594	1	86EAC4	7882AD	7882B5
+voices/chapter-07/death-quotes/dialogue-798224/79822C.ogg	Chapter 7	Event at 86EAC4	#594	1	86EAC4	798224	79822C
 voices/chapter-07/map-events/scene-290/762990.ogg	Chapter 7	Daisy(40) next to Shannan(26)		1	B29163	762984	762990
 voices/chapter-07/map-events/scene-290/7629AF.ogg	Chapter 7	Daisy(40) next to Shannan(26)	Shannan(26)	2	B29163	762984	7629AF
 voices/chapter-07/map-events/scene-290/7629BB.ogg	Chapter 7	Daisy(40) next to Shannan(26)	Daisy(40)	3	B29163	762984	7629BB
@@ -3901,15 +3901,15 @@ voices/chapter-08/story/scene-301/764DBD.ogg	Chapter 8	Event at 86F25D	#688	6	8F
 voices/chapter-08/story/scene-301/764E23.ogg	Chapter 8	Event at 86F25D	Ced(53)	7	8FBDA6	764B82	764E23
 voices/chapter-08/story/scene-301/764E9B.ogg	Chapter 8	Event at 86F25D	Ced(53)	8	8FBDA6	764B82	764E9B
 voices/chapter-08/story/scene-301/764EC4.ogg	Chapter 8	Event at 86F25D	#688	9	8FBDA6	764B82	764EC4
-voices/chapter-08/story/scene-302/764EE2.ogg	Chapter 8	Event at 86F26F	Gortach(331)	1	8FBE28	764ED2	764EE2
-voices/chapter-08/story/scene-302/764F53.ogg	Chapter 8	Event at 86F26F	Altena(44)	2	8FBE28	764ED2	764F53
-voices/chapter-08/story/scene-302/764FD2.ogg	Chapter 8	Event at 86F26F	Altena(44)	3	8FBE28	764ED2	764FD2
-voices/chapter-08/story/scene-302/765017.ogg	Chapter 8	Event at 86F26F	Gortach(331)	4	8FBE28	764ED2	765017
-voices/chapter-08/story/scene-302/765056.ogg	Chapter 8	Event at 86F26F	Gortach(331)	5	8FBE28	764ED2	765056
-voices/chapter-08/story/scene-302/7650B1.ogg	Chapter 8	Event at 86F26F	Altena(44)	6	8FBE28	764ED2	7650B1
-voices/chapter-08/story/scene-302/765108.ogg	Chapter 8	Event at 86F26F	Gortach(331)	7	8FBE28	764ED2	765108
-voices/chapter-08/story/scene-302/765188.ogg	Chapter 8	Event at 86F26F	Gortach(331)	8	8FBE28	764ED2	765188
-voices/chapter-08/story/scene-302/7651E5.ogg	Chapter 8	Event at 86F26F	Altena(44)	9	8FBE28	764ED2	7651E5
+voices/chapter-08/story/scene-302/798261.ogg	Chapter 8	Event at 86F26F	Gortach(331)	1	8FBE28	798251	798261
+voices/chapter-08/story/scene-302/7982D2.ogg	Chapter 8	Event at 86F26F	Altena(44)	2	8FBE28	798251	7982D2
+voices/chapter-08/story/scene-302/798351.ogg	Chapter 8	Event at 86F26F	Altena(44)	3	8FBE28	798251	798351
+voices/chapter-08/story/scene-302/798396.ogg	Chapter 8	Event at 86F26F	Gortach(331)	4	8FBE28	798251	798396
+voices/chapter-08/story/scene-302/7983D5.ogg	Chapter 8	Event at 86F26F	Gortach(331)	5	8FBE28	798251	7983D5
+voices/chapter-08/story/scene-302/798430.ogg	Chapter 8	Event at 86F26F	Altena(44)	6	8FBE28	798251	798430
+voices/chapter-08/story/scene-302/798487.ogg	Chapter 8	Event at 86F26F	Gortach(331)	7	8FBE28	798251	798487
+voices/chapter-08/story/scene-302/798507.ogg	Chapter 8	Event at 86F26F	Gortach(331)	8	8FBE28	798251	798507
+voices/chapter-08/story/scene-302/798564.ogg	Chapter 8	Event at 86F26F	Altena(44)	9	8FBE28	798251	798564
 voices/chapter-08/story/scene-303/765211.ogg	Chapter 8	Event at 86F284	#604	1	8FBE44	765209	765211
 voices/chapter-08/story/scene-303/765263.ogg	Chapter 8	Event at 86F284	#604	2	8FBE44	765209	765263
 voices/chapter-08/story/scene-304/6850F2.ogg	Chapter 8	your army takes location 4	Seliph(25)	1	8FBE5B	6850E2	6850F2
@@ -5424,15 +5424,15 @@ voices/chapter-11/talks/scene-542/7823DA.ogg	Endgame	Larcei(58) talks to Iucharb
 voices/chapter-11/talks/scene-542/782401.ogg	Endgame	Larcei(58) talks to Iucharba(49)	Larcei(58)	8	8FFB4E	782259	782401
 voices/chapter-11/talks/scene-542/782450.ogg	Endgame	Larcei(58) talks to Iucharba(49)	Iucharba(49)	9	8FFB4E	782259	782450
 voices/chapter-11/talks/scene-542/78247A.ogg	Endgame	Larcei(58) talks to Iucharba(49)	Larcei(58)	10	8FFB4E	782259	78247A
-voices/chapter-11/talks/scene-543/7824C1.ogg	Endgame	Larcei(58) talks to Shannan(26)	Larcei(58)	1	8FFB7A	7824B1	7824C1
-voices/chapter-11/talks/scene-543/7824F6.ogg	Endgame	Larcei(58) talks to Shannan(26)	Shannan(26)	2	8FFB7A	7824B1	7824F6
-voices/chapter-11/talks/scene-543/782510.ogg	Endgame	Larcei(58) talks to Shannan(26)	Larcei(58)	3	8FFB7A	7824B1	782510
-voices/chapter-11/talks/scene-543/782566.ogg	Endgame	Larcei(58) talks to Shannan(26)	Shannan(26)	4	8FFB7A	7824B1	782566
-voices/chapter-11/talks/scene-543/78258F.ogg	Endgame	Larcei(58) talks to Shannan(26)	Larcei(58)	5	8FFB7A	7824B1	78258F
-voices/chapter-11/talks/scene-543/7825DE.ogg	Endgame	Larcei(58) talks to Shannan(26)	Shannan(26)	6	8FFB7A	7824B1	7825DE
-voices/chapter-11/talks/scene-543/78261D.ogg	Endgame	Larcei(58) talks to Shannan(26)	Larcei(58)	7	8FFB7A	7824B1	78261D
-voices/chapter-11/talks/scene-543/78262A.ogg	Endgame	Larcei(58) talks to Shannan(26)	Shannan(26)	8	8FFB7A	7824B1	78262A
-voices/chapter-11/talks/scene-543/78269E.ogg	Endgame	Larcei(58) talks to Shannan(26)	Larcei(58)	9	8FFB7A	7824B1	78269E
+voices/chapter-11/talks/scene-543/7988D8.ogg	Endgame	Larcei(58) talks to Shannan(26)	Larcei(58)	1	8FFB7A	7988C8	7988D8
+voices/chapter-11/talks/scene-543/79890D.ogg	Endgame	Larcei(58) talks to Shannan(26)	Shannan(26)	2	8FFB7A	7988C8	79890D
+voices/chapter-11/talks/scene-543/798927.ogg	Endgame	Larcei(58) talks to Shannan(26)	Larcei(58)	3	8FFB7A	7988C8	798927
+voices/chapter-11/talks/scene-543/79897D.ogg	Endgame	Larcei(58) talks to Shannan(26)	Shannan(26)	4	8FFB7A	7988C8	79897D
+voices/chapter-11/talks/scene-543/7989A6.ogg	Endgame	Larcei(58) talks to Shannan(26)	Larcei(58)	5	8FFB7A	7988C8	7989A6
+voices/chapter-11/talks/scene-543/7989F5.ogg	Endgame	Larcei(58) talks to Shannan(26)	Shannan(26)	6	8FFB7A	7988C8	7989F5
+voices/chapter-11/talks/scene-543/798A34.ogg	Endgame	Larcei(58) talks to Shannan(26)	Larcei(58)	7	8FFB7A	7988C8	798A34
+voices/chapter-11/talks/scene-543/798A41.ogg	Endgame	Larcei(58) talks to Shannan(26)	Shannan(26)	8	8FFB7A	7988C8	798A41
+voices/chapter-11/talks/scene-543/798AB5.ogg	Endgame	Larcei(58) talks to Shannan(26)	Larcei(58)	9	8FFB7A	7988C8	798AB5
 voices/chapter-11/talks/scene-544/66767A.ogg	Endgame	Patty(57) talks to Seliph(25)	Patty(57)	1	8FFBA6	66766A	66767A
 voices/chapter-11/talks/scene-544/667691.ogg	Endgame	Patty(57) talks to Seliph(25)	Seliph(25)	2	8FFBA6	66766A	667691
 voices/chapter-11/talks/scene-544/6676DC.ogg	Endgame	Patty(57) talks to Seliph(25)	Patty(57)	3	8FFBA6	66766A	6676DC
@@ -5603,112 +5603,18 @@ voices/epilogue/farewells/dialogue-66C7BC/66CC2C.ogg	Epilogue	Regional or unit f
 voices/epilogue/farewells/dialogue-66C7BC/66CC7A.ogg	Epilogue	Regional or unit farewell	#640	12	B2D0CA	66C7BC	66CC7A
 voices/epilogue/farewells/dialogue-66C7BC/66CC97.ogg	Epilogue	Regional or unit farewell	#640	13	B2D0CA	66C7BC	66CC97
 voices/epilogue/farewells/dialogue-66C7BC/66CCAC.ogg	Epilogue	Regional or unit farewell	#695	14	B2D0CA	66C7BC	66CCAC
-voices/epilogue/farewells/dialogue-66CD72/66CD84.ogg	Epilogue	Regional or unit farewell	Shannan(26)	1	B2D0CD	66CD72	66CD84
-voices/epilogue/farewells/dialogue-66CD72/66CDE5.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0CD	66CD72	66CDE5
-voices/epilogue/farewells/dialogue-66CD72/66CE85.ogg	Epilogue	Regional or unit farewell	Shannan(26)	3	B2D0CD	66CD72	66CE85
-voices/epilogue/farewells/dialogue-66CD72/66CEF0.ogg	Epilogue	Regional or unit farewell	Shannan(26)	4	B2D0CD	66CD72	66CEF0
-voices/epilogue/farewells/dialogue-66CD72/66CFC3.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D0CD	66CD72	66CFC3
-voices/epilogue/farewells/dialogue-66CD72/66D061.ogg	Epilogue	Regional or unit farewell	Shannan(26)	6	B2D0CD	66CD72	66D061
-voices/epilogue/farewells/dialogue-66CD72/66D0B4.ogg	Epilogue	Regional or unit farewell	Seliph(25)	7	B2D0CD	66CD72	66D0B4
-voices/epilogue/farewells/dialogue-66CD72/66D10A.ogg	Epilogue	Regional or unit farewell	Shannan(26)	8	B2D0CD	66CD72	66D10A
-voices/epilogue/farewells/dialogue-66D163/66D175.ogg	Epilogue	Regional or unit farewell	Shannan(26)	1	B2D0D0	66D163	66D175
-voices/epilogue/farewells/dialogue-66D163/66D1D6.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0D0	66D163	66D1D6
-voices/epilogue/farewells/dialogue-66D163/66D277.ogg	Epilogue	Regional or unit farewell	Shannan(26)	3	B2D0D0	66D163	66D277
-voices/epilogue/farewells/dialogue-66D163/66D2E2.ogg	Epilogue	Regional or unit farewell	Shannan(26)	4	B2D0D0	66D163	66D2E2
-voices/epilogue/farewells/dialogue-66D163/66D3B5.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D0D0	66D163	66D3B5
-voices/epilogue/farewells/dialogue-66D163/66D453.ogg	Epilogue	Regional or unit farewell	Shannan(26)	6	B2D0D0	66D163	66D453
-voices/epilogue/farewells/dialogue-66D163/66D4AB.ogg	Epilogue	Regional or unit farewell	Seliph(25)	7	B2D0D0	66D163	66D4AB
-voices/epilogue/farewells/dialogue-66D163/66D501.ogg	Epilogue	Regional or unit farewell	Shannan(26)	8	B2D0D0	66D163	66D501
-voices/epilogue/farewells/dialogue-66D55A/66D56C.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	1	B2D0D3	66D55A	66D56C
-voices/epilogue/farewells/dialogue-66D55A/66D5DB.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0D3	66D55A	66D5DB
-voices/epilogue/farewells/dialogue-66D55A/66D660.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	3	B2D0D3	66D55A	66D660
-voices/epilogue/farewells/dialogue-66D680/66D692.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	1	B2D0D6	66D680	66D692
-voices/epilogue/farewells/dialogue-66D680/66D701.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0D6	66D680	66D701
-voices/epilogue/farewells/dialogue-66D680/66D786.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	3	B2D0D6	66D680	66D786
-voices/epilogue/farewells/dialogue-66D7AB/66D7BD.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	1	B2D0D9	66D7AB	66D7BD
-voices/epilogue/farewells/dialogue-66D7AB/66D837.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0D9	66D7AB	66D837
-voices/epilogue/farewells/dialogue-66D7AB/66D8FE.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	3	B2D0D9	66D7AB	66D8FE
-voices/epilogue/farewells/dialogue-66D91E/66D930.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	1	B2D0DC	66D91E	66D930
-voices/epilogue/farewells/dialogue-66D91E/66D9AA.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0DC	66D91E	66D9AA
-voices/epilogue/farewells/dialogue-66D91E/66DA71.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	3	B2D0DC	66D91E	66DA71
-voices/epilogue/farewells/dialogue-66DA96/66DAA8.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	1	B2D0DF	66DA96	66DAA8
-voices/epilogue/farewells/dialogue-66DA96/66DB2C.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0DF	66DA96	66DB2C
-voices/epilogue/farewells/dialogue-66DA96/66DC0B.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	3	B2D0DF	66DA96	66DC0B
-voices/epilogue/farewells/dialogue-66DC2B/66DC3D.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	1	B2D0E2	66DC2B	66DC3D
-voices/epilogue/farewells/dialogue-66DC2B/66DCC1.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0E2	66DC2B	66DCC1
-voices/epilogue/farewells/dialogue-66DC2B/66DDA0.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	3	B2D0E2	66DC2B	66DDA0
-voices/epilogue/farewells/dialogue-66DDC5/66DDD7.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	1	B2D0E5	66DDC5	66DDD7
-voices/epilogue/farewells/dialogue-66DDC5/66DE53.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0E5	66DDC5	66DE53
-voices/epilogue/farewells/dialogue-66DDC5/66DEDD.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	3	B2D0E5	66DDC5	66DEDD
-voices/epilogue/farewells/dialogue-66DEFD/66DF0F.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	1	B2D0E8	66DEFD	66DF0F
-voices/epilogue/farewells/dialogue-66DEFD/66DF8B.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0E8	66DEFD	66DF8B
-voices/epilogue/farewells/dialogue-66DEFD/66E015.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	3	B2D0E8	66DEFD	66E015
-voices/epilogue/farewells/dialogue-66E03A/66E04C.ogg	Epilogue	Regional or unit farewell	Larcei(58)	1	B2D0EB	66E03A	66E04C
-voices/epilogue/farewells/dialogue-66E03A/66E0A6.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0EB	66E03A	66E0A6
-voices/epilogue/farewells/dialogue-66E03A/66E16D.ogg	Epilogue	Regional or unit farewell	Larcei(58)	3	B2D0EB	66E03A	66E16D
-voices/epilogue/farewells/dialogue-66E03A/66E19D.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D0EB	66E03A	66E19D
-voices/epilogue/farewells/dialogue-66E1D2/66E1E4.ogg	Epilogue	Regional or unit farewell	Larcei(58)	1	B2D0EE	66E1D2	66E1E4
-voices/epilogue/farewells/dialogue-66E1D2/66E23E.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0EE	66E1D2	66E23E
-voices/epilogue/farewells/dialogue-66E1D2/66E305.ogg	Epilogue	Regional or unit farewell	Larcei(58)	3	B2D0EE	66E1D2	66E305
-voices/epilogue/farewells/dialogue-66E1D2/66E335.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D0EE	66E1D2	66E335
 voices/epilogue/farewells/dialogue-66E36A/66E37A.ogg	Epilogue	Regional or unit farewell		1	B2D0F1	66E36A	66E37A
 voices/epilogue/farewells/dialogue-66E36A/66E39D.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0F1	66E36A	66E39D
 voices/epilogue/farewells/dialogue-66E36A/66E3D7.ogg	Epilogue	Regional or unit farewell		3	B2D0F1	66E36A	66E3D7
 voices/epilogue/farewells/dialogue-66E36A/66E459.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D0F1	66E36A	66E459
-voices/epilogue/farewells/dialogue-66E48E/66E4A0.ogg	Epilogue	Regional or unit farewell	Larcei(58)	1	B2D0F4	66E48E	66E4A0
-voices/epilogue/farewells/dialogue-66E48E/66E4CF.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0F4	66E48E	66E4CF
-voices/epilogue/farewells/dialogue-66E48E/66E54B.ogg	Epilogue	Regional or unit farewell	Larcei(58)	3	B2D0F4	66E48E	66E54B
-voices/epilogue/farewells/dialogue-66E48E/66E58F.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D0F4	66E48E	66E58F
 voices/epilogue/farewells/dialogue-66E5C4/66E5D4.ogg	Epilogue	Regional or unit farewell		1	B2D0F7	66E5C4	66E5D4
 voices/epilogue/farewells/dialogue-66E5C4/66E601.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0F7	66E5C4	66E601
 voices/epilogue/farewells/dialogue-66E636/66E646.ogg	Epilogue	Regional or unit farewell		1	B2D0FA	66E636	66E646
 voices/epilogue/farewells/dialogue-66E636/66E669.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0FA	66E636	66E669
 voices/epilogue/farewells/dialogue-66E636/66E6A3.ogg	Epilogue	Regional or unit farewell		3	B2D0FA	66E636	66E6A3
 voices/epilogue/farewells/dialogue-66E636/66E725.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D0FA	66E636	66E725
-voices/epilogue/farewells/dialogue-66E75A/66E76C.ogg	Epilogue	Regional or unit farewell	Creidne(41)	1	B2D0FD	66E75A	66E76C
-voices/epilogue/farewells/dialogue-66E75A/66E79B.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0FD	66E75A	66E79B
-voices/epilogue/farewells/dialogue-66E75A/66E7E2.ogg	Epilogue	Regional or unit farewell	Creidne(41)	3	B2D0FD	66E75A	66E7E2
-voices/epilogue/farewells/dialogue-66E75A/66E835.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D0FD	66E75A	66E835
 voices/epilogue/farewells/dialogue-66E86A/66E87A.ogg	Epilogue	Regional or unit farewell		1	B2D100	66E86A	66E87A
 voices/epilogue/farewells/dialogue-66E86A/66E8A7.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D100	66E86A	66E8A7
-voices/epilogue/farewells/dialogue-66E8DC/66E8EE.ogg	Epilogue	Regional or unit farewell	Deimne(35)	1	B2D103	66E8DC	66E8EE
-voices/epilogue/farewells/dialogue-66E8DC/66E901.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D103	66E8DC	66E901
-voices/epilogue/farewells/dialogue-66E8DC/66E92C.ogg	Epilogue	Regional or unit farewell	Deimne(35)	3	B2D103	66E8DC	66E92C
-voices/epilogue/farewells/dialogue-66E8DC/66E953.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D103	66E8DC	66E953
-voices/epilogue/farewells/dialogue-66E8DC/66E9A0.ogg	Epilogue	Regional or unit farewell	Deimne(35)	5	B2D103	66E8DC	66E9A0
-voices/epilogue/farewells/dialogue-66E8DC/66E9E2.ogg	Epilogue	Regional or unit farewell	Seliph(25)	6	B2D103	66E8DC	66E9E2
-voices/epilogue/farewells/dialogue-66E8DC/66EA2B.ogg	Epilogue	Regional or unit farewell	Deimne(35)	7	B2D103	66E8DC	66EA2B
-voices/epilogue/farewells/dialogue-66EA38/66EA4A.ogg	Epilogue	Regional or unit farewell	Deimne(35)	1	B2D106	66EA38	66EA4A
-voices/epilogue/farewells/dialogue-66EA38/66EA5D.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D106	66EA38	66EA5D
-voices/epilogue/farewells/dialogue-66EA38/66EA88.ogg	Epilogue	Regional or unit farewell	Deimne(35)	3	B2D106	66EA38	66EA88
-voices/epilogue/farewells/dialogue-66EA38/66EAAF.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D106	66EA38	66EAAF
-voices/epilogue/farewells/dialogue-66EA38/66EAFC.ogg	Epilogue	Regional or unit farewell	Deimne(35)	5	B2D106	66EA38	66EAFC
-voices/epilogue/farewells/dialogue-66EA38/66EB3E.ogg	Epilogue	Regional or unit farewell	Seliph(25)	6	B2D106	66EA38	66EB3E
-voices/epilogue/farewells/dialogue-66EA38/66EB87.ogg	Epilogue	Regional or unit farewell	Deimne(35)	7	B2D106	66EA38	66EB87
-voices/epilogue/farewells/dialogue-66EB99/66EBAB.ogg	Epilogue	Regional or unit farewell	Deimne(35)	1	B2D109	66EB99	66EBAB
-voices/epilogue/farewells/dialogue-66EB99/66EBBE.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D109	66EB99	66EBBE
-voices/epilogue/farewells/dialogue-66EB99/66EBE9.ogg	Epilogue	Regional or unit farewell	Deimne(35)	3	B2D109	66EB99	66EBE9
-voices/epilogue/farewells/dialogue-66EB99/66EC10.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D109	66EB99	66EC10
-voices/epilogue/farewells/dialogue-66EB99/66EC4A.ogg	Epilogue	Regional or unit farewell	Deimne(35)	5	B2D109	66EB99	66EC4A
-voices/epilogue/farewells/dialogue-66EC69/66EC7B.ogg	Epilogue	Regional or unit farewell	Deimne(35)	1	B2D10C	66EC69	66EC7B
-voices/epilogue/farewells/dialogue-66EC69/66EC8E.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D10C	66EC69	66EC8E
-voices/epilogue/farewells/dialogue-66EC69/66ECB9.ogg	Epilogue	Regional or unit farewell	Deimne(35)	3	B2D10C	66EC69	66ECB9
-voices/epilogue/farewells/dialogue-66EC69/66ECE0.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D10C	66EC69	66ECE0
-voices/epilogue/farewells/dialogue-66EC69/66ED1A.ogg	Epilogue	Regional or unit farewell	Deimne(35)	5	B2D10C	66EC69	66ED1A
-voices/epilogue/farewells/dialogue-66ED3E/66ED50.ogg	Epilogue	Regional or unit farewell	Muirne(42)	1	B2D10F	66ED3E	66ED50
-voices/epilogue/farewells/dialogue-66ED3E/66ED8F.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D10F	66ED3E	66ED8F
-voices/epilogue/farewells/dialogue-66ED3E/66EDAC.ogg	Epilogue	Regional or unit farewell	Muirne(42)	3	B2D10F	66ED3E	66EDAC
-voices/epilogue/farewells/dialogue-66ED3E/66EDB9.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D10F	66ED3E	66EDB9
-voices/epilogue/farewells/dialogue-66ED3E/66EE29.ogg	Epilogue	Regional or unit farewell	Muirne(42)	5	B2D10F	66ED3E	66EE29
-voices/epilogue/farewells/dialogue-66EE42/66EE54.ogg	Epilogue	Regional or unit farewell	Muirne(42)	1	B2D112	66EE42	66EE54
-voices/epilogue/farewells/dialogue-66EE42/66EE93.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D112	66EE42	66EE93
-voices/epilogue/farewells/dialogue-66EE42/66EEAD.ogg	Epilogue	Regional or unit farewell	Muirne(42)	3	B2D112	66EE42	66EEAD
-voices/epilogue/farewells/dialogue-66EE42/66EF21.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D112	66EE42	66EF21
-voices/epilogue/farewells/dialogue-66EF3A/66EF4C.ogg	Epilogue	Regional or unit farewell	Muirne(42)	1	B2D115	66EF3A	66EF4C
-voices/epilogue/farewells/dialogue-66EF3A/66EF8B.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D115	66EF3A	66EF8B
-voices/epilogue/farewells/dialogue-66EF3A/66EFA5.ogg	Epilogue	Regional or unit farewell	Muirne(42)	3	B2D115	66EF3A	66EFA5
-voices/epilogue/farewells/dialogue-66EF3A/66EFDA.ogg	Epilogue	Regional or unit farewell	Muirne(42)	4	B2D115	66EF3A	66EFDA
-voices/epilogue/farewells/dialogue-66EF3A/66F01A.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D115	66EF3A	66F01A
 voices/epilogue/farewells/dialogue-66F025/66F037.ogg	Epilogue	Regional or unit farewell	Leif(29)	1	B2D118	66F025	66F037
 voices/epilogue/farewells/dialogue-66F025/66F143.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D118	66F025	66F143
 voices/epilogue/farewells/dialogue-66F025/66F206.ogg	Epilogue	Regional or unit farewell	Leif(29)	3	B2D118	66F025	66F206
@@ -5760,18 +5666,10 @@ voices/epilogue/farewells/dialogue-6708EA/67094A.ogg	Epilogue	Regional or unit f
 voices/epilogue/farewells/dialogue-6708EA/6709FB.ogg	Epilogue	Regional or unit farewell	Finn(34)	3	B2D136	6708EA	6709FB
 voices/epilogue/farewells/dialogue-6708EA/670A73.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D136	6708EA	670A73
 voices/epilogue/farewells/dialogue-6708EA/670AE3.ogg	Epilogue	Regional or unit farewell	Finn(34)	5	B2D136	6708EA	670AE3
-voices/epilogue/farewells/dialogue-670B61/670B73.ogg	Epilogue	Regional or unit farewell	Hannibal(36)	1	B2D13C	670B61	670B73
-voices/epilogue/farewells/dialogue-670B61/670BAC.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D13C	670B61	670BAC
-voices/epilogue/farewells/dialogue-670B61/670BE5.ogg	Epilogue	Regional or unit farewell	Hannibal(36)	3	B2D13C	670B61	670BE5
-voices/epilogue/farewells/dialogue-670B61/670C5F.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D13C	670B61	670C5F
 voices/epilogue/farewells/dialogue-670CD9/670CEB.ogg	Epilogue	Regional or unit farewell	Hannibal(36)	1	B2D13F	670CD9	670CEB
 voices/epilogue/farewells/dialogue-670CD9/670D24.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D13F	670CD9	670D24
 voices/epilogue/farewells/dialogue-670CD9/670D5D.ogg	Epilogue	Regional or unit farewell	Hannibal(36)	3	B2D13F	670CD9	670D5D
 voices/epilogue/farewells/dialogue-670CD9/670DAC.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D13F	670CD9	670DAC
-voices/epilogue/farewells/dialogue-670E20/670E32.ogg	Epilogue	Regional or unit farewell	Hannibal(36)	1	B2D142	670E20	670E32
-voices/epilogue/farewells/dialogue-670E20/670E6B.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D142	670E20	670E6B
-voices/epilogue/farewells/dialogue-670E20/670EA4.ogg	Epilogue	Regional or unit farewell	Hannibal(36)	3	B2D142	670E20	670EA4
-voices/epilogue/farewells/dialogue-670E20/670F1E.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D142	670E20	670F1E
 voices/epilogue/farewells/dialogue-670F98/670FAA.ogg	Epilogue	Regional or unit farewell	Hannibal(36)	1	B2D145	670F98	670FAA
 voices/epilogue/farewells/dialogue-670F98/670FE3.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D145	670F98	670FE3
 voices/epilogue/farewells/dialogue-670F98/67101C.ogg	Epilogue	Regional or unit farewell	Hannibal(36)	3	B2D145	670F98	67101C
@@ -5867,22 +5765,6 @@ voices/epilogue/farewells/dialogue-672CE0/672D5D.ogg	Epilogue	Regional or unit f
 voices/epilogue/farewells/dialogue-672CE0/672DC7.ogg	Epilogue	Regional or unit farewell		4	B2D181	672CE0	672DC7
 voices/epilogue/farewells/dialogue-672CE0/672E10.ogg	Epilogue	Regional or unit farewell		5	B2D181	672CE0	672E10
 voices/epilogue/farewells/dialogue-672CE0/672E97.ogg	Epilogue	Regional or unit farewell	Seliph(25)	6	B2D181	672CE0	672E97
-voices/epilogue/farewells/dialogue-672E9E/672EB0.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	1	B2D18D	672E9E	672EB0
-voices/epilogue/farewells/dialogue-672E9E/672F1C.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D18D	672E9E	672F1C
-voices/epilogue/farewells/dialogue-672E9E/672F5E.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	3	B2D18D	672E9E	672F5E
-voices/epilogue/farewells/dialogue-672E9E/672FBC.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	4	B2D18D	672E9E	672FBC
-voices/epilogue/farewells/dialogue-673033/673045.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	1	B2D190	673033	673045
-voices/epilogue/farewells/dialogue-673033/6730B1.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D190	673033	6730B1
-voices/epilogue/farewells/dialogue-673033/6730F3.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	3	B2D190	673033	6730F3
-voices/epilogue/farewells/dialogue-673033/673151.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	4	B2D190	673033	673151
-voices/epilogue/farewells/dialogue-6731CD/6731DF.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	1	B2D193	6731CD	6731DF
-voices/epilogue/farewells/dialogue-6731CD/67325D.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D193	6731CD	67325D
-voices/epilogue/farewells/dialogue-6731CD/67329F.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	3	B2D193	6731CD	67329F
-voices/epilogue/farewells/dialogue-6731CD/6732FD.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	4	B2D193	6731CD	6732FD
-voices/epilogue/farewells/dialogue-673374/673386.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	1	B2D196	673374	673386
-voices/epilogue/farewells/dialogue-673374/673404.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D196	673374	673404
-voices/epilogue/farewells/dialogue-673374/673446.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	3	B2D196	673374	673446
-voices/epilogue/farewells/dialogue-673374/6734A4.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	4	B2D196	673374	6734A4
 voices/epilogue/farewells/dialogue-673520/673533.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D199	673520	673533
 voices/epilogue/farewells/dialogue-673520/67360A.ogg	Epilogue	Regional or unit farewell	Tristan(33)	2	B2D199	673520	67360A
 voices/epilogue/farewells/dialogue-673626/673639.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D19C	673626	673639
@@ -5891,30 +5773,12 @@ voices/epilogue/farewells/dialogue-673731/673744.ogg	Epilogue	Regional or unit f
 voices/epilogue/farewells/dialogue-673731/6737ED.ogg	Epilogue	Regional or unit farewell	Tristan(33)	2	B2D19F	673731	6737ED
 voices/epilogue/farewells/dialogue-673860/673873.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D1A2	673860	673873
 voices/epilogue/farewells/dialogue-673860/67391C.ogg	Epilogue	Regional or unit farewell	Tristan(33)	2	B2D1A2	673860	67391C
-voices/epilogue/farewells/dialogue-673994/6739A6.ogg	Epilogue	Regional or unit farewell	Nanna(63)	1	B2D1A5	673994	6739A6
-voices/epilogue/farewells/dialogue-673994/673A1A.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1A5	673994	673A1A
-voices/epilogue/farewells/dialogue-673994/673A5C.ogg	Epilogue	Regional or unit farewell	Nanna(63)	3	B2D1A5	673994	673A5C
-voices/epilogue/farewells/dialogue-673994/673ABA.ogg	Epilogue	Regional or unit farewell	Nanna(63)	4	B2D1A5	673994	673ABA
 voices/epilogue/farewells/dialogue-673B31/673B41.ogg	Epilogue	Regional or unit farewell		1	B2D1AB	673B31	673B41
 voices/epilogue/farewells/dialogue-673B31/673BE5.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1AB	673B31	673BE5
 voices/epilogue/farewells/dialogue-673B31/673C52.ogg	Epilogue	Regional or unit farewell		3	B2D1AB	673B31	673C52
-voices/epilogue/farewells/dialogue-673CAB/673CBD.ogg	Epilogue	Regional or unit farewell	Nanna(63)	1	B2D1AE	673CAB	673CBD
-voices/epilogue/farewells/dialogue-673CAB/673D2A.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1AE	673CAB	673D2A
-voices/epilogue/farewells/dialogue-673CAB/673D68.ogg	Epilogue	Regional or unit farewell	Nanna(63)	3	B2D1AE	673CAB	673D68
-voices/epilogue/farewells/dialogue-673CAB/673DD1.ogg	Epilogue	Regional or unit farewell	Nanna(63)	4	B2D1AE	673CAB	673DD1
-voices/epilogue/farewells/dialogue-673E4D/673E5F.ogg	Epilogue	Regional or unit farewell	Nanna(63)	1	B2D1B1	673E4D	673E5F
-voices/epilogue/farewells/dialogue-673E4D/673ED3.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1B1	673E4D	673ED3
-voices/epilogue/farewells/dialogue-673E4D/673F15.ogg	Epilogue	Regional or unit farewell	Nanna(63)	3	B2D1B1	673E4D	673F15
-voices/epilogue/farewells/dialogue-673E4D/673F73.ogg	Epilogue	Regional or unit farewell	Nanna(63)	4	B2D1B1	673E4D	673F73
 voices/epilogue/farewells/dialogue-673FEA/673FFA.ogg	Epilogue	Regional or unit farewell		1	B2D1B4	673FEA	673FFA
 voices/epilogue/farewells/dialogue-673FEA/67409F.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1B4	673FEA	67409F
 voices/epilogue/farewells/dialogue-673FEA/674134.ogg	Epilogue	Regional or unit farewell		3	B2D1B4	673FEA	674134
-voices/epilogue/farewells/dialogue-67414F/674161.ogg	Epilogue	Regional or unit farewell	Jeanne(48)	1	B2D1B7	67414F	674161
-voices/epilogue/farewells/dialogue-67414F/674191.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1B7	67414F	674191
-voices/epilogue/farewells/dialogue-67414F/6741DF.ogg	Epilogue	Regional or unit farewell	Jeanne(48)	3	B2D1B7	67414F	6741DF
-voices/epilogue/farewells/dialogue-67414F/67424C.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D1B7	67414F	67424C
-voices/epilogue/farewells/dialogue-67414F/6742C8.ogg	Epilogue	Regional or unit farewell	Jeanne(48)	5	B2D1B7	67414F	6742C8
-voices/epilogue/farewells/dialogue-67414F/6742FE.ogg	Epilogue	Regional or unit farewell	Jeanne(48)	6	B2D1B7	67414F	6742FE
 voices/epilogue/farewells/dialogue-674368/67437A.ogg	Epilogue	Regional or unit farewell	Jeanne(48)	1	B2D1BA	674368	67437A
 voices/epilogue/farewells/dialogue-674368/6743B2.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1BA	674368	6743B2
 voices/epilogue/farewells/dialogue-674368/6743FF.ogg	Epilogue	Regional or unit farewell	Jeanne(48)	3	B2D1BA	674368	6743FF
@@ -5943,16 +5807,6 @@ voices/epilogue/farewells/dialogue-674C6D/674C7D.ogg	Epilogue	Regional or unit f
 voices/epilogue/farewells/dialogue-674C6D/674CB8.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1CC	674C6D	674CB8
 voices/epilogue/farewells/dialogue-674C6D/674CF5.ogg	Epilogue	Regional or unit farewell		3	B2D1CC	674C6D	674CF5
 voices/epilogue/farewells/dialogue-674C6D/674D5C.ogg	Epilogue	Regional or unit farewell		4	B2D1CC	674C6D	674D5C
-voices/epilogue/farewells/dialogue-674DA5/674DB7.ogg	Epilogue	Regional or unit farewell	Febail(51)	1	B2D1CF	674DA5	674DB7
-voices/epilogue/farewells/dialogue-674DA5/674DE2.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1CF	674DA5	674DE2
-voices/epilogue/farewells/dialogue-674DA5/674E30.ogg	Epilogue	Regional or unit farewell	Febail(51)	3	B2D1CF	674DA5	674E30
-voices/epilogue/farewells/dialogue-674DA5/674E7F.ogg	Epilogue	Regional or unit farewell	Febail(51)	4	B2D1CF	674DA5	674E7F
-voices/epilogue/farewells/dialogue-675123/675135.ogg	Epilogue	Regional or unit farewell	Patty(57)	1	B2D1D5	675123	675135
-voices/epilogue/farewells/dialogue-675123/67515D.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1D5	675123	67515D
-voices/epilogue/farewells/dialogue-675123/67519F.ogg	Epilogue	Regional or unit farewell	Patty(57)	3	B2D1D5	675123	67519F
-voices/epilogue/farewells/dialogue-675123/6751F8.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D1D5	675123	6751F8
-voices/epilogue/farewells/dialogue-675123/675224.ogg	Epilogue	Regional or unit farewell	Patty(57)	5	B2D1D5	675123	675224
-voices/epilogue/farewells/dialogue-675123/675277.ogg	Epilogue	Regional or unit farewell	Patty(57)	6	B2D1D5	675123	675277
 voices/epilogue/farewells/dialogue-6752E1/6752F4.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D1DB	6752E1	6752F4
 voices/epilogue/farewells/dialogue-6752E1/67530F.ogg	Epilogue	Regional or unit farewell	Patty(57)	2	B2D1DB	6752E1	67530F
 voices/epilogue/farewells/dialogue-6752E1/675389.ogg	Epilogue	Regional or unit farewell	Seliph(25)	3	B2D1DB	6752E1	675389
@@ -5967,14 +5821,6 @@ voices/epilogue/farewells/dialogue-6754C3/675585.ogg	Epilogue	Regional or unit f
 voices/epilogue/farewells/dialogue-6754C3/675624.ogg	Epilogue	Regional or unit farewell		6	B2D1DE	6754C3	675624
 voices/epilogue/farewells/dialogue-6754C3/675661.ogg	Epilogue	Regional or unit farewell		7	B2D1DE	6754C3	675661
 voices/epilogue/farewells/dialogue-6754C3/67569A.ogg	Epilogue	Regional or unit farewell	Seliph(25)	8	B2D1DE	6754C3	67569A
-voices/epilogue/farewells/dialogue-6756A1/6756B3.ogg	Epilogue	Regional or unit farewell	Lester(55)	1	B2D1E1	6756A1	6756B3
-voices/epilogue/farewells/dialogue-6756A1/6756DD.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1E1	6756A1	6756DD
-voices/epilogue/farewells/dialogue-6756A1/67572B.ogg	Epilogue	Regional or unit farewell	Lester(55)	3	B2D1E1	6756A1	67572B
-voices/epilogue/farewells/dialogue-6756A1/67577E.ogg	Epilogue	Regional or unit farewell	Lester(55)	4	B2D1E1	6756A1	67577E
-voices/epilogue/farewells/dialogue-67583B/67584D.ogg	Epilogue	Regional or unit farewell	Lester(55)	1	B2D1E4	67583B	67584D
-voices/epilogue/farewells/dialogue-67583B/675877.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1E4	67583B	675877
-voices/epilogue/farewells/dialogue-67583B/6758C5.ogg	Epilogue	Regional or unit farewell	Lester(55)	3	B2D1E4	67583B	6758C5
-voices/epilogue/farewells/dialogue-67583B/675918.ogg	Epilogue	Regional or unit farewell	Lester(55)	4	B2D1E4	67583B	675918
 voices/epilogue/farewells/dialogue-675ADF/675AF1.ogg	Epilogue	Regional or unit farewell	Lester(55)	1	B2D1EA	675ADF	675AF1
 voices/epilogue/farewells/dialogue-675ADF/675B1C.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1EA	675ADF	675B1C
 voices/epilogue/farewells/dialogue-675ADF/675B67.ogg	Epilogue	Regional or unit farewell	Lester(55)	3	B2D1EA	675ADF	675B67
@@ -6000,16 +5846,6 @@ voices/epilogue/farewells/dialogue-675F26/675F5D.ogg	Epilogue	Regional or unit f
 voices/epilogue/farewells/dialogue-675F26/675F98.ogg	Epilogue	Regional or unit farewell	Lana(59)	4	B2D1F9	675F26	675F98
 voices/epilogue/farewells/dialogue-675F26/675FD3.ogg	Epilogue	Regional or unit farewell	Lana(59)	5	B2D1F9	675F26	675FD3
 voices/epilogue/farewells/dialogue-675F26/67600E.ogg	Epilogue	Regional or unit farewell	Seliph(25)	6	B2D1F9	675F26	67600E
-voices/epilogue/farewells/dialogue-676019/67602A.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D1FC	676019	67602A
-voices/epilogue/farewells/dialogue-676019/67604D.ogg	Epilogue	Regional or unit farewell		2	B2D1FC	676019	67604D
-voices/epilogue/farewells/dialogue-676019/6760CE.ogg	Epilogue	Regional or unit farewell		3	B2D1FC	676019	6760CE
-voices/epilogue/farewells/dialogue-676019/67612A.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D1FC	676019	67612A
-voices/epilogue/farewells/dialogue-676019/6761A7.ogg	Epilogue	Regional or unit farewell		5	B2D1FC	676019	6761A7
-voices/epilogue/farewells/dialogue-6761B4/6761C5.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D1FF	6761B4	6761C5
-voices/epilogue/farewells/dialogue-6761B4/6761E8.ogg	Epilogue	Regional or unit farewell		2	B2D1FF	6761B4	6761E8
-voices/epilogue/farewells/dialogue-6761B4/676269.ogg	Epilogue	Regional or unit farewell		3	B2D1FF	6761B4	676269
-voices/epilogue/farewells/dialogue-6761B4/6762C5.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D1FF	6761B4	6762C5
-voices/epilogue/farewells/dialogue-6761B4/676342.ogg	Epilogue	Regional or unit farewell		5	B2D1FF	6761B4	676342
 voices/epilogue/farewells/dialogue-676354/676365.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D208	676354	676365
 voices/epilogue/farewells/dialogue-676354/6763DD.ogg	Epilogue	Regional or unit farewell		2	B2D208	676354	6763DD
 voices/epilogue/farewells/dialogue-676354/676456.ogg	Epilogue	Regional or unit farewell	Seliph(25)	3	B2D208	676354	676456
@@ -6020,24 +5856,6 @@ voices/epilogue/farewells/dialogue-676491/676528.ogg	Epilogue	Regional or unit f
 voices/epilogue/farewells/dialogue-676567/676577.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D211	676567	676577
 voices/epilogue/farewells/dialogue-676567/6765BF.ogg	Epilogue	Regional or unit farewell		2	B2D211	676567	6765BF
 voices/epilogue/farewells/dialogue-676567/67660E.ogg	Epilogue	Regional or unit farewell		3	B2D211	676567	67660E
-voices/epilogue/farewells/dialogue-676669/676679.ogg	Epilogue	Regional or unit farewell		1	B2D220	676669	676679
-voices/epilogue/farewells/dialogue-676669/67669F.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D220	676669	67669F
-voices/epilogue/farewells/dialogue-676669/676701.ogg	Epilogue	Regional or unit farewell		3	B2D220	676669	676701
-voices/epilogue/farewells/dialogue-676669/676772.ogg	Epilogue	Regional or unit farewell		4	B2D220	676669	676772
-voices/epilogue/farewells/dialogue-676669/6767BD.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D220	676669	6767BD
-voices/epilogue/farewells/dialogue-676669/676828.ogg	Epilogue	Regional or unit farewell		6	B2D220	676669	676828
-voices/epilogue/farewells/dialogue-67683D/67684D.ogg	Epilogue	Regional or unit farewell		1	B2D223	67683D	67684D
-voices/epilogue/farewells/dialogue-67683D/676873.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D223	67683D	676873
-voices/epilogue/farewells/dialogue-67683D/6768D5.ogg	Epilogue	Regional or unit farewell		3	B2D223	67683D	6768D5
-voices/epilogue/farewells/dialogue-67683D/676946.ogg	Epilogue	Regional or unit farewell		4	B2D223	67683D	676946
-voices/epilogue/farewells/dialogue-67683D/676991.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D223	67683D	676991
-voices/epilogue/farewells/dialogue-67683D/6769FC.ogg	Epilogue	Regional or unit farewell		6	B2D223	67683D	6769FC
-voices/epilogue/farewells/dialogue-676A16/676A26.ogg	Epilogue	Regional or unit farewell		1	B2D226	676A16	676A26
-voices/epilogue/farewells/dialogue-676A16/676A4C.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D226	676A16	676A4C
-voices/epilogue/farewells/dialogue-676A16/676AAE.ogg	Epilogue	Regional or unit farewell		3	B2D226	676A16	676AAE
-voices/epilogue/farewells/dialogue-676A16/676B1F.ogg	Epilogue	Regional or unit farewell		4	B2D226	676A16	676B1F
-voices/epilogue/farewells/dialogue-676A16/676B6A.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D226	676A16	676B6A
-voices/epilogue/farewells/dialogue-676A16/676BD5.ogg	Epilogue	Regional or unit farewell		6	B2D226	676A16	676BD5
 voices/epilogue/farewells/dialogue-676BEA/676BFA.ogg	Epilogue	Regional or unit farewell		1	B2D22C	676BEA	676BFA
 voices/epilogue/farewells/dialogue-676BEA/676C23.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D22C	676BEA	676C23
 voices/epilogue/farewells/dialogue-676BEA/676C81.ogg	Epilogue	Regional or unit farewell		3	B2D22C	676BEA	676C81
@@ -6048,46 +5866,6 @@ voices/epilogue/farewells/dialogue-676D14/676D4D.ogg	Epilogue	Regional or unit f
 voices/epilogue/farewells/dialogue-676D14/676DBA.ogg	Epilogue	Regional or unit farewell		3	B2D22F	676D14	676DBA
 voices/epilogue/farewells/dialogue-676D14/676E31.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D22F	676D14	676E31
 voices/epilogue/farewells/dialogue-676D14/676E6F.ogg	Epilogue	Regional or unit farewell		5	B2D22F	676D14	676E6F
-voices/epilogue/farewells/dialogue-676E92/676EA4.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	1	B2D232	676E92	676EA4
-voices/epilogue/farewells/dialogue-676E92/676ED0.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D232	676E92	676ED0
-voices/epilogue/farewells/dialogue-676E92/676EFC.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	3	B2D232	676E92	676EFC
-voices/epilogue/farewells/dialogue-676E92/676F8A.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D232	676E92	676F8A
-voices/epilogue/farewells/dialogue-676E92/677016.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	5	B2D232	676E92	677016
-voices/epilogue/farewells/dialogue-676E92/677071.ogg	Epilogue	Regional or unit farewell	Seliph(25)	6	B2D232	676E92	677071
-voices/epilogue/farewells/dialogue-676E92/6770D4.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	7	B2D232	676E92	6770D4
-voices/epilogue/farewells/dialogue-677153/677165.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	1	B2D235	677153	677165
-voices/epilogue/farewells/dialogue-677153/677191.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D235	677153	677191
-voices/epilogue/farewells/dialogue-677153/6771BD.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	3	B2D235	677153	6771BD
-voices/epilogue/farewells/dialogue-677153/67724B.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D235	677153	67724B
-voices/epilogue/farewells/dialogue-677153/6772D7.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	5	B2D235	677153	6772D7
-voices/epilogue/farewells/dialogue-677153/677332.ogg	Epilogue	Regional or unit farewell	Seliph(25)	6	B2D235	677153	677332
-voices/epilogue/farewells/dialogue-677153/677395.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	7	B2D235	677153	677395
-voices/epilogue/farewells/dialogue-677419/67742B.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	1	B2D23E	677419	67742B
-voices/epilogue/farewells/dialogue-677419/677440.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D23E	677419	677440
-voices/epilogue/farewells/dialogue-677419/677470.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	3	B2D23E	677419	677470
-voices/epilogue/farewells/dialogue-677419/6774D8.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	4	B2D23E	677419	6774D8
-voices/epilogue/farewells/dialogue-677419/677522.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D23E	677419	677522
-voices/epilogue/farewells/dialogue-677419/67757B.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	6	B2D23E	677419	67757B
-voices/epilogue/farewells/dialogue-677419/6775B7.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	7	B2D23E	677419	6775B7
-voices/epilogue/farewells/dialogue-6775F1/677603.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	1	B2D241	6775F1	677603
-voices/epilogue/farewells/dialogue-6775F1/677618.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D241	6775F1	677618
-voices/epilogue/farewells/dialogue-6775F1/677648.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	3	B2D241	6775F1	677648
-voices/epilogue/farewells/dialogue-6775F1/6776B8.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	4	B2D241	6775F1	6776B8
-voices/epilogue/farewells/dialogue-6775F1/6776F9.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D241	6775F1	6776F9
-voices/epilogue/farewells/dialogue-6775F1/677752.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	6	B2D241	6775F1	677752
-voices/epilogue/farewells/dialogue-6775F1/67778E.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	7	B2D241	6775F1	67778E
-voices/epilogue/farewells/dialogue-6777CD/6777DE.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D24A	6777CD	6777DE
-voices/epilogue/farewells/dialogue-6777CD/677807.ogg	Epilogue	Regional or unit farewell		2	B2D24A	6777CD	677807
-voices/epilogue/farewells/dialogue-6777CD/67785F.ogg	Epilogue	Regional or unit farewell	Seliph(25)	3	B2D24A	6777CD	67785F
-voices/epilogue/farewells/dialogue-6777CD/6778D1.ogg	Epilogue	Regional or unit farewell		4	B2D24A	6777CD	6778D1
-voices/epilogue/farewells/dialogue-6778DE/6778EF.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D24D	6778DE	6778EF
-voices/epilogue/farewells/dialogue-6778DE/677918.ogg	Epilogue	Regional or unit farewell		2	B2D24D	6778DE	677918
-voices/epilogue/farewells/dialogue-6778DE/677970.ogg	Epilogue	Regional or unit farewell	Seliph(25)	3	B2D24D	6778DE	677970
-voices/epilogue/farewells/dialogue-6778DE/6779E2.ogg	Epilogue	Regional or unit farewell		4	B2D24D	6778DE	6779E2
-voices/epilogue/farewells/dialogue-6779F4/677A05.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D250	6779F4	677A05
-voices/epilogue/farewells/dialogue-6779F4/677A2E.ogg	Epilogue	Regional or unit farewell		2	B2D250	6779F4	677A2E
-voices/epilogue/farewells/dialogue-6779F4/677A86.ogg	Epilogue	Regional or unit farewell	Seliph(25)	3	B2D250	6779F4	677A86
-voices/epilogue/farewells/dialogue-6779F4/677AF8.ogg	Epilogue	Regional or unit farewell		4	B2D250	6779F4	677AF8
 voices/epilogue/farewells/dialogue-677B05/677B16.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D256	677B05	677B16
 voices/epilogue/farewells/dialogue-677B05/677B3D.ogg	Epilogue	Regional or unit farewell		2	B2D256	677B05	677B3D
 voices/epilogue/farewells/dialogue-677B05/677B94.ogg	Epilogue	Regional or unit farewell	Seliph(25)	3	B2D256	677B05	677B94
@@ -6096,27 +5874,6 @@ voices/epilogue/farewells/dialogue-677C2B/677C3C.ogg	Epilogue	Regional or unit f
 voices/epilogue/farewells/dialogue-677C2B/677C63.ogg	Epilogue	Regional or unit farewell		2	B2D259	677C2B	677C63
 voices/epilogue/farewells/dialogue-677C2B/677CCF.ogg	Epilogue	Regional or unit farewell	Seliph(25)	3	B2D259	677C2B	677CCF
 voices/epilogue/farewells/dialogue-677C2B/677D3D.ogg	Epilogue	Regional or unit farewell		4	B2D259	677C2B	677D3D
-voices/epilogue/farewells/dialogue-677D66/677D76.ogg	Epilogue	Regional or unit farewell		1	B2D25C	677D66	677D76
-voices/epilogue/farewells/dialogue-677D66/677D89.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D25C	677D66	677D89
-voices/epilogue/farewells/dialogue-677D66/677DEC.ogg	Epilogue	Regional or unit farewell		3	B2D25C	677D66	677DEC
-voices/epilogue/farewells/dialogue-677D66/677E60.ogg	Epilogue	Regional or unit farewell		4	B2D25C	677D66	677E60
-voices/epilogue/farewells/dialogue-677D66/677EA3.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D25C	677D66	677EA3
-voices/epilogue/farewells/dialogue-677D66/677F31.ogg	Epilogue	Regional or unit farewell		6	B2D25C	677D66	677F31
-voices/epilogue/farewells/dialogue-677D66/677F58.ogg	Epilogue	Regional or unit farewell		7	B2D25C	677D66	677F58
-voices/epilogue/farewells/dialogue-67801A/67802A.ogg	Epilogue	Regional or unit farewell		1	B2D25F	67801A	67802A
-voices/epilogue/farewells/dialogue-67801A/67803D.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D25F	67801A	67803D
-voices/epilogue/farewells/dialogue-67801A/6780A0.ogg	Epilogue	Regional or unit farewell		3	B2D25F	67801A	6780A0
-voices/epilogue/farewells/dialogue-67801A/678114.ogg	Epilogue	Regional or unit farewell		4	B2D25F	67801A	678114
-voices/epilogue/farewells/dialogue-67801A/678157.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D25F	67801A	678157
-voices/epilogue/farewells/dialogue-67801A/6781E5.ogg	Epilogue	Regional or unit farewell		6	B2D25F	67801A	6781E5
-voices/epilogue/farewells/dialogue-67801A/67820C.ogg	Epilogue	Regional or unit farewell		7	B2D25F	67801A	67820C
-voices/epilogue/farewells/dialogue-6782D3/6782E3.ogg	Epilogue	Regional or unit farewell		1	B2D262	6782D3	6782E3
-voices/epilogue/farewells/dialogue-6782D3/6782F6.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D262	6782D3	6782F6
-voices/epilogue/farewells/dialogue-6782D3/678359.ogg	Epilogue	Regional or unit farewell		3	B2D262	6782D3	678359
-voices/epilogue/farewells/dialogue-6782D3/6783CD.ogg	Epilogue	Regional or unit farewell		4	B2D262	6782D3	6783CD
-voices/epilogue/farewells/dialogue-6782D3/678410.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D262	6782D3	678410
-voices/epilogue/farewells/dialogue-6782D3/67849E.ogg	Epilogue	Regional or unit farewell		6	B2D262	6782D3	67849E
-voices/epilogue/farewells/dialogue-6782D3/6784C5.ogg	Epilogue	Regional or unit farewell		7	B2D262	6782D3	6784C5
 voices/epilogue/farewells/dialogue-678587/678598.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D268	678587	678598
 voices/epilogue/farewells/dialogue-678587/6785DF.ogg	Epilogue	Regional or unit farewell		2	B2D268	678587	6785DF
 voices/epilogue/farewells/dialogue-678587/678633.ogg	Epilogue	Regional or unit farewell	Seliph(25)	3	B2D268	678587	678633
@@ -6127,18 +5884,6 @@ voices/epilogue/farewells/dialogue-6786F7/6787A3.ogg	Epilogue	Regional or unit f
 voices/epilogue/farewells/dialogue-6786F7/6787CD.ogg	Epilogue	Regional or unit farewell		4	B2D26B	6786F7	6787CD
 voices/epilogue/farewells/dialogue-6786F7/678818.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D26B	6786F7	678818
 voices/epilogue/farewells/dialogue-6786F7/6788B4.ogg	Epilogue	Regional or unit farewell		6	B2D26B	6786F7	6788B4
-voices/epilogue/farewells/dialogue-6788D1/6788E3.ogg	Epilogue	Regional or unit farewell	Oifey(39)	1	B2D26E	6788D1	6788E3
-voices/epilogue/farewells/dialogue-6788D1/678912.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D26E	6788D1	678912
-voices/epilogue/farewells/dialogue-6788D1/678970.ogg	Epilogue	Regional or unit farewell	Oifey(39)	3	B2D26E	6788D1	678970
-voices/epilogue/farewells/dialogue-6788D1/6789BE.ogg	Epilogue	Regional or unit farewell	Oifey(39)	4	B2D26E	6788D1	6789BE
-voices/epilogue/farewells/dialogue-6788D1/678A0E.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D26E	6788D1	678A0E
-voices/epilogue/farewells/dialogue-6788D1/678AEA.ogg	Epilogue	Regional or unit farewell	Oifey(39)	6	B2D26E	6788D1	678AEA
-voices/epilogue/farewells/dialogue-6788D1/678B46.ogg	Epilogue	Regional or unit farewell	Seliph(25)	7	B2D26E	6788D1	678B46
-voices/epilogue/farewells/dialogue-6788D1/678C39.ogg	Epilogue	Regional or unit farewell	Oifey(39)	8	B2D26E	6788D1	678C39
-voices/epilogue/farewells/dialogue-6788D1/678C80.ogg	Epilogue	Regional or unit farewell	Oifey(39)	9	B2D26E	6788D1	678C80
-voices/epilogue/farewells/dialogue-6788D1/678D4A.ogg	Epilogue	Regional or unit farewell	Seliph(25)	10	B2D26E	6788D1	678D4A
-voices/epilogue/farewells/dialogue-6788D1/678D89.ogg	Epilogue	Regional or unit farewell	Oifey(39)	11	B2D26E	6788D1	678D89
-voices/epilogue/farewells/dialogue-6788D1/678DE6.ogg	Epilogue	Regional or unit farewell	Seliph(25)	12	B2D26E	6788D1	678DE6
 voices/epilogue/farewells/dialogue-679365/679377.ogg	Epilogue	Regional or unit farewell	Ced(53)	1	B2D274	679365	679377
 voices/epilogue/farewells/dialogue-679365/6793AA.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D274	679365	6793AA
 voices/epilogue/farewells/dialogue-679365/6793CD.ogg	Epilogue	Regional or unit farewell	Ced(53)	3	B2D274	679365	6793CD
@@ -6151,27 +5896,6 @@ voices/epilogue/farewells/dialogue-679518/679580.ogg	Epilogue	Regional or unit f
 voices/epilogue/farewells/dialogue-679518/6795BE.ogg	Epilogue	Regional or unit farewell	Ced(53)	4	B2D277	679518	6795BE
 voices/epilogue/farewells/dialogue-679518/679634.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D277	679518	679634
 voices/epilogue/farewells/dialogue-679518/6796B9.ogg	Epilogue	Regional or unit farewell	Ced(53)	6	B2D277	679518	6796B9
-voices/epilogue/farewells/dialogue-6796D0/6796E3.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D280	6796D0	6796E3
-voices/epilogue/farewells/dialogue-6796D0/67970B.ogg	Epilogue	Regional or unit farewell	Fee(60)	2	B2D280	6796D0	67970B
-voices/epilogue/farewells/dialogue-6796D0/679715.ogg	Epilogue	Regional or unit farewell	Seliph(25)	3	B2D280	6796D0	679715
-voices/epilogue/farewells/dialogue-6796D0/67973E.ogg	Epilogue	Regional or unit farewell	Fee(60)	4	B2D280	6796D0	67973E
-voices/epilogue/farewells/dialogue-6796D0/679752.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D280	6796D0	679752
-voices/epilogue/farewells/dialogue-6796D0/67976F.ogg	Epilogue	Regional or unit farewell	Fee(60)	6	B2D280	6796D0	67976F
-voices/epilogue/farewells/dialogue-6796D0/679789.ogg	Epilogue	Regional or unit farewell	Seliph(25)	7	B2D280	6796D0	679789
-voices/epilogue/farewells/dialogue-6796D0/67979A.ogg	Epilogue	Regional or unit farewell	Fee(60)	8	B2D280	6796D0	67979A
-voices/epilogue/farewells/dialogue-6796D0/6797A7.ogg	Epilogue	Regional or unit farewell	Seliph(25)	9	B2D280	6796D0	6797A7
-voices/epilogue/farewells/dialogue-6796D0/6797CE.ogg	Epilogue	Regional or unit farewell	Fee(60)	10	B2D280	6796D0	6797CE
-voices/epilogue/farewells/dialogue-6796D0/679840.ogg	Epilogue	Regional or unit farewell	Seliph(25)	11	B2D280	6796D0	679840
-voices/epilogue/farewells/dialogue-679847/67985A.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D283	679847	67985A
-voices/epilogue/farewells/dialogue-679847/679882.ogg	Epilogue	Regional or unit farewell	Fee(60)	2	B2D283	679847	679882
-voices/epilogue/farewells/dialogue-679847/67988C.ogg	Epilogue	Regional or unit farewell	Seliph(25)	3	B2D283	679847	67988C
-voices/epilogue/farewells/dialogue-679847/6798B5.ogg	Epilogue	Regional or unit farewell	Fee(60)	4	B2D283	679847	6798B5
-voices/epilogue/farewells/dialogue-679847/6798C9.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D283	679847	6798C9
-voices/epilogue/farewells/dialogue-679847/6798E6.ogg	Epilogue	Regional or unit farewell	Fee(60)	6	B2D283	679847	6798E6
-voices/epilogue/farewells/dialogue-679847/679904.ogg	Epilogue	Regional or unit farewell	Seliph(25)	7	B2D283	679847	679904
-voices/epilogue/farewells/dialogue-679847/67991B.ogg	Epilogue	Regional or unit farewell	Fee(60)	8	B2D283	679847	67991B
-voices/epilogue/farewells/dialogue-679847/679992.ogg	Epilogue	Regional or unit farewell	Seliph(25)	9	B2D283	679847	679992
-voices/epilogue/farewells/dialogue-679847/6799AE.ogg	Epilogue	Regional or unit farewell	Fee(60)	10	B2D283	679847	6799AE
 voices/epilogue/farewells/dialogue-679A00/679A10.ogg	Epilogue	Regional or unit farewell		1	B2D292	679A00	679A10
 voices/epilogue/farewells/dialogue-679A00/679A6D.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D292	679A00	679A6D
 voices/epilogue/farewells/dialogue-679A00/679AD7.ogg	Epilogue	Regional or unit farewell		3	B2D292	679A00	679AD7
@@ -6227,25 +5951,301 @@ voices/epilogue/farewells/dialogue-67AD31/67AD40.ogg	Epilogue	Regional or unit f
 voices/epilogue/farewells/dialogue-67AD31/67AE0E.ogg	Epilogue	Regional or unit farewell		2	B2D2A4	67AD31	67AE0E
 voices/epilogue/farewells/dialogue-67AD31/67AE56.ogg	Epilogue	Regional or unit farewell		3	B2D2A4	67AD31	67AE56
 voices/epilogue/farewells/dialogue-67AD31/67AE68.ogg	Epilogue	Regional or unit farewell		4	B2D2A4	67AD31	67AE68
-voices/epilogue/farewells/dialogue-7882D9/7882EB.ogg	Epilogue	Regional or unit farewell	Febail(51)	1	B2D1D2	7882D9	7882EB
-voices/epilogue/farewells/dialogue-7882D9/788316.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1D2	7882D9	788316
-voices/epilogue/farewells/dialogue-7882D9/788364.ogg	Epilogue	Regional or unit farewell	Febail(51)	3	B2D1D2	7882D9	788364
-voices/epilogue/farewells/dialogue-7882D9/7883B3.ogg	Epilogue	Regional or unit farewell	Febail(51)	4	B2D1D2	7882D9	7883B3
-voices/epilogue/farewells/dialogue-78849D/7884AF.ogg	Epilogue	Regional or unit farewell	Oifey(39)	1	B2D271	78849D	7884AF
-voices/epilogue/farewells/dialogue-78849D/7884DE.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D271	78849D	7884DE
-voices/epilogue/farewells/dialogue-78849D/78853C.ogg	Epilogue	Regional or unit farewell	Oifey(39)	3	B2D271	78849D	78853C
-voices/epilogue/farewells/dialogue-78849D/78858A.ogg	Epilogue	Regional or unit farewell	Oifey(39)	4	B2D271	78849D	78858A
-voices/epilogue/farewells/dialogue-78849D/7885DA.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D271	78849D	7885DA
-voices/epilogue/farewells/dialogue-78849D/7886B6.ogg	Epilogue	Regional or unit farewell	Oifey(39)	6	B2D271	78849D	7886B6
-voices/epilogue/farewells/dialogue-78849D/788712.ogg	Epilogue	Regional or unit farewell	Seliph(25)	7	B2D271	78849D	788712
-voices/epilogue/farewells/dialogue-78849D/788805.ogg	Epilogue	Regional or unit farewell	Oifey(39)	8	B2D271	78849D	788805
-voices/epilogue/farewells/dialogue-78849D/78884C.ogg	Epilogue	Regional or unit farewell	Oifey(39)	9	B2D271	78849D	78884C
-voices/epilogue/farewells/dialogue-78849D/788916.ogg	Epilogue	Regional or unit farewell	Seliph(25)	10	B2D271	78849D	788916
-voices/epilogue/farewells/dialogue-78849D/788955.ogg	Epilogue	Regional or unit farewell	Oifey(39)	11	B2D271	78849D	788955
-voices/epilogue/farewells/dialogue-78849D/7889B2.ogg	Epilogue	Regional or unit farewell	Seliph(25)	12	B2D271	78849D	7889B2
 voices/epilogue/farewells/dialogue-7889EC/7889FE.ogg	Epilogue	Regional or unit farewell	Lester(55)	1	B2D1E7	7889EC	7889FE
 voices/epilogue/farewells/dialogue-7889EC/788A29.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1E7	7889EC	788A29
 voices/epilogue/farewells/dialogue-7889EC/788A74.ogg	Epilogue	Regional or unit farewell	Lester(55)	3	B2D1E7	7889EC	788A74
+voices/epilogue/farewells/dialogue-798E80/798E92.ogg	Epilogue	Regional or unit farewell	Shannan(26)	1	B2D0CD	798E80	798E92
+voices/epilogue/farewells/dialogue-798E80/798EF3.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0CD	798E80	798EF3
+voices/epilogue/farewells/dialogue-798E80/798F94.ogg	Epilogue	Regional or unit farewell	Shannan(26)	3	B2D0CD	798E80	798F94
+voices/epilogue/farewells/dialogue-798E80/798FFF.ogg	Epilogue	Regional or unit farewell	Shannan(26)	4	B2D0CD	798E80	798FFF
+voices/epilogue/farewells/dialogue-798E80/7990D2.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D0CD	798E80	7990D2
+voices/epilogue/farewells/dialogue-798E80/799171.ogg	Epilogue	Regional or unit farewell	Shannan(26)	6	B2D0CD	798E80	799171
+voices/epilogue/farewells/dialogue-798E80/7991C4.ogg	Epilogue	Regional or unit farewell	Seliph(25)	7	B2D0CD	798E80	7991C4
+voices/epilogue/farewells/dialogue-798E80/79921B.ogg	Epilogue	Regional or unit farewell	Shannan(26)	8	B2D0CD	798E80	79921B
+voices/epilogue/farewells/dialogue-799274/799286.ogg	Epilogue	Regional or unit farewell	Shannan(26)	1	B2D0D0	799274	799286
+voices/epilogue/farewells/dialogue-799274/7992E7.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0D0	799274	7992E7
+voices/epilogue/farewells/dialogue-799274/799389.ogg	Epilogue	Regional or unit farewell	Shannan(26)	3	B2D0D0	799274	799389
+voices/epilogue/farewells/dialogue-799274/7993F4.ogg	Epilogue	Regional or unit farewell	Shannan(26)	4	B2D0D0	799274	7993F4
+voices/epilogue/farewells/dialogue-799274/7994C7.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D0D0	799274	7994C7
+voices/epilogue/farewells/dialogue-799274/799566.ogg	Epilogue	Regional or unit farewell	Shannan(26)	6	B2D0D0	799274	799566
+voices/epilogue/farewells/dialogue-799274/7995BE.ogg	Epilogue	Regional or unit farewell	Seliph(25)	7	B2D0D0	799274	7995BE
+voices/epilogue/farewells/dialogue-799274/799615.ogg	Epilogue	Regional or unit farewell	Shannan(26)	8	B2D0D0	799274	799615
+voices/epilogue/farewells/dialogue-79966E/799680.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	1	B2D0D3	79966E	799680
+voices/epilogue/farewells/dialogue-79966E/7996F0.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0D3	79966E	7996F0
+voices/epilogue/farewells/dialogue-79966E/799777.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	3	B2D0D3	79966E	799777
+voices/epilogue/farewells/dialogue-799797/7997A9.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	1	B2D0D6	799797	7997A9
+voices/epilogue/farewells/dialogue-799797/799819.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0D6	799797	799819
+voices/epilogue/farewells/dialogue-799797/7998A0.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	3	B2D0D6	799797	7998A0
+voices/epilogue/farewells/dialogue-7998C5/7998D7.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	1	B2D0D9	7998C5	7998D7
+voices/epilogue/farewells/dialogue-7998C5/799952.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0D9	7998C5	799952
+voices/epilogue/farewells/dialogue-7998C5/799A1C.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	3	B2D0D9	7998C5	799A1C
+voices/epilogue/farewells/dialogue-799A3C/799A4E.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	1	B2D0DC	799A3C	799A4E
+voices/epilogue/farewells/dialogue-799A3C/799AC9.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0DC	799A3C	799AC9
+voices/epilogue/farewells/dialogue-799A3C/799B93.ogg	Epilogue	Regional or unit farewell	Scáthach(50)	3	B2D0DC	799A3C	799B93
+voices/epilogue/farewells/dialogue-799BB8/799BCA.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	1	B2D0DF	799BB8	799BCA
+voices/epilogue/farewells/dialogue-799BB8/799C4F.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0DF	799BB8	799C4F
+voices/epilogue/farewells/dialogue-799BB8/799D2C.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	3	B2D0DF	799BB8	799D2C
+voices/epilogue/farewells/dialogue-799D4C/799D5E.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	1	B2D0E2	799D4C	799D5E
+voices/epilogue/farewells/dialogue-799D4C/799DE3.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0E2	799D4C	799DE3
+voices/epilogue/farewells/dialogue-799D4C/799EC0.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	3	B2D0E2	799D4C	799EC0
+voices/epilogue/farewells/dialogue-799EE5/799EF7.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	1	B2D0E5	799EE5	799EF7
+voices/epilogue/farewells/dialogue-799EE5/799F74.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0E5	799EE5	799F74
+voices/epilogue/farewells/dialogue-799EE5/799FFB.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	3	B2D0E5	799EE5	799FFB
+voices/epilogue/farewells/dialogue-79A01B/79A02D.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	1	B2D0E8	79A01B	79A02D
+voices/epilogue/farewells/dialogue-79A01B/79A0AA.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0E8	79A01B	79A0AA
+voices/epilogue/farewells/dialogue-79A01B/79A131.ogg	Epilogue	Regional or unit farewell	Dalvin(27)	3	B2D0E8	79A01B	79A131
+voices/epilogue/farewells/dialogue-79A156/79A168.ogg	Epilogue	Regional or unit farewell	Larcei(58)	1	B2D0EB	79A156	79A168
+voices/epilogue/farewells/dialogue-79A156/79A1C3.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0EB	79A156	79A1C3
+voices/epilogue/farewells/dialogue-79A156/79A28A.ogg	Epilogue	Regional or unit farewell	Larcei(58)	3	B2D0EB	79A156	79A28A
+voices/epilogue/farewells/dialogue-79A156/79A2BA.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D0EB	79A156	79A2BA
+voices/epilogue/farewells/dialogue-79A2EF/79A301.ogg	Epilogue	Regional or unit farewell	Larcei(58)	1	B2D0EE	79A2EF	79A301
+voices/epilogue/farewells/dialogue-79A2EF/79A35C.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0EE	79A2EF	79A35C
+voices/epilogue/farewells/dialogue-79A2EF/79A423.ogg	Epilogue	Regional or unit farewell	Larcei(58)	3	B2D0EE	79A2EF	79A423
+voices/epilogue/farewells/dialogue-79A2EF/79A453.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D0EE	79A2EF	79A453
+voices/epilogue/farewells/dialogue-79A488/79A49A.ogg	Epilogue	Regional or unit farewell	Larcei(58)	1	B2D0F4	79A488	79A49A
+voices/epilogue/farewells/dialogue-79A488/79A4C9.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0F4	79A488	79A4C9
+voices/epilogue/farewells/dialogue-79A488/79A547.ogg	Epilogue	Regional or unit farewell	Larcei(58)	3	B2D0F4	79A488	79A547
+voices/epilogue/farewells/dialogue-79A488/79A58B.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D0F4	79A488	79A58B
+voices/epilogue/farewells/dialogue-79A5C0/79A5D2.ogg	Epilogue	Regional or unit farewell	Creidne(41)	1	B2D0FD	79A5C0	79A5D2
+voices/epilogue/farewells/dialogue-79A5C0/79A601.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D0FD	79A5C0	79A601
+voices/epilogue/farewells/dialogue-79A5C0/79A646.ogg	Epilogue	Regional or unit farewell	Creidne(41)	3	B2D0FD	79A5C0	79A646
+voices/epilogue/farewells/dialogue-79A5C0/79A699.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D0FD	79A5C0	79A699
+voices/epilogue/farewells/dialogue-79A6CE/79A6E0.ogg	Epilogue	Regional or unit farewell	Deimne(35)	1	B2D103	79A6CE	79A6E0
+voices/epilogue/farewells/dialogue-79A6CE/79A6F3.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D103	79A6CE	79A6F3
+voices/epilogue/farewells/dialogue-79A6CE/79A71F.ogg	Epilogue	Regional or unit farewell	Deimne(35)	3	B2D103	79A6CE	79A71F
+voices/epilogue/farewells/dialogue-79A6CE/79A746.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D103	79A6CE	79A746
+voices/epilogue/farewells/dialogue-79A6CE/79A795.ogg	Epilogue	Regional or unit farewell	Deimne(35)	5	B2D103	79A6CE	79A795
+voices/epilogue/farewells/dialogue-79A6CE/79A7D9.ogg	Epilogue	Regional or unit farewell	Seliph(25)	6	B2D103	79A6CE	79A7D9
+voices/epilogue/farewells/dialogue-79A6CE/79A823.ogg	Epilogue	Regional or unit farewell	Deimne(35)	7	B2D103	79A6CE	79A823
+voices/epilogue/farewells/dialogue-79A830/79A842.ogg	Epilogue	Regional or unit farewell	Deimne(35)	1	B2D106	79A830	79A842
+voices/epilogue/farewells/dialogue-79A830/79A855.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D106	79A830	79A855
+voices/epilogue/farewells/dialogue-79A830/79A881.ogg	Epilogue	Regional or unit farewell	Deimne(35)	3	B2D106	79A830	79A881
+voices/epilogue/farewells/dialogue-79A830/79A8A8.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D106	79A830	79A8A8
+voices/epilogue/farewells/dialogue-79A830/79A8F7.ogg	Epilogue	Regional or unit farewell	Deimne(35)	5	B2D106	79A830	79A8F7
+voices/epilogue/farewells/dialogue-79A830/79A93B.ogg	Epilogue	Regional or unit farewell	Seliph(25)	6	B2D106	79A830	79A93B
+voices/epilogue/farewells/dialogue-79A830/79A985.ogg	Epilogue	Regional or unit farewell	Deimne(35)	7	B2D106	79A830	79A985
+voices/epilogue/farewells/dialogue-79A997/79A9A9.ogg	Epilogue	Regional or unit farewell	Deimne(35)	1	B2D109	79A997	79A9A9
+voices/epilogue/farewells/dialogue-79A997/79A9BC.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D109	79A997	79A9BC
+voices/epilogue/farewells/dialogue-79A997/79A9E8.ogg	Epilogue	Regional or unit farewell	Deimne(35)	3	B2D109	79A997	79A9E8
+voices/epilogue/farewells/dialogue-79A997/79AA0F.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D109	79A997	79AA0F
+voices/epilogue/farewells/dialogue-79A997/79AA4A.ogg	Epilogue	Regional or unit farewell	Deimne(35)	5	B2D109	79A997	79AA4A
+voices/epilogue/farewells/dialogue-79AA69/79AA7B.ogg	Epilogue	Regional or unit farewell	Deimne(35)	1	B2D10C	79AA69	79AA7B
+voices/epilogue/farewells/dialogue-79AA69/79AA8E.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D10C	79AA69	79AA8E
+voices/epilogue/farewells/dialogue-79AA69/79AABA.ogg	Epilogue	Regional or unit farewell	Deimne(35)	3	B2D10C	79AA69	79AABA
+voices/epilogue/farewells/dialogue-79AA69/79AAE1.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D10C	79AA69	79AAE1
+voices/epilogue/farewells/dialogue-79AA69/79AB1C.ogg	Epilogue	Regional or unit farewell	Deimne(35)	5	B2D10C	79AA69	79AB1C
+voices/epilogue/farewells/dialogue-79AB40/79AB52.ogg	Epilogue	Regional or unit farewell	Muirne(42)	1	B2D10F	79AB40	79AB52
+voices/epilogue/farewells/dialogue-79AB40/79AB91.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D10F	79AB40	79AB91
+voices/epilogue/farewells/dialogue-79AB40/79ABB0.ogg	Epilogue	Regional or unit farewell	Muirne(42)	3	B2D10F	79AB40	79ABB0
+voices/epilogue/farewells/dialogue-79AB40/79ABBD.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D10F	79AB40	79ABBD
+voices/epilogue/farewells/dialogue-79AB40/79AC2D.ogg	Epilogue	Regional or unit farewell	Muirne(42)	5	B2D10F	79AB40	79AC2D
+voices/epilogue/farewells/dialogue-79AC46/79AC58.ogg	Epilogue	Regional or unit farewell	Muirne(42)	1	B2D112	79AC46	79AC58
+voices/epilogue/farewells/dialogue-79AC46/79AC97.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D112	79AC46	79AC97
+voices/epilogue/farewells/dialogue-79AC46/79ACB3.ogg	Epilogue	Regional or unit farewell	Muirne(42)	3	B2D112	79AC46	79ACB3
+voices/epilogue/farewells/dialogue-79AC46/79AD27.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D112	79AC46	79AD27
+voices/epilogue/farewells/dialogue-79AD42/79AD54.ogg	Epilogue	Regional or unit farewell	Muirne(42)	1	B2D115	79AD42	79AD54
+voices/epilogue/farewells/dialogue-79AD42/79AD93.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D115	79AD42	79AD93
+voices/epilogue/farewells/dialogue-79AD42/79ADAF.ogg	Epilogue	Regional or unit farewell	Muirne(42)	3	B2D115	79AD42	79ADAF
+voices/epilogue/farewells/dialogue-79AD42/79ADE4.ogg	Epilogue	Regional or unit farewell	Muirne(42)	4	B2D115	79AD42	79ADE4
+voices/epilogue/farewells/dialogue-79AD42/79AE25.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D115	79AD42	79AE25
+voices/epilogue/farewells/dialogue-79AE32/79AE44.ogg	Epilogue	Regional or unit farewell	Hannibal(36)	1	B2D13C	79AE32	79AE44
+voices/epilogue/farewells/dialogue-79AE32/79AE7D.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D13C	79AE32	79AE7D
+voices/epilogue/farewells/dialogue-79AE32/79AEB6.ogg	Epilogue	Regional or unit farewell	Hannibal(36)	3	B2D13C	79AE32	79AEB6
+voices/epilogue/farewells/dialogue-79AE32/79AF30.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D13C	79AE32	79AF30
+voices/epilogue/farewells/dialogue-79AFAA/79AFBC.ogg	Epilogue	Regional or unit farewell	Hannibal(36)	1	B2D142	79AFAA	79AFBC
+voices/epilogue/farewells/dialogue-79AFAA/79AFF5.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D142	79AFAA	79AFF5
+voices/epilogue/farewells/dialogue-79AFAA/79B02E.ogg	Epilogue	Regional or unit farewell	Hannibal(36)	3	B2D142	79AFAA	79B02E
+voices/epilogue/farewells/dialogue-79AFAA/79B0A8.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D142	79AFAA	79B0A8
+voices/epilogue/farewells/dialogue-79B122/79B134.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	1	B2D18D	79B122	79B134
+voices/epilogue/farewells/dialogue-79B122/79B1A0.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D18D	79B122	79B1A0
+voices/epilogue/farewells/dialogue-79B122/79B1E2.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	3	B2D18D	79B122	79B1E2
+voices/epilogue/farewells/dialogue-79B122/79B240.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	4	B2D18D	79B122	79B240
+voices/epilogue/farewells/dialogue-79B2B7/79B2C9.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	1	B2D190	79B2B7	79B2C9
+voices/epilogue/farewells/dialogue-79B2B7/79B335.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D190	79B2B7	79B335
+voices/epilogue/farewells/dialogue-79B2B7/79B377.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	3	B2D190	79B2B7	79B377
+voices/epilogue/farewells/dialogue-79B2B7/79B3D5.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	4	B2D190	79B2B7	79B3D5
+voices/epilogue/farewells/dialogue-79B451/79B463.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	1	B2D193	79B451	79B463
+voices/epilogue/farewells/dialogue-79B451/79B4E1.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D193	79B451	79B4E1
+voices/epilogue/farewells/dialogue-79B451/79B523.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	3	B2D193	79B451	79B523
+voices/epilogue/farewells/dialogue-79B451/79B581.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	4	B2D193	79B451	79B581
+voices/epilogue/farewells/dialogue-79B5F8/79B60A.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	1	B2D196	79B5F8	79B60A
+voices/epilogue/farewells/dialogue-79B5F8/79B688.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D196	79B5F8	79B688
+voices/epilogue/farewells/dialogue-79B5F8/79B6CA.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	3	B2D196	79B5F8	79B6CA
+voices/epilogue/farewells/dialogue-79B5F8/79B728.ogg	Epilogue	Regional or unit farewell	Diarmuid(54)	4	B2D196	79B5F8	79B728
+voices/epilogue/farewells/dialogue-79B7A4/79B7B6.ogg	Epilogue	Regional or unit farewell	Nanna(63)	1	B2D1A5	79B7A4	79B7B6
+voices/epilogue/farewells/dialogue-79B7A4/79B82A.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1A5	79B7A4	79B82A
+voices/epilogue/farewells/dialogue-79B7A4/79B86C.ogg	Epilogue	Regional or unit farewell	Nanna(63)	3	B2D1A5	79B7A4	79B86C
+voices/epilogue/farewells/dialogue-79B7A4/79B8CA.ogg	Epilogue	Regional or unit farewell	Nanna(63)	4	B2D1A5	79B7A4	79B8CA
+voices/epilogue/farewells/dialogue-79B941/79B953.ogg	Epilogue	Regional or unit farewell	Nanna(63)	1	B2D1AE	79B941	79B953
+voices/epilogue/farewells/dialogue-79B941/79B9C0.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1AE	79B941	79B9C0
+voices/epilogue/farewells/dialogue-79B941/79B9FE.ogg	Epilogue	Regional or unit farewell	Nanna(63)	3	B2D1AE	79B941	79B9FE
+voices/epilogue/farewells/dialogue-79B941/79BA67.ogg	Epilogue	Regional or unit farewell	Nanna(63)	4	B2D1AE	79B941	79BA67
+voices/epilogue/farewells/dialogue-79BAE3/79BAF5.ogg	Epilogue	Regional or unit farewell	Nanna(63)	1	B2D1B1	79BAE3	79BAF5
+voices/epilogue/farewells/dialogue-79BAE3/79BB69.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1B1	79BAE3	79BB69
+voices/epilogue/farewells/dialogue-79BAE3/79BBAB.ogg	Epilogue	Regional or unit farewell	Nanna(63)	3	B2D1B1	79BAE3	79BBAB
+voices/epilogue/farewells/dialogue-79BAE3/79BC09.ogg	Epilogue	Regional or unit farewell	Nanna(63)	4	B2D1B1	79BAE3	79BC09
+voices/epilogue/farewells/dialogue-79BC80/79BC92.ogg	Epilogue	Regional or unit farewell	Jeanne(48)	1	B2D1B7	79BC80	79BC92
+voices/epilogue/farewells/dialogue-79BC80/79BCC2.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1B7	79BC80	79BCC2
+voices/epilogue/farewells/dialogue-79BC80/79BD10.ogg	Epilogue	Regional or unit farewell	Jeanne(48)	3	B2D1B7	79BC80	79BD10
+voices/epilogue/farewells/dialogue-79BC80/79BD7E.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D1B7	79BC80	79BD7E
+voices/epilogue/farewells/dialogue-79BC80/79BDFA.ogg	Epilogue	Regional or unit farewell	Jeanne(48)	5	B2D1B7	79BC80	79BDFA
+voices/epilogue/farewells/dialogue-79BC80/79BE30.ogg	Epilogue	Regional or unit farewell	Jeanne(48)	6	B2D1B7	79BC80	79BE30
+voices/epilogue/farewells/dialogue-79BE9A/79BEAC.ogg	Epilogue	Regional or unit farewell	Febail(51)	1	B2D1CF	79BE9A	79BEAC
+voices/epilogue/farewells/dialogue-79BE9A/79BED7.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1CF	79BE9A	79BED7
+voices/epilogue/farewells/dialogue-79BE9A/79BF25.ogg	Epilogue	Regional or unit farewell	Febail(51)	3	B2D1CF	79BE9A	79BF25
+voices/epilogue/farewells/dialogue-79BE9A/79BF74.ogg	Epilogue	Regional or unit farewell	Febail(51)	4	B2D1CF	79BE9A	79BF74
+voices/epilogue/farewells/dialogue-79C058/79C06A.ogg	Epilogue	Regional or unit farewell	Febail(51)	1	B2D1D2	79C058	79C06A
+voices/epilogue/farewells/dialogue-79C058/79C095.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1D2	79C058	79C095
+voices/epilogue/farewells/dialogue-79C058/79C0E3.ogg	Epilogue	Regional or unit farewell	Febail(51)	3	B2D1D2	79C058	79C0E3
+voices/epilogue/farewells/dialogue-79C058/79C132.ogg	Epilogue	Regional or unit farewell	Febail(51)	4	B2D1D2	79C058	79C132
+voices/epilogue/farewells/dialogue-79C21B/79C22D.ogg	Epilogue	Regional or unit farewell	Patty(57)	1	B2D1D5	79C21B	79C22D
+voices/epilogue/farewells/dialogue-79C21B/79C255.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1D5	79C21B	79C255
+voices/epilogue/farewells/dialogue-79C21B/79C297.ogg	Epilogue	Regional or unit farewell	Patty(57)	3	B2D1D5	79C21B	79C297
+voices/epilogue/farewells/dialogue-79C21B/79C2F0.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D1D5	79C21B	79C2F0
+voices/epilogue/farewells/dialogue-79C21B/79C31C.ogg	Epilogue	Regional or unit farewell	Patty(57)	5	B2D1D5	79C21B	79C31C
+voices/epilogue/farewells/dialogue-79C21B/79C36E.ogg	Epilogue	Regional or unit farewell	Patty(57)	6	B2D1D5	79C21B	79C36E
+voices/epilogue/farewells/dialogue-79C3D8/79C3EA.ogg	Epilogue	Regional or unit farewell	Lester(55)	1	B2D1E1	79C3D8	79C3EA
+voices/epilogue/farewells/dialogue-79C3D8/79C414.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1E1	79C3D8	79C414
+voices/epilogue/farewells/dialogue-79C3D8/79C462.ogg	Epilogue	Regional or unit farewell	Lester(55)	3	B2D1E1	79C3D8	79C462
+voices/epilogue/farewells/dialogue-79C3D8/79C4B4.ogg	Epilogue	Regional or unit farewell	Lester(55)	4	B2D1E1	79C3D8	79C4B4
+voices/epilogue/farewells/dialogue-79C570/79C582.ogg	Epilogue	Regional or unit farewell	Lester(55)	1	B2D1E4	79C570	79C582
+voices/epilogue/farewells/dialogue-79C570/79C5AC.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D1E4	79C570	79C5AC
+voices/epilogue/farewells/dialogue-79C570/79C5FA.ogg	Epilogue	Regional or unit farewell	Lester(55)	3	B2D1E4	79C570	79C5FA
+voices/epilogue/farewells/dialogue-79C570/79C64C.ogg	Epilogue	Regional or unit farewell	Lester(55)	4	B2D1E4	79C570	79C64C
+voices/epilogue/farewells/dialogue-79C70D/79C71E.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D1FC	79C70D	79C71E
+voices/epilogue/farewells/dialogue-79C70D/79C741.ogg	Epilogue	Regional or unit farewell		2	B2D1FC	79C70D	79C741
+voices/epilogue/farewells/dialogue-79C70D/79C7C2.ogg	Epilogue	Regional or unit farewell		3	B2D1FC	79C70D	79C7C2
+voices/epilogue/farewells/dialogue-79C70D/79C81E.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D1FC	79C70D	79C81E
+voices/epilogue/farewells/dialogue-79C70D/79C89B.ogg	Epilogue	Regional or unit farewell		5	B2D1FC	79C70D	79C89B
+voices/epilogue/farewells/dialogue-79C8A8/79C8B9.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D1FF	79C8A8	79C8B9
+voices/epilogue/farewells/dialogue-79C8A8/79C8DC.ogg	Epilogue	Regional or unit farewell		2	B2D1FF	79C8A8	79C8DC
+voices/epilogue/farewells/dialogue-79C8A8/79C95D.ogg	Epilogue	Regional or unit farewell		3	B2D1FF	79C8A8	79C95D
+voices/epilogue/farewells/dialogue-79C8A8/79C9B9.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D1FF	79C8A8	79C9B9
+voices/epilogue/farewells/dialogue-79C8A8/79CA36.ogg	Epilogue	Regional or unit farewell		5	B2D1FF	79C8A8	79CA36
+voices/epilogue/farewells/dialogue-79CA48/79CA58.ogg	Epilogue	Regional or unit farewell		1	B2D220	79CA48	79CA58
+voices/epilogue/farewells/dialogue-79CA48/79CA7E.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D220	79CA48	79CA7E
+voices/epilogue/farewells/dialogue-79CA48/79CAE0.ogg	Epilogue	Regional or unit farewell		3	B2D220	79CA48	79CAE0
+voices/epilogue/farewells/dialogue-79CA48/79CB50.ogg	Epilogue	Regional or unit farewell		4	B2D220	79CA48	79CB50
+voices/epilogue/farewells/dialogue-79CA48/79CB9B.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D220	79CA48	79CB9B
+voices/epilogue/farewells/dialogue-79CA48/79CC06.ogg	Epilogue	Regional or unit farewell		6	B2D220	79CA48	79CC06
+voices/epilogue/farewells/dialogue-79CC1B/79CC2B.ogg	Epilogue	Regional or unit farewell		1	B2D223	79CC1B	79CC2B
+voices/epilogue/farewells/dialogue-79CC1B/79CC51.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D223	79CC1B	79CC51
+voices/epilogue/farewells/dialogue-79CC1B/79CCB3.ogg	Epilogue	Regional or unit farewell		3	B2D223	79CC1B	79CCB3
+voices/epilogue/farewells/dialogue-79CC1B/79CD23.ogg	Epilogue	Regional or unit farewell		4	B2D223	79CC1B	79CD23
+voices/epilogue/farewells/dialogue-79CC1B/79CD6E.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D223	79CC1B	79CD6E
+voices/epilogue/farewells/dialogue-79CC1B/79CDD9.ogg	Epilogue	Regional or unit farewell		6	B2D223	79CC1B	79CDD9
+voices/epilogue/farewells/dialogue-79CDF3/79CE03.ogg	Epilogue	Regional or unit farewell		1	B2D226	79CDF3	79CE03
+voices/epilogue/farewells/dialogue-79CDF3/79CE29.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D226	79CDF3	79CE29
+voices/epilogue/farewells/dialogue-79CDF3/79CE8B.ogg	Epilogue	Regional or unit farewell		3	B2D226	79CDF3	79CE8B
+voices/epilogue/farewells/dialogue-79CDF3/79CEFB.ogg	Epilogue	Regional or unit farewell		4	B2D226	79CDF3	79CEFB
+voices/epilogue/farewells/dialogue-79CDF3/79CF46.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D226	79CDF3	79CF46
+voices/epilogue/farewells/dialogue-79CDF3/79CFB1.ogg	Epilogue	Regional or unit farewell		6	B2D226	79CDF3	79CFB1
+voices/epilogue/farewells/dialogue-79CFC6/79CFD8.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	1	B2D232	79CFC6	79CFD8
+voices/epilogue/farewells/dialogue-79CFC6/79D004.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D232	79CFC6	79D004
+voices/epilogue/farewells/dialogue-79CFC6/79D031.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	3	B2D232	79CFC6	79D031
+voices/epilogue/farewells/dialogue-79CFC6/79D0BF.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D232	79CFC6	79D0BF
+voices/epilogue/farewells/dialogue-79CFC6/79D14C.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	5	B2D232	79CFC6	79D14C
+voices/epilogue/farewells/dialogue-79CFC6/79D1A7.ogg	Epilogue	Regional or unit farewell	Seliph(25)	6	B2D232	79CFC6	79D1A7
+voices/epilogue/farewells/dialogue-79CFC6/79D20B.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	7	B2D232	79CFC6	79D20B
+voices/epilogue/farewells/dialogue-79D28A/79D29C.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	1	B2D235	79D28A	79D29C
+voices/epilogue/farewells/dialogue-79D28A/79D2C8.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D235	79D28A	79D2C8
+voices/epilogue/farewells/dialogue-79D28A/79D2F5.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	3	B2D235	79D28A	79D2F5
+voices/epilogue/farewells/dialogue-79D28A/79D383.ogg	Epilogue	Regional or unit farewell	Seliph(25)	4	B2D235	79D28A	79D383
+voices/epilogue/farewells/dialogue-79D28A/79D410.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	5	B2D235	79D28A	79D410
+voices/epilogue/farewells/dialogue-79D28A/79D46B.ogg	Epilogue	Regional or unit farewell	Seliph(25)	6	B2D235	79D28A	79D46B
+voices/epilogue/farewells/dialogue-79D28A/79D4CF.ogg	Epilogue	Regional or unit farewell	Iuchar(30)	7	B2D235	79D28A	79D4CF
+voices/epilogue/farewells/dialogue-79D553/79D565.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	1	B2D23E	79D553	79D565
+voices/epilogue/farewells/dialogue-79D553/79D57A.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D23E	79D553	79D57A
+voices/epilogue/farewells/dialogue-79D553/79D5A9.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	3	B2D23E	79D553	79D5A9
+voices/epilogue/farewells/dialogue-79D553/79D611.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	4	B2D23E	79D553	79D611
+voices/epilogue/farewells/dialogue-79D553/79D65B.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D23E	79D553	79D65B
+voices/epilogue/farewells/dialogue-79D553/79D6B3.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	6	B2D23E	79D553	79D6B3
+voices/epilogue/farewells/dialogue-79D553/79D6EF.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	7	B2D23E	79D553	79D6EF
+voices/epilogue/farewells/dialogue-79D729/79D73B.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	1	B2D241	79D729	79D73B
+voices/epilogue/farewells/dialogue-79D729/79D750.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D241	79D729	79D750
+voices/epilogue/farewells/dialogue-79D729/79D77F.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	3	B2D241	79D729	79D77F
+voices/epilogue/farewells/dialogue-79D729/79D7EF.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	4	B2D241	79D729	79D7EF
+voices/epilogue/farewells/dialogue-79D729/79D830.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D241	79D729	79D830
+voices/epilogue/farewells/dialogue-79D729/79D888.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	6	B2D241	79D729	79D888
+voices/epilogue/farewells/dialogue-79D729/79D8C4.ogg	Epilogue	Regional or unit farewell	Iucharba(49)	7	B2D241	79D729	79D8C4
+voices/epilogue/farewells/dialogue-79D903/79D914.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D24A	79D903	79D914
+voices/epilogue/farewells/dialogue-79D903/79D93D.ogg	Epilogue	Regional or unit farewell		2	B2D24A	79D903	79D93D
+voices/epilogue/farewells/dialogue-79D903/79D994.ogg	Epilogue	Regional or unit farewell	Seliph(25)	3	B2D24A	79D903	79D994
+voices/epilogue/farewells/dialogue-79D903/79DA06.ogg	Epilogue	Regional or unit farewell		4	B2D24A	79D903	79DA06
+voices/epilogue/farewells/dialogue-79DA13/79DA24.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D24D	79DA13	79DA24
+voices/epilogue/farewells/dialogue-79DA13/79DA4D.ogg	Epilogue	Regional or unit farewell		2	B2D24D	79DA13	79DA4D
+voices/epilogue/farewells/dialogue-79DA13/79DAA4.ogg	Epilogue	Regional or unit farewell	Seliph(25)	3	B2D24D	79DA13	79DAA4
+voices/epilogue/farewells/dialogue-79DA13/79DB16.ogg	Epilogue	Regional or unit farewell		4	B2D24D	79DA13	79DB16
+voices/epilogue/farewells/dialogue-79DB28/79DB39.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D250	79DB28	79DB39
+voices/epilogue/farewells/dialogue-79DB28/79DB62.ogg	Epilogue	Regional or unit farewell		2	B2D250	79DB28	79DB62
+voices/epilogue/farewells/dialogue-79DB28/79DBB9.ogg	Epilogue	Regional or unit farewell	Seliph(25)	3	B2D250	79DB28	79DBB9
+voices/epilogue/farewells/dialogue-79DB28/79DC2B.ogg	Epilogue	Regional or unit farewell		4	B2D250	79DB28	79DC2B
+voices/epilogue/farewells/dialogue-79DC38/79DC48.ogg	Epilogue	Regional or unit farewell		1	B2D25C	79DC38	79DC48
+voices/epilogue/farewells/dialogue-79DC38/79DC5B.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D25C	79DC38	79DC5B
+voices/epilogue/farewells/dialogue-79DC38/79DCBE.ogg	Epilogue	Regional or unit farewell		3	B2D25C	79DC38	79DCBE
+voices/epilogue/farewells/dialogue-79DC38/79DD32.ogg	Epilogue	Regional or unit farewell		4	B2D25C	79DC38	79DD32
+voices/epilogue/farewells/dialogue-79DC38/79DD77.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D25C	79DC38	79DD77
+voices/epilogue/farewells/dialogue-79DC38/79DE05.ogg	Epilogue	Regional or unit farewell		6	B2D25C	79DC38	79DE05
+voices/epilogue/farewells/dialogue-79DC38/79DE2C.ogg	Epilogue	Regional or unit farewell		7	B2D25C	79DC38	79DE2C
+voices/epilogue/farewells/dialogue-79DEEE/79DEFE.ogg	Epilogue	Regional or unit farewell		1	B2D25F	79DEEE	79DEFE
+voices/epilogue/farewells/dialogue-79DEEE/79DF11.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D25F	79DEEE	79DF11
+voices/epilogue/farewells/dialogue-79DEEE/79DF74.ogg	Epilogue	Regional or unit farewell		3	B2D25F	79DEEE	79DF74
+voices/epilogue/farewells/dialogue-79DEEE/79DFE8.ogg	Epilogue	Regional or unit farewell		4	B2D25F	79DEEE	79DFE8
+voices/epilogue/farewells/dialogue-79DEEE/79E02D.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D25F	79DEEE	79E02D
+voices/epilogue/farewells/dialogue-79DEEE/79E0BB.ogg	Epilogue	Regional or unit farewell		6	B2D25F	79DEEE	79E0BB
+voices/epilogue/farewells/dialogue-79DEEE/79E0E2.ogg	Epilogue	Regional or unit farewell		7	B2D25F	79DEEE	79E0E2
+voices/epilogue/farewells/dialogue-79E1A9/79E1B9.ogg	Epilogue	Regional or unit farewell		1	B2D262	79E1A9	79E1B9
+voices/epilogue/farewells/dialogue-79E1A9/79E1CC.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D262	79E1A9	79E1CC
+voices/epilogue/farewells/dialogue-79E1A9/79E22F.ogg	Epilogue	Regional or unit farewell		3	B2D262	79E1A9	79E22F
+voices/epilogue/farewells/dialogue-79E1A9/79E2A3.ogg	Epilogue	Regional or unit farewell		4	B2D262	79E1A9	79E2A3
+voices/epilogue/farewells/dialogue-79E1A9/79E2E8.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D262	79E1A9	79E2E8
+voices/epilogue/farewells/dialogue-79E1A9/79E376.ogg	Epilogue	Regional or unit farewell		6	B2D262	79E1A9	79E376
+voices/epilogue/farewells/dialogue-79E1A9/79E39D.ogg	Epilogue	Regional or unit farewell		7	B2D262	79E1A9	79E39D
+voices/epilogue/farewells/dialogue-79E45F/79E471.ogg	Epilogue	Regional or unit farewell	Oifey(39)	1	B2D26E	79E45F	79E471
+voices/epilogue/farewells/dialogue-79E45F/79E4A0.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D26E	79E45F	79E4A0
+voices/epilogue/farewells/dialogue-79E45F/79E4FE.ogg	Epilogue	Regional or unit farewell	Oifey(39)	3	B2D26E	79E45F	79E4FE
+voices/epilogue/farewells/dialogue-79E45F/79E54C.ogg	Epilogue	Regional or unit farewell	Oifey(39)	4	B2D26E	79E45F	79E54C
+voices/epilogue/farewells/dialogue-79E45F/79E59C.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D26E	79E45F	79E59C
+voices/epilogue/farewells/dialogue-79E45F/79E677.ogg	Epilogue	Regional or unit farewell	Oifey(39)	6	B2D26E	79E45F	79E677
+voices/epilogue/farewells/dialogue-79E45F/79E6D3.ogg	Epilogue	Regional or unit farewell	Seliph(25)	7	B2D26E	79E45F	79E6D3
+voices/epilogue/farewells/dialogue-79E45F/79E7C6.ogg	Epilogue	Regional or unit farewell	Oifey(39)	8	B2D26E	79E45F	79E7C6
+voices/epilogue/farewells/dialogue-79E45F/79E80D.ogg	Epilogue	Regional or unit farewell	Oifey(39)	9	B2D26E	79E45F	79E80D
+voices/epilogue/farewells/dialogue-79E45F/79E8D7.ogg	Epilogue	Regional or unit farewell	Seliph(25)	10	B2D26E	79E45F	79E8D7
+voices/epilogue/farewells/dialogue-79E45F/79E916.ogg	Epilogue	Regional or unit farewell	Oifey(39)	11	B2D26E	79E45F	79E916
+voices/epilogue/farewells/dialogue-79E45F/79E973.ogg	Epilogue	Regional or unit farewell	Seliph(25)	12	B2D26E	79E45F	79E973
+voices/epilogue/farewells/dialogue-79E9A8/79E9BA.ogg	Epilogue	Regional or unit farewell	Oifey(39)	1	B2D271	79E9A8	79E9BA
+voices/epilogue/farewells/dialogue-79E9A8/79E9E9.ogg	Epilogue	Regional or unit farewell	Seliph(25)	2	B2D271	79E9A8	79E9E9
+voices/epilogue/farewells/dialogue-79E9A8/79EA47.ogg	Epilogue	Regional or unit farewell	Oifey(39)	3	B2D271	79E9A8	79EA47
+voices/epilogue/farewells/dialogue-79E9A8/79EA95.ogg	Epilogue	Regional or unit farewell	Oifey(39)	4	B2D271	79E9A8	79EA95
+voices/epilogue/farewells/dialogue-79E9A8/79EAE5.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D271	79E9A8	79EAE5
+voices/epilogue/farewells/dialogue-79E9A8/79EBC0.ogg	Epilogue	Regional or unit farewell	Oifey(39)	6	B2D271	79E9A8	79EBC0
+voices/epilogue/farewells/dialogue-79E9A8/79EC1C.ogg	Epilogue	Regional or unit farewell	Seliph(25)	7	B2D271	79E9A8	79EC1C
+voices/epilogue/farewells/dialogue-79E9A8/79ED0F.ogg	Epilogue	Regional or unit farewell	Oifey(39)	8	B2D271	79E9A8	79ED0F
+voices/epilogue/farewells/dialogue-79E9A8/79ED56.ogg	Epilogue	Regional or unit farewell	Oifey(39)	9	B2D271	79E9A8	79ED56
+voices/epilogue/farewells/dialogue-79E9A8/79EE20.ogg	Epilogue	Regional or unit farewell	Seliph(25)	10	B2D271	79E9A8	79EE20
+voices/epilogue/farewells/dialogue-79E9A8/79EE5F.ogg	Epilogue	Regional or unit farewell	Oifey(39)	11	B2D271	79E9A8	79EE5F
+voices/epilogue/farewells/dialogue-79E9A8/79EEBC.ogg	Epilogue	Regional or unit farewell	Seliph(25)	12	B2D271	79E9A8	79EEBC
+voices/epilogue/farewells/dialogue-79EEF6/79EF09.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D280	79EEF6	79EF09
+voices/epilogue/farewells/dialogue-79EEF6/79EF31.ogg	Epilogue	Regional or unit farewell	Fee(60)	2	B2D280	79EEF6	79EF31
+voices/epilogue/farewells/dialogue-79EEF6/79EF3B.ogg	Epilogue	Regional or unit farewell	Seliph(25)	3	B2D280	79EEF6	79EF3B
+voices/epilogue/farewells/dialogue-79EEF6/79EF64.ogg	Epilogue	Regional or unit farewell	Fee(60)	4	B2D280	79EEF6	79EF64
+voices/epilogue/farewells/dialogue-79EEF6/79EF78.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D280	79EEF6	79EF78
+voices/epilogue/farewells/dialogue-79EEF6/79EF95.ogg	Epilogue	Regional or unit farewell	Fee(60)	6	B2D280	79EEF6	79EF95
+voices/epilogue/farewells/dialogue-79EEF6/79EFAF.ogg	Epilogue	Regional or unit farewell	Seliph(25)	7	B2D280	79EEF6	79EFAF
+voices/epilogue/farewells/dialogue-79EEF6/79EFC0.ogg	Epilogue	Regional or unit farewell	Fee(60)	8	B2D280	79EEF6	79EFC0
+voices/epilogue/farewells/dialogue-79EEF6/79EFCD.ogg	Epilogue	Regional or unit farewell	Seliph(25)	9	B2D280	79EEF6	79EFCD
+voices/epilogue/farewells/dialogue-79EEF6/79EFF4.ogg	Epilogue	Regional or unit farewell	Fee(60)	10	B2D280	79EEF6	79EFF4
+voices/epilogue/farewells/dialogue-79EEF6/79F066.ogg	Epilogue	Regional or unit farewell	Seliph(25)	11	B2D280	79EEF6	79F066
+voices/epilogue/farewells/dialogue-79F06D/79F080.ogg	Epilogue	Regional or unit farewell	Seliph(25)	1	B2D283	79F06D	79F080
+voices/epilogue/farewells/dialogue-79F06D/79F0A8.ogg	Epilogue	Regional or unit farewell	Fee(60)	2	B2D283	79F06D	79F0A8
+voices/epilogue/farewells/dialogue-79F06D/79F0B2.ogg	Epilogue	Regional or unit farewell	Seliph(25)	3	B2D283	79F06D	79F0B2
+voices/epilogue/farewells/dialogue-79F06D/79F0DB.ogg	Epilogue	Regional or unit farewell	Fee(60)	4	B2D283	79F06D	79F0DB
+voices/epilogue/farewells/dialogue-79F06D/79F0EF.ogg	Epilogue	Regional or unit farewell	Seliph(25)	5	B2D283	79F06D	79F0EF
+voices/epilogue/farewells/dialogue-79F06D/79F10C.ogg	Epilogue	Regional or unit farewell	Fee(60)	6	B2D283	79F06D	79F10C
+voices/epilogue/farewells/dialogue-79F06D/79F12A.ogg	Epilogue	Regional or unit farewell	Seliph(25)	7	B2D283	79F06D	79F12A
+voices/epilogue/farewells/dialogue-79F06D/79F141.ogg	Epilogue	Regional or unit farewell	Fee(60)	8	B2D283	79F06D	79F141
+voices/epilogue/farewells/dialogue-79F06D/79F1B8.ogg	Epilogue	Regional or unit farewell	Seliph(25)	9	B2D283	79F06D	79F1B8
+voices/epilogue/farewells/dialogue-79F06D/79F1D4.ogg	Epilogue	Regional or unit farewell	Fee(60)	10	B2D283	79F06D	79F1D4
 voices/epilogue/narration/dialogue-680A2E/680A37.ogg	Epilogue	Epilogue world-map narration		1	8DB8A5	680A2E	680A37
 voices/epilogue/narration/dialogue-680C65/680C69.ogg	Epilogue	Epilogue world-map narration		1	8DB8DE	680C65	680C69
 voices/epilogue/narration/dialogue-680E8D/680E98.ogg	Epilogue	Epilogue world-map narration		1	8DB9B0	680E8D	680E98
@@ -6261,15 +6261,9 @@ voices/epilogue/narration/dialogue-680FE8/680FEA.ogg	Epilogue	Epilogue world-map
 voices/epilogue/narration/dialogue-681017/681025.ogg	Epilogue	Epilogue world-map narration		1	8DB90B	681017	681025
 voices/epilogue/narration/dialogue-681131/681144.ogg	Epilogue	Epilogue world-map narration		1	8DBBCD	681131	681144
 voices/epilogue/narration/dialogue-6813D1/6813D5.ogg	Epilogue	Epilogue world-map narration		1	8DBC26	6813D1	6813D5
-voices/epilogue/narration/dialogue-6816CC/6816CD.ogg	Epilogue	Epilogue world-map narration		1	8DBC43	6816CC	6816CD
-voices/epilogue/narration/dialogue-6816D8/6816D9.ogg	Epilogue	Epilogue world-map narration		1	8DBC60	6816D8	6816D9
-voices/epilogue/narration/dialogue-681706/681711.ogg	Epilogue	Epilogue world-map narration		1	8DBCA6	681706	681711
 voices/epilogue/narration/dialogue-68172E/681739.ogg	Epilogue	Epilogue world-map narration		1	8DBCF9	68172E	681739
 voices/epilogue/narration/dialogue-681763/68176E.ogg	Epilogue	Epilogue world-map narration		1	8DBD22	681763	68176E
 voices/epilogue/narration/dialogue-68177C/681787.ogg	Epilogue	Epilogue world-map narration		1	8DBD5F	68177C	681787
-voices/epilogue/narration/dialogue-6817AA/6817B3.ogg	Epilogue	Epilogue world-map narration		1	8DBD84	6817AA	6817B3
-voices/epilogue/narration/dialogue-6817E0/6817EB.ogg	Epilogue	Epilogue world-map narration		1	8DBDA9	6817E0	6817EB
-voices/epilogue/narration/dialogue-6817FB/681804.ogg	Epilogue	Epilogue world-map narration		1	8DBDCE	6817FB	681804
 voices/epilogue/narration/dialogue-68182E/681832.ogg	Epilogue	Epilogue world-map narration		1	8DFFAA	68182E	681832
 voices/epilogue/narration/dialogue-6818B7/6818B8.ogg	Epilogue	Epilogue world-map narration		1	8DBF0D	6818B7	6818B8
 voices/epilogue/narration/dialogue-681AFE/681AFF.ogg	Epilogue	Epilogue world-map narration		1	8DBF66	681AFE	681AFF
@@ -6282,7 +6276,6 @@ voices/epilogue/narration/dialogue-681D7C/681D87.ogg	Epilogue	Epilogue world-map
 voices/epilogue/narration/dialogue-681DA6/681DA8.ogg	Epilogue	Epilogue world-map narration		1	8DC192	681DA6	681DA8
 voices/epilogue/narration/dialogue-681DD0/681DD4.ogg	Epilogue	Epilogue world-map narration		1	8DFFB7	681DD0	681DD4
 voices/epilogue/narration/dialogue-681FC3/681FC7.ogg	Epilogue	Epilogue world-map narration		1	8DC1C0	681FC3	681FC7
-voices/epilogue/narration/dialogue-6821AA/6821AA.ogg	Epilogue	Epilogue world-map narration		1	8DC1FE	6821AA	6821AA
 voices/epilogue/narration/dialogue-68236B/682374.ogg	Epilogue	Epilogue world-map narration		1	8DC23E	68236B	682374
 voices/epilogue/narration/dialogue-68239D/6823A1.ogg	Epilogue	Epilogue world-map narration		1	8DB655	68239D	6823A1
 voices/epilogue/narration/dialogue-68261A/68261E.ogg	Epilogue	Epilogue world-map narration		1	8DB695	68261A	68261E
@@ -6311,9 +6304,7 @@ voices/epilogue/narration/dialogue-682E08/682E12.ogg	Epilogue	Epilogue world-map
 voices/epilogue/narration/dialogue-682E2F/682E42.ogg	Epilogue	Epilogue world-map narration		1	8DC63E	682E2F	682E42
 voices/epilogue/narration/dialogue-682E69/682E73.ogg	Epilogue	Epilogue world-map narration		1	8DC669	682E69	682E73
 voices/epilogue/narration/dialogue-682E85/682E8F.ogg	Epilogue	Epilogue world-map narration		1	8DC697	682E85	682E8F
-voices/epilogue/narration/dialogue-682EAC/682EB6.ogg	Epilogue	Epilogue world-map narration		1	8DC6C5	682EAC	682EB6
 voices/epilogue/narration/dialogue-682ED2/682EDC.ogg	Epilogue	Epilogue world-map narration		1	8DC6F3	682ED2	682EDC
-voices/epilogue/narration/dialogue-682EEE/682EF8.ogg	Epilogue	Epilogue world-map narration		1	8DC721	682EEE	682EF8
 voices/epilogue/narration/dialogue-682F18/682F22.ogg	Epilogue	Epilogue world-map narration		1	8DC74F	682F18	682F22
 voices/epilogue/narration/dialogue-682F34/682F47.ogg	Epilogue	Epilogue world-map narration		1	8DC7B5	682F34	682F47
 voices/epilogue/narration/dialogue-682F6F/682F79.ogg	Epilogue	Epilogue world-map narration		1	8DC7E0	682F6F	682F79
@@ -6323,22 +6314,20 @@ voices/epilogue/narration/dialogue-682FD9/682FE3.ogg	Epilogue	Epilogue world-map
 voices/epilogue/narration/dialogue-682FF5/682FFF.ogg	Epilogue	Epilogue world-map narration		1	8DC8B8	682FF5	682FFF
 voices/epilogue/narration/dialogue-683012/683025.ogg	Epilogue	Epilogue world-map narration		1	8DC8DA	683012	683025
 voices/epilogue/narration/dialogue-683051/68305B.ogg	Epilogue	Epilogue world-map narration		1	8DC8FF	683051	68305B
+voices/epilogue/narration/dialogue-7A04EB/7A04EC.ogg	Epilogue	Epilogue world-map narration		1	8DBC43	7A04EB	7A04EC
+voices/epilogue/narration/dialogue-7A04F8/7A04F9.ogg	Epilogue	Epilogue world-map narration		1	8DBC60	7A04F8	7A04F9
+voices/epilogue/narration/dialogue-7A051F/7A052A.ogg	Epilogue	Epilogue world-map narration		1	8DBCA6	7A051F	7A052A
+voices/epilogue/narration/dialogue-7A0548/7A0551.ogg	Epilogue	Epilogue world-map narration		1	8DBD84	7A0548	7A0551
+voices/epilogue/narration/dialogue-7A057F/7A058A.ogg	Epilogue	Epilogue world-map narration		1	8DBDA9	7A057F	7A058A
+voices/epilogue/narration/dialogue-7A059B/7A05A4.ogg	Epilogue	Epilogue world-map narration		1	8DBDCE	7A059B	7A05A4
+voices/epilogue/narration/dialogue-7A05CC/7A05CC.ogg	Epilogue	Epilogue world-map narration		1	8DC1FE	7A05CC	7A05CC
+voices/epilogue/narration/dialogue-7A0781/7A078B.ogg	Epilogue	Epilogue world-map narration		1	8DC6C5	7A0781	7A078B
+voices/epilogue/narration/dialogue-7A07A8/7A07B2.ogg	Epilogue	Epilogue world-map narration		1	8DC721	7A07A8	7A07B2
 voices/epilogue/spouses/dialogue-67AEBF/67AECA.ogg	Epilogue	Spouse farewell		1	B3EDEE	67AEBF	67AECA
 voices/epilogue/spouses/dialogue-67AEBF/67AF6F.ogg	Epilogue	Spouse farewell		2	B3EDEE	67AEBF	67AF6F
 voices/epilogue/spouses/dialogue-67AFBF/67AFCB.ogg	Epilogue	Spouse farewell		1	B3EDF1	67AFBF	67AFCB
 voices/epilogue/spouses/dialogue-67AFBF/67B013.ogg	Epilogue	Spouse farewell		2	B3EDF1	67AFBF	67B013
 voices/epilogue/spouses/dialogue-67AFBF/67B051.ogg	Epilogue	Spouse farewell		3	B3EDF1	67AFBF	67B051
-voices/epilogue/spouses/dialogue-67B0E3/67B0ED.ogg	Epilogue	Spouse farewell		1	B3EDF4	67B0E3	67B0ED
-voices/epilogue/spouses/dialogue-67B0E3/67B168.ogg	Epilogue	Spouse farewell		2	B3EDF4	67B0E3	67B168
-voices/epilogue/spouses/dialogue-67B0E3/67B1AD.ogg	Epilogue	Spouse farewell		3	B3EDF4	67B0E3	67B1AD
-voices/epilogue/spouses/dialogue-67B0E3/67B20F.ogg	Epilogue	Spouse farewell		4	B3EDF4	67B0E3	67B20F
-voices/epilogue/spouses/dialogue-67B0E3/67B2B8.ogg	Epilogue	Spouse farewell		5	B3EDF4	67B0E3	67B2B8
-voices/epilogue/spouses/dialogue-67B0E3/67B2F0.ogg	Epilogue	Spouse farewell		6	B3EDF4	67B0E3	67B2F0
-voices/epilogue/spouses/dialogue-67B309/67B315.ogg	Epilogue	Spouse farewell		1	B3EDF7	67B309	67B315
-voices/epilogue/spouses/dialogue-67B309/67B35C.ogg	Epilogue	Spouse farewell		2	B3EDF7	67B309	67B35C
-voices/epilogue/spouses/dialogue-67B309/67B3D4.ogg	Epilogue	Spouse farewell		3	B3EDF7	67B309	67B3D4
-voices/epilogue/spouses/dialogue-67B309/67B417.ogg	Epilogue	Spouse farewell		4	B3EDF7	67B309	67B417
-voices/epilogue/spouses/dialogue-67B309/67B43C.ogg	Epilogue	Spouse farewell		5	B3EDF7	67B309	67B43C
 voices/epilogue/spouses/dialogue-67B463/67B46F.ogg	Epilogue	Spouse farewell		1	B3EDFA	67B463	67B46F
 voices/epilogue/spouses/dialogue-67B463/67B4C0.ogg	Epilogue	Spouse farewell		2	B3EDFA	67B463	67B4C0
 voices/epilogue/spouses/dialogue-67B463/67B50A.ogg	Epilogue	Spouse farewell		3	B3EDFA	67B463	67B50A
@@ -6379,11 +6368,6 @@ voices/epilogue/spouses/dialogue-67BB56/67BC56.ogg	Epilogue	Spouse farewell		4	B
 voices/epilogue/spouses/dialogue-67BC8C/67BC98.ogg	Epilogue	Spouse farewell		1	B3EE15	67BC8C	67BC98
 voices/epilogue/spouses/dialogue-67BC8C/67BD0E.ogg	Epilogue	Spouse farewell		2	B3EE15	67BC8C	67BD0E
 voices/epilogue/spouses/dialogue-67BC8C/67BDB0.ogg	Epilogue	Spouse farewell		3	B3EE15	67BC8C	67BDB0
-voices/epilogue/spouses/dialogue-67BDED/67BDF7.ogg	Epilogue	Spouse farewell		1	B3EE18	67BDED	67BDF7
-voices/epilogue/spouses/dialogue-67BDED/67BE28.ogg	Epilogue	Spouse farewell		2	B3EE18	67BDED	67BE28
-voices/epilogue/spouses/dialogue-67BDED/67BE73.ogg	Epilogue	Spouse farewell		3	B3EE18	67BDED	67BE73
-voices/epilogue/spouses/dialogue-67BDED/67BEBF.ogg	Epilogue	Spouse farewell		4	B3EE18	67BDED	67BEBF
-voices/epilogue/spouses/dialogue-67BDED/67BF33.ogg	Epilogue	Spouse farewell		5	B3EE18	67BDED	67BF33
 voices/epilogue/spouses/dialogue-67BF56/67BF62.ogg	Epilogue	Spouse farewell		1	B3EE1E	67BF56	67BF62
 voices/epilogue/spouses/dialogue-67BF56/67BFBF.ogg	Epilogue	Spouse farewell		2	B3EE1E	67BF56	67BFBF
 voices/epilogue/spouses/dialogue-67BF56/67BFFD.ogg	Epilogue	Spouse farewell		3	B3EE1E	67BF56	67BFFD
@@ -6412,14 +6396,6 @@ voices/epilogue/spouses/dialogue-67C523/67C531.ogg	Epilogue	Spouse farewell		1	B
 voices/epilogue/spouses/dialogue-67C523/67C566.ogg	Epilogue	Spouse farewell		2	B3EE33	67C523	67C566
 voices/epilogue/spouses/dialogue-67C523/67C57F.ogg	Epilogue	Spouse farewell		3	B3EE33	67C523	67C57F
 voices/epilogue/spouses/dialogue-67C523/67C5F4.ogg	Epilogue	Spouse farewell		4	B3EE33	67C523	67C5F4
-voices/epilogue/spouses/dialogue-67C616/67C622.ogg	Epilogue	Spouse farewell		1	B3EE36	67C616	67C622
-voices/epilogue/spouses/dialogue-67C616/67C68D.ogg	Epilogue	Spouse farewell		2	B3EE36	67C616	67C68D
-voices/epilogue/spouses/dialogue-67C616/67C699.ogg	Epilogue	Spouse farewell		3	B3EE36	67C616	67C699
-voices/epilogue/spouses/dialogue-67C616/67C6C7.ogg	Epilogue	Spouse farewell		4	B3EE36	67C616	67C6C7
-voices/epilogue/spouses/dialogue-67C6D3/67C6DE.ogg	Epilogue	Spouse farewell		1	B3EE39	67C6D3	67C6DE
-voices/epilogue/spouses/dialogue-67C6D3/67C748.ogg	Epilogue	Spouse farewell		2	B3EE39	67C6D3	67C748
-voices/epilogue/spouses/dialogue-67C6D3/67C799.ogg	Epilogue	Spouse farewell		3	B3EE39	67C6D3	67C799
-voices/epilogue/spouses/dialogue-67C6D3/67C7E0.ogg	Epilogue	Spouse farewell		4	B3EE39	67C6D3	67C7E0
 voices/epilogue/spouses/dialogue-67C834/67C840.ogg	Epilogue	Spouse farewell		1	B3EE3C	67C834	67C840
 voices/epilogue/spouses/dialogue-67C834/67C8C3.ogg	Epilogue	Spouse farewell		2	B3EE3C	67C834	67C8C3
 voices/epilogue/spouses/dialogue-67C834/67C8DA.ogg	Epilogue	Spouse farewell		3	B3EE3C	67C834	67C8DA
@@ -6440,12 +6416,6 @@ voices/epilogue/spouses/dialogue-67CC0E/67CC42.ogg	Epilogue	Spouse farewell		2	B
 voices/epilogue/spouses/dialogue-67CC0E/67CCB6.ogg	Epilogue	Spouse farewell		3	B3EE48	67CC0E	67CCB6
 voices/epilogue/spouses/dialogue-67CCD2/67CCDD.ogg	Epilogue	Spouse farewell		1	B3EE4B	67CCD2	67CCDD
 voices/epilogue/spouses/dialogue-67CCD2/67CD90.ogg	Epilogue	Spouse farewell		2	B3EE4B	67CCD2	67CD90
-voices/epilogue/spouses/dialogue-67CDE0/67CDEA.ogg	Epilogue	Spouse farewell		1	B3EE51	67CDE0	67CDEA
-voices/epilogue/spouses/dialogue-67CDE0/67CE72.ogg	Epilogue	Spouse farewell		2	B3EE51	67CDE0	67CE72
-voices/epilogue/spouses/dialogue-67CDE0/67CEB7.ogg	Epilogue	Spouse farewell		3	B3EE51	67CDE0	67CEB7
-voices/epilogue/spouses/dialogue-67CDE0/67CF19.ogg	Epilogue	Spouse farewell		4	B3EE51	67CDE0	67CF19
-voices/epilogue/spouses/dialogue-67CDE0/67CFE5.ogg	Epilogue	Spouse farewell		5	B3EE51	67CDE0	67CFE5
-voices/epilogue/spouses/dialogue-67CDE0/67D01D.ogg	Epilogue	Spouse farewell		6	B3EE51	67CDE0	67D01D
 voices/epilogue/spouses/dialogue-67D036/67D042.ogg	Epilogue	Spouse farewell		1	B3EE5A	67D036	67D042
 voices/epilogue/spouses/dialogue-67D036/67D06D.ogg	Epilogue	Spouse farewell		2	B3EE5A	67D036	67D06D
 voices/epilogue/spouses/dialogue-67D036/67D08B.ogg	Epilogue	Spouse farewell		3	B3EE5A	67D036	67D08B
@@ -6494,11 +6464,6 @@ voices/epilogue/spouses/dialogue-67D775/67D9D4.ogg	Epilogue	Spouse farewell		13	
 voices/epilogue/spouses/dialogue-67DA0E/67DA1A.ogg	Epilogue	Spouse farewell		1	B3EE72	67DA0E	67DA1A
 voices/epilogue/spouses/dialogue-67DA0E/67DA90.ogg	Epilogue	Spouse farewell		2	B3EE72	67DA0E	67DA90
 voices/epilogue/spouses/dialogue-67DA0E/67DB5A.ogg	Epilogue	Spouse farewell		3	B3EE72	67DA0E	67DB5A
-voices/epilogue/spouses/dialogue-67DB97/67DBA1.ogg	Epilogue	Spouse farewell		1	B3EE75	67DB97	67DBA1
-voices/epilogue/spouses/dialogue-67DB97/67DBD8.ogg	Epilogue	Spouse farewell		2	B3EE75	67DB97	67DBD8
-voices/epilogue/spouses/dialogue-67DB97/67DC23.ogg	Epilogue	Spouse farewell		3	B3EE75	67DB97	67DC23
-voices/epilogue/spouses/dialogue-67DB97/67DC75.ogg	Epilogue	Spouse farewell		4	B3EE75	67DB97	67DC75
-voices/epilogue/spouses/dialogue-67DB97/67DCE9.ogg	Epilogue	Spouse farewell		5	B3EE75	67DB97	67DCE9
 voices/epilogue/spouses/dialogue-67DD0C/67DD18.ogg	Epilogue	Spouse farewell		1	B3EE7B	67DD0C	67DD18
 voices/epilogue/spouses/dialogue-67DD0C/67DD75.ogg	Epilogue	Spouse farewell		2	B3EE7B	67DD0C	67DD75
 voices/epilogue/spouses/dialogue-67DD0C/67DDA6.ogg	Epilogue	Spouse farewell		3	B3EE7B	67DD0C	67DDA6
@@ -6523,14 +6488,6 @@ voices/epilogue/spouses/dialogue-67E37F/67E38B.ogg	Epilogue	Spouse farewell		1	B
 voices/epilogue/spouses/dialogue-67E37F/67E3CC.ogg	Epilogue	Spouse farewell		2	B3EE90	67E37F	67E3CC
 voices/epilogue/spouses/dialogue-67E37F/67E3E5.ogg	Epilogue	Spouse farewell		3	B3EE90	67E37F	67E3E5
 voices/epilogue/spouses/dialogue-67E37F/67E457.ogg	Epilogue	Spouse farewell		4	B3EE90	67E37F	67E457
-voices/epilogue/spouses/dialogue-67E479/67E485.ogg	Epilogue	Spouse farewell		1	B3EE93	67E479	67E485
-voices/epilogue/spouses/dialogue-67E479/67E506.ogg	Epilogue	Spouse farewell		2	B3EE93	67E479	67E506
-voices/epilogue/spouses/dialogue-67E479/67E512.ogg	Epilogue	Spouse farewell		3	B3EE93	67E479	67E512
-voices/epilogue/spouses/dialogue-67E479/67E547.ogg	Epilogue	Spouse farewell		4	B3EE93	67E479	67E547
-voices/epilogue/spouses/dialogue-67E56E/67E579.ogg	Epilogue	Spouse farewell		1	B3EE96	67E56E	67E579
-voices/epilogue/spouses/dialogue-67E56E/67E5E1.ogg	Epilogue	Spouse farewell		2	B3EE96	67E56E	67E5E1
-voices/epilogue/spouses/dialogue-67E56E/67E632.ogg	Epilogue	Spouse farewell		3	B3EE96	67E56E	67E632
-voices/epilogue/spouses/dialogue-67E56E/67E678.ogg	Epilogue	Spouse farewell		4	B3EE96	67E56E	67E678
 voices/epilogue/spouses/dialogue-67E6BE/67E6CA.ogg	Epilogue	Spouse farewell		1	B3EE99	67E6BE	67E6CA
 voices/epilogue/spouses/dialogue-67E6BE/67E744.ogg	Epilogue	Spouse farewell		2	B3EE99	67E6BE	67E744
 voices/epilogue/spouses/dialogue-67E6BE/67E74D.ogg	Epilogue	Spouse farewell		3	B3EE99	67E6BE	67E74D
@@ -6549,11 +6506,6 @@ voices/epilogue/spouses/dialogue-67E9F3/67EAAF.ogg	Epilogue	Spouse farewell		4	B
 voices/epilogue/spouses/dialogue-67EAC2/67EAC3.ogg	Epilogue	Spouse farewell		1	B3EEA5	67EAC2	67EAC3
 voices/epilogue/spouses/dialogue-67EAC2/67EAFD.ogg	Epilogue	Spouse farewell		2	B3EEA5	67EAC2	67EAFD
 voices/epilogue/spouses/dialogue-67EAC2/67EB71.ogg	Epilogue	Spouse farewell		3	B3EEA5	67EAC2	67EB71
-voices/epilogue/spouses/dialogue-67EB86/67EB92.ogg	Epilogue	Spouse farewell		1	B3EEB1	67EB86	67EB92
-voices/epilogue/spouses/dialogue-67EB86/67EBED.ogg	Epilogue	Spouse farewell		2	B3EEB1	67EB86	67EBED
-voices/epilogue/spouses/dialogue-67EB86/67EC65.ogg	Epilogue	Spouse farewell		3	B3EEB1	67EB86	67EC65
-voices/epilogue/spouses/dialogue-67EB86/67ECA7.ogg	Epilogue	Spouse farewell		4	B3EEB1	67EB86	67ECA7
-voices/epilogue/spouses/dialogue-67EB86/67ECCD.ogg	Epilogue	Spouse farewell		5	B3EEB1	67EB86	67ECCD
 voices/epilogue/spouses/dialogue-67ECFB/67ED07.ogg	Epilogue	Spouse farewell		1	B3EEB4	67ECFB	67ED07
 voices/epilogue/spouses/dialogue-67ECFB/67ED79.ogg	Epilogue	Spouse farewell		2	B3EEB4	67ECFB	67ED79
 voices/epilogue/spouses/dialogue-67ECFB/67EDC2.ogg	Epilogue	Spouse farewell		3	B3EEB4	67ECFB	67EDC2
@@ -6601,23 +6553,12 @@ voices/epilogue/spouses/dialogue-67F8E4/67F8F0.ogg	Epilogue	Spouse farewell		1	B
 voices/epilogue/spouses/dialogue-67F8E4/67F934.ogg	Epilogue	Spouse farewell		2	B3EEED	67F8E4	67F934
 voices/epilogue/spouses/dialogue-67F8E4/67F94D.ogg	Epilogue	Spouse farewell		3	B3EEED	67F8E4	67F94D
 voices/epilogue/spouses/dialogue-67F8E4/67F993.ogg	Epilogue	Spouse farewell		4	B3EEED	67F8E4	67F993
-voices/epilogue/spouses/dialogue-67F9B1/67F9BD.ogg	Epilogue	Spouse farewell		1	B3EEF0	67F9B1	67F9BD
-voices/epilogue/spouses/dialogue-67F9B1/67FA04.ogg	Epilogue	Spouse farewell		2	B3EEF0	67F9B1	67FA04
-voices/epilogue/spouses/dialogue-67F9B1/67FA10.ogg	Epilogue	Spouse farewell		3	B3EEF0	67F9B1	67FA10
-voices/epilogue/spouses/dialogue-67F9B1/67FA41.ogg	Epilogue	Spouse farewell		4	B3EEF0	67F9B1	67FA41
 voices/epilogue/spouses/dialogue-67FA73/67FA7F.ogg	Epilogue	Spouse farewell		1	B3EEF6	67FA73	67FA7F
 voices/epilogue/spouses/dialogue-67FA73/67FAFB.ogg	Epilogue	Spouse farewell		2	B3EEF6	67FA73	67FAFB
 voices/epilogue/spouses/dialogue-67FA73/67FB04.ogg	Epilogue	Spouse farewell		3	B3EEF6	67FA73	67FB04
 voices/epilogue/spouses/dialogue-67FB73/67FB7E.ogg	Epilogue	Spouse farewell		1	B3EEF9	67FB73	67FB7E
 voices/epilogue/spouses/dialogue-67FB73/67FBA3.ogg	Epilogue	Spouse farewell		2	B3EEF9	67FB73	67FBA3
 voices/epilogue/spouses/dialogue-67FB73/67FBB9.ogg	Epilogue	Spouse farewell		3	B3EEF9	67FB73	67FBB9
-voices/epilogue/spouses/dialogue-67FC20/67FC2C.ogg	Epilogue	Spouse farewell		1	B3EF14	67FC20	67FC2C
-voices/epilogue/spouses/dialogue-67FC20/67FC51.ogg	Epilogue	Spouse farewell		2	B3EF14	67FC20	67FC51
-voices/epilogue/spouses/dialogue-67FC20/67FC6F.ogg	Epilogue	Spouse farewell		3	B3EF14	67FC20	67FC6F
-voices/epilogue/spouses/dialogue-67FC20/67FC89.ogg	Epilogue	Spouse farewell		4	B3EF14	67FC20	67FC89
-voices/epilogue/spouses/dialogue-67FC20/67FCC1.ogg	Epilogue	Spouse farewell		5	B3EF14	67FC20	67FCC1
-voices/epilogue/spouses/dialogue-67FC20/67FCE9.ogg	Epilogue	Spouse farewell		6	B3EF14	67FC20	67FCE9
-voices/epilogue/spouses/dialogue-67FC20/67FD07.ogg	Epilogue	Spouse farewell		7	B3EF14	67FC20	67FD07
 voices/epilogue/spouses/dialogue-67FD54/67FD60.ogg	Epilogue	Spouse farewell		1	B3EF17	67FD54	67FD60
 voices/epilogue/spouses/dialogue-67FD54/67FD85.ogg	Epilogue	Spouse farewell		2	B3EF17	67FD54	67FD85
 voices/epilogue/spouses/dialogue-67FD54/67FDA3.ogg	Epilogue	Spouse farewell		3	B3EF17	67FD54	67FDA3
@@ -6646,11 +6587,6 @@ voices/epilogue/spouses/dialogue-680327/6803B4.ogg	Epilogue	Spouse farewell		3	B
 voices/epilogue/spouses/dialogue-68042A/680435.ogg	Epilogue	Spouse farewell		1	B3EF56	68042A	680435
 voices/epilogue/spouses/dialogue-68042A/68045A.ogg	Epilogue	Spouse farewell		2	B3EF56	68042A	68045A
 voices/epilogue/spouses/dialogue-68042A/680470.ogg	Epilogue	Spouse farewell		3	B3EF56	68042A	680470
-voices/epilogue/spouses/dialogue-6804DC/6804E8.ogg	Epilogue	Spouse farewell		1	B3EF6B	6804DC	6804E8
-voices/epilogue/spouses/dialogue-6804DC/68053A.ogg	Epilogue	Spouse farewell		2	B3EF6B	6804DC	68053A
-voices/epilogue/spouses/dialogue-6804DC/6805B2.ogg	Epilogue	Spouse farewell		3	B3EF6B	6804DC	6805B2
-voices/epilogue/spouses/dialogue-6804DC/6805F6.ogg	Epilogue	Spouse farewell		4	B3EF6B	6804DC	6805F6
-voices/epilogue/spouses/dialogue-6804DC/68061B.ogg	Epilogue	Spouse farewell		5	B3EF6B	6804DC	68061B
 voices/epilogue/spouses/dialogue-680646/680652.ogg	Epilogue	Spouse farewell		1	B3EF80	680646	680652
 voices/epilogue/spouses/dialogue-680646/6806B4.ogg	Epilogue	Spouse farewell		2	B3EF80	680646	6806B4
 voices/epilogue/spouses/dialogue-680646/6806E9.ogg	Epilogue	Spouse farewell		3	B3EF80	680646	6806E9
@@ -6665,6 +6601,70 @@ voices/epilogue/spouses/dialogue-680869/6808FA.ogg	Epilogue	Spouse farewell		3	B
 voices/epilogue/spouses/dialogue-68096C/680977.ogg	Epilogue	Spouse farewell		1	B3EFB3	68096C	680977
 voices/epilogue/spouses/dialogue-68096C/68099C.ogg	Epilogue	Spouse farewell		2	B3EFB3	68096C	68099C
 voices/epilogue/spouses/dialogue-68096C/6809B2.ogg	Epilogue	Spouse farewell		3	B3EFB3	68096C	6809B2
+voices/epilogue/spouses/dialogue-79F226/79F230.ogg	Epilogue	Spouse farewell		1	B3EDF4	79F226	79F230
+voices/epilogue/spouses/dialogue-79F226/79F2AC.ogg	Epilogue	Spouse farewell		2	B3EDF4	79F226	79F2AC
+voices/epilogue/spouses/dialogue-79F226/79F2F1.ogg	Epilogue	Spouse farewell		3	B3EDF4	79F226	79F2F1
+voices/epilogue/spouses/dialogue-79F226/79F353.ogg	Epilogue	Spouse farewell		4	B3EDF4	79F226	79F353
+voices/epilogue/spouses/dialogue-79F226/79F3FD.ogg	Epilogue	Spouse farewell		5	B3EDF4	79F226	79F3FD
+voices/epilogue/spouses/dialogue-79F226/79F435.ogg	Epilogue	Spouse farewell		6	B3EDF4	79F226	79F435
+voices/epilogue/spouses/dialogue-79F44F/79F45B.ogg	Epilogue	Spouse farewell		1	B3EDF7	79F44F	79F45B
+voices/epilogue/spouses/dialogue-79F44F/79F4A3.ogg	Epilogue	Spouse farewell		2	B3EDF7	79F44F	79F4A3
+voices/epilogue/spouses/dialogue-79F44F/79F51B.ogg	Epilogue	Spouse farewell		3	B3EDF7	79F44F	79F51B
+voices/epilogue/spouses/dialogue-79F44F/79F55E.ogg	Epilogue	Spouse farewell		4	B3EDF7	79F44F	79F55E
+voices/epilogue/spouses/dialogue-79F44F/79F583.ogg	Epilogue	Spouse farewell		5	B3EDF7	79F44F	79F583
+voices/epilogue/spouses/dialogue-79F5AA/79F5B4.ogg	Epilogue	Spouse farewell		1	B3EE18	79F5AA	79F5B4
+voices/epilogue/spouses/dialogue-79F5AA/79F5E6.ogg	Epilogue	Spouse farewell		2	B3EE18	79F5AA	79F5E6
+voices/epilogue/spouses/dialogue-79F5AA/79F631.ogg	Epilogue	Spouse farewell		3	B3EE18	79F5AA	79F631
+voices/epilogue/spouses/dialogue-79F5AA/79F67D.ogg	Epilogue	Spouse farewell		4	B3EE18	79F5AA	79F67D
+voices/epilogue/spouses/dialogue-79F5AA/79F6F2.ogg	Epilogue	Spouse farewell		5	B3EE18	79F5AA	79F6F2
+voices/epilogue/spouses/dialogue-79F715/79F721.ogg	Epilogue	Spouse farewell		1	B3EE36	79F715	79F721
+voices/epilogue/spouses/dialogue-79F715/79F78D.ogg	Epilogue	Spouse farewell		2	B3EE36	79F715	79F78D
+voices/epilogue/spouses/dialogue-79F715/79F799.ogg	Epilogue	Spouse farewell		3	B3EE36	79F715	79F799
+voices/epilogue/spouses/dialogue-79F715/79F7C8.ogg	Epilogue	Spouse farewell		4	B3EE36	79F715	79F7C8
+voices/epilogue/spouses/dialogue-79F7D4/79F7DF.ogg	Epilogue	Spouse farewell		1	B3EE39	79F7D4	79F7DF
+voices/epilogue/spouses/dialogue-79F7D4/79F848.ogg	Epilogue	Spouse farewell		2	B3EE39	79F7D4	79F848
+voices/epilogue/spouses/dialogue-79F7D4/79F898.ogg	Epilogue	Spouse farewell		3	B3EE39	79F7D4	79F898
+voices/epilogue/spouses/dialogue-79F7D4/79F8DF.ogg	Epilogue	Spouse farewell		4	B3EE39	79F7D4	79F8DF
+voices/epilogue/spouses/dialogue-79F933/79F93D.ogg	Epilogue	Spouse farewell		1	B3EE51	79F933	79F93D
+voices/epilogue/spouses/dialogue-79F933/79F9C6.ogg	Epilogue	Spouse farewell		2	B3EE51	79F933	79F9C6
+voices/epilogue/spouses/dialogue-79F933/79FA0B.ogg	Epilogue	Spouse farewell		3	B3EE51	79F933	79FA0B
+voices/epilogue/spouses/dialogue-79F933/79FA6D.ogg	Epilogue	Spouse farewell		4	B3EE51	79F933	79FA6D
+voices/epilogue/spouses/dialogue-79F933/79FB39.ogg	Epilogue	Spouse farewell		5	B3EE51	79F933	79FB39
+voices/epilogue/spouses/dialogue-79F933/79FB71.ogg	Epilogue	Spouse farewell		6	B3EE51	79F933	79FB71
+voices/epilogue/spouses/dialogue-79FB8B/79FB95.ogg	Epilogue	Spouse farewell		1	B3EE75	79FB8B	79FB95
+voices/epilogue/spouses/dialogue-79FB8B/79FBCD.ogg	Epilogue	Spouse farewell		2	B3EE75	79FB8B	79FBCD
+voices/epilogue/spouses/dialogue-79FB8B/79FC18.ogg	Epilogue	Spouse farewell		3	B3EE75	79FB8B	79FC18
+voices/epilogue/spouses/dialogue-79FB8B/79FC6A.ogg	Epilogue	Spouse farewell		4	B3EE75	79FB8B	79FC6A
+voices/epilogue/spouses/dialogue-79FB8B/79FCDF.ogg	Epilogue	Spouse farewell		5	B3EE75	79FB8B	79FCDF
+voices/epilogue/spouses/dialogue-79FD02/79FD0E.ogg	Epilogue	Spouse farewell		1	B3EE93	79FD02	79FD0E
+voices/epilogue/spouses/dialogue-79FD02/79FD90.ogg	Epilogue	Spouse farewell		2	B3EE93	79FD02	79FD90
+voices/epilogue/spouses/dialogue-79FD02/79FD9C.ogg	Epilogue	Spouse farewell		3	B3EE93	79FD02	79FD9C
+voices/epilogue/spouses/dialogue-79FD02/79FDD2.ogg	Epilogue	Spouse farewell		4	B3EE93	79FD02	79FDD2
+voices/epilogue/spouses/dialogue-79FDF9/79FE04.ogg	Epilogue	Spouse farewell		1	B3EE96	79FDF9	79FE04
+voices/epilogue/spouses/dialogue-79FDF9/79FE6B.ogg	Epilogue	Spouse farewell		2	B3EE96	79FDF9	79FE6B
+voices/epilogue/spouses/dialogue-79FDF9/79FEBB.ogg	Epilogue	Spouse farewell		3	B3EE96	79FDF9	79FEBB
+voices/epilogue/spouses/dialogue-79FDF9/79FF01.ogg	Epilogue	Spouse farewell		4	B3EE96	79FDF9	79FF01
+voices/epilogue/spouses/dialogue-7A0010/7A001C.ogg	Epilogue	Spouse farewell		1	B3EEB1	7A0010	7A001C
+voices/epilogue/spouses/dialogue-7A0010/7A0078.ogg	Epilogue	Spouse farewell		2	B3EEB1	7A0010	7A0078
+voices/epilogue/spouses/dialogue-7A0010/7A00F0.ogg	Epilogue	Spouse farewell		3	B3EEB1	7A0010	7A00F0
+voices/epilogue/spouses/dialogue-7A0010/7A0132.ogg	Epilogue	Spouse farewell		4	B3EEB1	7A0010	7A0132
+voices/epilogue/spouses/dialogue-7A0010/7A0158.ogg	Epilogue	Spouse farewell		5	B3EEB1	7A0010	7A0158
+voices/epilogue/spouses/dialogue-7A0186/7A0192.ogg	Epilogue	Spouse farewell		1	B3EEF0	7A0186	7A0192
+voices/epilogue/spouses/dialogue-7A0186/7A01DA.ogg	Epilogue	Spouse farewell		2	B3EEF0	7A0186	7A01DA
+voices/epilogue/spouses/dialogue-7A0186/7A01E6.ogg	Epilogue	Spouse farewell		3	B3EEF0	7A0186	7A01E6
+voices/epilogue/spouses/dialogue-7A0186/7A0218.ogg	Epilogue	Spouse farewell		4	B3EEF0	7A0186	7A0218
+voices/epilogue/spouses/dialogue-7A024A/7A0256.ogg	Epilogue	Spouse farewell		1	B3EF14	7A024A	7A0256
+voices/epilogue/spouses/dialogue-7A024A/7A027B.ogg	Epilogue	Spouse farewell		2	B3EF14	7A024A	7A027B
+voices/epilogue/spouses/dialogue-7A024A/7A0299.ogg	Epilogue	Spouse farewell		3	B3EF14	7A024A	7A0299
+voices/epilogue/spouses/dialogue-7A024A/7A02B3.ogg	Epilogue	Spouse farewell		4	B3EF14	7A024A	7A02B3
+voices/epilogue/spouses/dialogue-7A024A/7A02EB.ogg	Epilogue	Spouse farewell		5	B3EF14	7A024A	7A02EB
+voices/epilogue/spouses/dialogue-7A024A/7A0315.ogg	Epilogue	Spouse farewell		6	B3EF14	7A024A	7A0315
+voices/epilogue/spouses/dialogue-7A024A/7A0333.ogg	Epilogue	Spouse farewell		7	B3EF14	7A024A	7A0333
+voices/epilogue/spouses/dialogue-7A0380/7A038C.ogg	Epilogue	Spouse farewell		1	B3EF6B	7A0380	7A038C
+voices/epilogue/spouses/dialogue-7A0380/7A03DF.ogg	Epilogue	Spouse farewell		2	B3EF6B	7A0380	7A03DF
+voices/epilogue/spouses/dialogue-7A0380/7A0457.ogg	Epilogue	Spouse farewell		3	B3EF6B	7A0380	7A0457
+voices/epilogue/spouses/dialogue-7A0380/7A049B.ogg	Epilogue	Spouse farewell		4	B3EF6B	7A0380	7A049B
+voices/epilogue/spouses/dialogue-7A0380/7A04C0.ogg	Epilogue	Spouse farewell		5	B3EF6B	7A0380	7A04C0
 voices/epilogue/story/scene-412/66B1D1.ogg	Epilogue	Finale and regional farewells	#640	1	B1E78C	66B1BC	66B1D1
 voices/epilogue/story/scene-412/66B235.ogg	Epilogue	Finale and regional farewells	Seliph(25)	2	B1E78C	66B1BC	66B235
 voices/epilogue/story/scene-412/66B2DB.ogg	Epilogue	Finale and regional farewells	#640	3	B1E78C	66B1BC	66B2DB
@@ -6689,7 +6689,6 @@ voices/shared/death-quotes/dialogue-68552D/685535.ogg	Shared	Dew(15) death quote
 voices/shared/death-quotes/dialogue-685561/685569.ogg	Shared	Deirdre(16) death quote	Deirdre(16)	1	8EF216	685561	685569
 voices/shared/death-quotes/dialogue-68558E/685596.ogg	Shared	Ethlyn(17) death quote	Ethlyn(17)	1	8EF21A	68558E	685596
 voices/shared/death-quotes/dialogue-6855C0/6855C8.ogg	Shared	Lachesis(18) death quote	Lachesis(18)	1	8EF21E	6855C0	6855C8
-voices/shared/death-quotes/dialogue-6855D9/6855E1.ogg	Shared	Ayra(19) death quote	Ayra(19)	1	8EF222	6855D9	6855E1
 voices/shared/death-quotes/dialogue-6855FC/685604.ogg	Shared	Erinys(20) death quote	Erinys(20)	1	8EF226	6855FC	685604
 voices/shared/death-quotes/dialogue-685634/68563C.ogg	Shared	Tailtiu(21) death quote	Tailtiu(21)	1	8EF22A	685634	68563C
 voices/shared/death-quotes/dialogue-685668/685670.ogg	Shared	Silvia(22) death quote	Silvia(22)	1	8EF22E	685668	685670
@@ -6700,7 +6699,6 @@ voices/shared/death-quotes/dialogue-685726/68572E.ogg	Shared	Shannan(26) death q
 voices/shared/death-quotes/dialogue-68574D/685755.ogg	Shared	Dalvin(27) death quote	Dalvin(27)	1	8EF250	68574D	685755
 voices/shared/death-quotes/dialogue-68576E/685776.ogg	Shared	Asaello(28) death quote	Asaello(28)	1	8EF254	68576E	685776
 voices/shared/death-quotes/dialogue-685797/68579F.ogg	Shared	Leif(29) death quote	Leif(29)	1	8EF258	685797	68579F
-voices/shared/death-quotes/dialogue-6857B8/6857C0.ogg	Shared	Iuchar(30) death quote	Iuchar(30)	1	8EF25C	6857B8	6857C0
 voices/shared/death-quotes/dialogue-685805/68580D.ogg	Shared	Charlot(31) death quote	Charlot(31)	1	8EF260	685805	68580D
 voices/shared/death-quotes/dialogue-68581B/685823.ogg	Shared	Hawk(32) death quote	Hawk(32)	1	8EF264	68581B	685823
 voices/shared/death-quotes/dialogue-685862/68586A.ogg	Shared	Tristan(33) death quote	Tristan(33)	1	8EF268	685862	68586A
@@ -6727,7 +6725,6 @@ voices/shared/death-quotes/dialogue-685BD6/685BDE.ogg	Shared	Ced(53) death quote
 voices/shared/death-quotes/dialogue-685C1C/685C24.ogg	Shared	Diarmuid(54) death quote	Diarmuid(54)	1	8EF2BC	685C1C	685C24
 voices/shared/death-quotes/dialogue-685C47/685C4F.ogg	Shared	Lester(55) death quote	Lester(55)	1	8EF2C0	685C47	685C4F
 voices/shared/death-quotes/dialogue-685C7D/685C85.ogg	Shared	Arthur(56) death quote	Arthur(56)	1	8EF2C4	685C7D	685C85
-voices/shared/death-quotes/dialogue-685CA2/685CAA.ogg	Shared	Patty(57) death quote	Patty(57)	1	8EF2C8	685CA2	685CAA
 voices/shared/death-quotes/dialogue-685CC3/685CCB.ogg	Shared	Larcei(58) death quote	Larcei(58)	1	8EF2CC	685CC3	685CCB
 voices/shared/death-quotes/dialogue-685CE2/685CEA.ogg	Shared	Lana(59) death quote	Lana(59)	1	8EF2D0	685CE2	685CEA
 voices/shared/death-quotes/dialogue-685CFD/685D05.ogg	Shared	Fee(60) death quote	Fee(60)	1	8EF2D4	685CFD	685D05
@@ -6736,8 +6733,6 @@ voices/shared/death-quotes/dialogue-685D33/685D3B.ogg	Shared	Lene(62) death quot
 voices/shared/death-quotes/dialogue-685D4D/685D55.ogg	Shared	Nanna(63) death quote	Nanna(63)	1	8EF2E0	685D4D	685D55
 voices/shared/death-quotes/dialogue-685D81/685D89.ogg	Shared	Azelle(10) death quote	Azelle(10)	1	8EF2EA	685D81	685D89
 voices/shared/death-quotes/dialogue-685DBE/685DC6.ogg	Shared	Jamke(11) death quote	Jamke(11)	1	8EF2EE	685DBE	685DC6
-voices/shared/death-quotes/dialogue-685DF8/685E00.ogg	Shared	Ayra(19) death quote	Ayra(19)	1	8EF2F2	685DF8	685E00
-voices/shared/death-quotes/dialogue-685DF8/685E1B.ogg	Shared	Ayra(19) death quote	Ayra(19)	2	8EF2F2	685DF8	685E1B
 voices/shared/death-quotes/dialogue-685E4D/685E55.ogg	Shared	Tailtiu(21) death quote	Tailtiu(21)	1	8EF2F6	685E4D	685E55
 voices/shared/death-quotes/dialogue-685E96/685E9E.ogg	Shared	Silvia(22) death quote	Silvia(22)	1	8EF2FA	685E96	685E9E
 voices/shared/death-quotes/dialogue-685E96/685EB6.ogg	Shared	Silvia(22) death quote	Silvia(22)	2	8EF2FA	685E96	685EB6
@@ -6753,12 +6748,9 @@ voices/shared/death-quotes/dialogue-685FEA/685FF2.ogg	Shared	Fee(60) death quote
 voices/shared/death-quotes/dialogue-68600D/686015.ogg	Shared	Tine(61) death quote	Tine(61)	1	8EF31E	68600D	686015
 voices/shared/death-quotes/dialogue-68602C/686036.ogg	Shared	Lene(62) death quote	Lene(62)	1	8EF322	68602C	686036
 voices/shared/death-quotes/dialogue-686049/686051.ogg	Shared	DiMaggio(65) death quote	DiMaggio(65)	1	8EF328	686049	686051
-voices/shared/death-quotes/dialogue-68606E/686076.ogg	Shared	Gerald(64) death quote	Gerald(64)	1	8EF32C	68606E	686076
-voices/shared/death-quotes/dialogue-68606E/6860BE.ogg	Shared	Gerald(64) death quote	Gerald(64)	2	8EF32C	68606E	6860BE
 voices/shared/death-quotes/dialogue-6860E5/6860ED.ogg	Shared	Cimbaeth(72) death quote	Cimbaeth(72)	1	8EF330	6860E5	6860ED
 voices/shared/death-quotes/dialogue-6860FE/686106.ogg	Shared	Munnir(77) death quote	Munnir(77)	1	8EF334	6860FE	686106
 voices/shared/death-quotes/dialogue-686129/686131.ogg	Shared	Sandima(82) death quote	Sandima(82)	1	8EF338	686129	686131
-voices/shared/death-quotes/dialogue-68615A/686162.ogg	Shared	Ayra(19) death quote	Ayra(19)	1	8EF33C	68615A	686162
 voices/shared/death-quotes/dialogue-686182/68618A.ogg	Shared	Eliot(88) death quote	Eliot(88)	1	8EF340	686182	68618A
 voices/shared/death-quotes/dialogue-6861CB/6861D3.ogg	Shared	Jamke(11) death quote	Jamke(11)	1	8EF344	6861CB	6861D3
 voices/shared/death-quotes/dialogue-6861E4/6861EC.ogg	Shared	Eliot(102) death quote	Eliot(102)	1	8EF348	6861E4	6861EC
@@ -6767,7 +6759,6 @@ voices/shared/death-quotes/dialogue-68625D/686265.ogg	Shared	unit(93) death quot
 voices/shared/death-quotes/dialogue-68627D/686285.ogg	Shared	unit(111) death quote	unit(111)	1	8EF354	68627D	686285
 voices/shared/death-quotes/dialogue-68629A/6862A2.ogg	Shared	Völtz(115) death quote	Völtz(115)	1	8EF358	68629A	6862A2
 voices/shared/death-quotes/dialogue-6862C7/6862CF.ogg	Shared	unit(117) death quote	unit(117)	1	8EF35C	6862C7	6862CF
-voices/shared/death-quotes/dialogue-6862F9/686301.ogg	Shared	Erinys(20) death quote	Erinys(20)	1	8EF360	6862F9	686301
 voices/shared/death-quotes/dialogue-686337/68633F.ogg	Shared	Zayin(131) death quote	Zayin(131)	1	8EF364	686337	68633F
 voices/shared/death-quotes/dialogue-686380/686388.ogg	Shared	Beowolf(13) death quote	Beowolf(13)	1	8EF368	686380	686388
 voices/shared/death-quotes/dialogue-6863AB/6863B3.ogg	Shared	Chagall(123) death quote	Chagall(161)	1	8EF36C	6863AB	6863B3
@@ -6777,18 +6768,14 @@ voices/shared/death-quotes/dialogue-686436/68643E.ogg	Shared	Papilio(164) death 
 voices/shared/death-quotes/dialogue-686460/686468.ogg	Shared	Chagall(161) death quote	Chagall(161)	1	8EF37C	686460	686468
 voices/shared/death-quotes/dialogue-686480/686488.ogg	Shared	Pisear(172) death quote	Pisear(172)	1	8EF380	686480	686488
 voices/shared/death-quotes/dialogue-6864C7/6864CF.ogg	Shared	Dobar(170) death quote	Dobar(170)	1	8EF384	6864C7	6864CF
-voices/shared/death-quotes/dialogue-6864E9/6864F1.ogg	Shared	Kabeiri(189) death quote	Kabeiri(189)	1	8EF388	6864E9	6864F1
 voices/shared/death-quotes/dialogue-68651C/686524.ogg	Shared	Díthorba(194) death quote	#578	1	8EF38C	68651C	686524
 voices/shared/death-quotes/dialogue-68653E/686546.ogg	Shared	Myos(184) death quote	#575	1	8EF390	68653E	686546
-voices/shared/death-quotes/dialogue-686562/68656A.ogg	Shared	Annand(199) death quote	Annand(182)	1	8EF394	686562	68656A
 voices/shared/death-quotes/dialogue-68658F/686597.ogg	Shared	Pamela(201) death quote	#577	1	8EF398	68658F	686597
 voices/shared/death-quotes/dialogue-6865AA/6865B2.ogg	Shared	Donovan(207) death quote	#579	1	8EF39C	6865AA	6865B2
 voices/shared/death-quotes/dialogue-6865DB/6865E3.ogg	Shared	Decair(198) death quote	#576	1	8EF3A0	6865DB	6865E3
 voices/shared/death-quotes/dialogue-68660C/686614.ogg	Shared	Lamia(213) death quote	Lamia(213)	1	8EF3A4	68660C	686614
 voices/shared/death-quotes/dialogue-686626/68662E.ogg	Shared	Byron(232) death quote	#638	1	8EF3A8	686626	68662E
 voices/shared/death-quotes/dialogue-686652/68665A.ogg	Shared	Slade(222) death quote	#666	1	8EF3AC	686652	68665A
-voices/shared/death-quotes/dialogue-686682/68668A.ogg	Shared	Andrey(233) death quote	Andrey(233)	1	8EF3B0	686682	68668A
-voices/shared/death-quotes/dialogue-6866B8/6866C0.ogg	Shared	Lombard(219) death quote	Lombard(219)	1	8EF3B4	6866B8	6866C0
 voices/shared/death-quotes/dialogue-68670F/686717.ogg	Shared	Vaja(235) death quote	Vaja(235)	1	8EF3B8	68670F	686717
 voices/shared/death-quotes/dialogue-68674A/686752.ogg	Shared	Magon(240) death quote	Magon(240)	1	8EF3BC	68674A	686752
 voices/shared/death-quotes/dialogue-686771/686779.ogg	Shared	Reptor(245) death quote	Reptor(245)	1	8EF3C0	686771	686779
@@ -6798,10 +6785,8 @@ voices/shared/death-quotes/dialogue-686833/68683B.ogg	Shared	Harold(263) death q
 voices/shared/death-quotes/dialogue-68687B/686883.ogg	Shared	Iucharba(49) death quote	Iucharba(49)	1	8EF3D2	68687B	686883
 voices/shared/death-quotes/dialogue-6868A1/6868A9.ogg	Shared	Iuchar(30) death quote	Iuchar(30)	1	8EF3D6	6868A1	6868A9
 voices/shared/death-quotes/dialogue-6868A1/6868E2.ogg	Shared	Iuchar(30) death quote	Iuchar(30)	2	8EF3D6	6868A1	6868E2
-voices/shared/death-quotes/dialogue-686927/68692F.ogg	Shared	Schmidt(271) death quote	#581	1	8EF3DA	686927	68692F
 voices/shared/death-quotes/dialogue-686958/686960.ogg	Shared	Danann(273) death quote	#589	1	8EF3DE	686958	686960
 voices/shared/death-quotes/dialogue-6869B6/6869BE.ogg	Shared	Raisa(290) death quote	#595	1	8EF3EA	6869B6	6869BE
-voices/shared/death-quotes/dialogue-6869D6/6869DE.ogg	Shared	Ishtore(288) death quote	#594	1	8EF3EE	6869D6	6869DE
 voices/shared/death-quotes/dialogue-6869EE/6869F6.ogg	Shared	Javarro(297) death quote	#593	1	8EF3F2	6869EE	6869F6
 voices/shared/death-quotes/dialogue-686A4E/686A56.ogg	Shared	Banba(305) death quote	#597	1	8EF3FA	686A4E	686A56
 voices/shared/death-quotes/dialogue-686A7B/686A83.ogg	Shared	Fódla(306) death quote	#598	1	8EF3FE	686A7B	686A83
@@ -6811,11 +6796,8 @@ voices/shared/death-quotes/dialogue-686AE7/686AEF.ogg	Shared	Bloom(285) death qu
 voices/shared/death-quotes/dialogue-686AE7/686B11.ogg	Shared	Bloom(285) death quote	#596	2	8EF40A	686AE7	686B11
 voices/shared/death-quotes/dialogue-686B4E/686B56.ogg	Shared	Ishtar(322) death quote	#625	1	8EF40E	686B4E	686B56
 voices/shared/death-quotes/dialogue-686B6D/686B75.ogg	Shared	Febail(51) death quote	Febail(51)	1	8EF412	686B6D	686B75
-voices/shared/death-quotes/dialogue-686BA9/686BB1.ogg	Shared	Muhammad(311) death quote	#606	1	8EF416	686BA9	686BB1
 voices/shared/death-quotes/dialogue-686C04/686C0C.ogg	Shared	Ovo(316) death quote	#605	1	8EF41A	686C04	686C0C
-voices/shared/death-quotes/dialogue-686C1F/686C27.ogg	Shared	Banba(338) death quote	#597	1	8EF41E	686C1F	686C27
 voices/shared/death-quotes/dialogue-686C52/686C5A.ogg	Shared	Fódla(339) death quote	#598	1	8EF422	686C52	686C5A
-voices/shared/death-quotes/dialogue-686C77/686C7F.ogg	Shared	Ériu(340) death quote	#599	1	8EF426	686C77	686C7F
 voices/shared/death-quotes/dialogue-686CA8/686CB0.ogg	Shared	Bloom(325) death quote	#596	1	8EF42A	686CA8	686CB0
 voices/shared/death-quotes/dialogue-686CD1/686CD9.ogg	Shared	Gortach(331) death quote	Gortach(331)	1	8EF42E	686CD1	686CD9
 voices/shared/death-quotes/dialogue-686D03/686D0B.ogg	Shared	Maykov(337) death quote	#604	1	8EF432	686D03	686D0B
@@ -6858,6 +6840,24 @@ voices/shared/death-quotes/dialogue-7877D9/7877E1.ogg	Shared	Kutuzov(276) death 
 voices/shared/death-quotes/dialogue-78780D/787815.ogg	Shared	Bramsel(300) death quote	#591	1	8EF3F6	78780D	787815
 voices/shared/death-quotes/dialogue-787847/78784F.ogg	Shared	Judas(355) death quote	#615	1	8EF44A	787847	78784F
 voices/shared/death-quotes/dialogue-7878A0/7878A8.ogg	Shared	Manfroy(452) death quote	#620	1	8EF4AE	7878A0	7878A8
+voices/shared/death-quotes/dialogue-798AC3/798ACB.ogg	Shared	Ayra(19) death quote	Ayra(19)	1	8EF222	798AC3	798ACB
+voices/shared/death-quotes/dialogue-798AE7/798AEF.ogg	Shared	Iuchar(30) death quote	Iuchar(30)	1	8EF25C	798AE7	798AEF
+voices/shared/death-quotes/dialogue-798B35/798B3D.ogg	Shared	Patty(57) death quote	Patty(57)	1	8EF2C8	798B35	798B3D
+voices/shared/death-quotes/dialogue-798B57/798B5F.ogg	Shared	Ayra(19) death quote	Ayra(19)	1	8EF2F2	798B57	798B5F
+voices/shared/death-quotes/dialogue-798B57/798B7B.ogg	Shared	Ayra(19) death quote	Ayra(19)	2	8EF2F2	798B57	798B7B
+voices/shared/death-quotes/dialogue-798BAD/798BB5.ogg	Shared	Gerald(64) death quote	Gerald(64)	1	8EF32C	798BAD	798BB5
+voices/shared/death-quotes/dialogue-798BAD/798BFD.ogg	Shared	Gerald(64) death quote	Gerald(64)	2	8EF32C	798BAD	798BFD
+voices/shared/death-quotes/dialogue-798C23/798C2B.ogg	Shared	Ayra(19) death quote	Ayra(19)	1	8EF33C	798C23	798C2B
+voices/shared/death-quotes/dialogue-798C4C/798C54.ogg	Shared	Erinys(20) death quote	Erinys(20)	1	8EF360	798C4C	798C54
+voices/shared/death-quotes/dialogue-798C8A/798C92.ogg	Shared	Kabeiri(189) death quote	Kabeiri(189)	1	8EF388	798C8A	798C92
+voices/shared/death-quotes/dialogue-798CBD/798CC5.ogg	Shared	Annand(199) death quote	Annand(182)	1	8EF394	798CBD	798CC5
+voices/shared/death-quotes/dialogue-798CEC/798CF4.ogg	Shared	Andrey(233) death quote	Andrey(233)	1	8EF3B0	798CEC	798CF4
+voices/shared/death-quotes/dialogue-798D20/798D28.ogg	Shared	Lombard(219) death quote	Lombard(219)	1	8EF3B4	798D20	798D28
+voices/shared/death-quotes/dialogue-798D77/798D7F.ogg	Shared	Schmidt(271) death quote	#581	1	8EF3DA	798D77	798D7F
+voices/shared/death-quotes/dialogue-798DA8/798DB0.ogg	Shared	Ishtore(288) death quote	#594	1	8EF3EE	798DA8	798DB0
+voices/shared/death-quotes/dialogue-798DC1/798DC9.ogg	Shared	Muhammad(311) death quote	#606	1	8EF416	798DC1	798DC9
+voices/shared/death-quotes/dialogue-798E1C/798E24.ogg	Shared	Banba(338) death quote	#597	1	8EF41E	798E1C	798E24
+voices/shared/death-quotes/dialogue-798E4F/798E57.ogg	Shared	Ériu(340) death quote	#599	1	8EF426	798E4F	798E57
 voices/shared/events/scene-000/8D9094.ogg	Shared	Scene without a chapter trigger		1	8FEF57	8D9093	8D9094
 voices/shared/events/scene-202/759A5C.ogg	Shared	Scene without a chapter trigger	#686	1	9DCA3D	759A54	759A5C
 voices/shared/events/scene-260/761B73.ogg	Shared	Scene without a chapter trigger	Arthur(56)	1	B28F8D	761B63	761B73

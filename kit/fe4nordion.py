@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Li'l Nordion name patch for the supported Project Naga ROM."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import csv
 from pathlib import Path
 import re
@@ -26,6 +26,7 @@ import fe4nordion_weapons as killer_weapons
 import fe4nordion_procs as combat_procs
 import fe4nordion_status as status
 import fe4skillmenu as skills
+import fe4voices as voice_index
 from asm65816 import Asm
 from dis65816 import snes_to_file
 
@@ -554,6 +555,97 @@ def dialogue_changes(source, mappings, far, rom):
     return changed, hits, overflow
 
 
+def extra_dialogue_refs(rom, ctx):
+    """Far text pointers outside the chapter/scene tables decoded by text_refs."""
+    for table_entry, _, _ in voice_index.death_messages(rom):
+        yield 0x8E0000 | voice_index.u16(voice_index.read(rom, table_entry, 4), 2), 'death'
+    for start, end in ((0xB2D0C1, 0xB2D2AA), (0xB3EDEE, 0xB3EFBF)):
+        for pointer in range(start, end, 3):
+            yield pointer, 'epilogue'
+    for source, command in ctx.sc_decode(voice_index.EPILOGUE_MAP).items():
+        if command[0] == 0x58:
+            yield source + 1, 'epilogue'
+    for _, pointer in voice_index.epilogue_map_pointers(rom):
+        yield pointer, 'epilogue'
+    for a, (vm, command, _) in ctx.all_commands().items():
+        if vm == 'sc' and len(command) >= 6 and command[0] in (0x4A, 0x4D) and command[1] in (0x31, 0x32):
+            yield a + 3, 'scene'
+
+
+def remaining_character_names(rom, mappings, far):
+    """Localize quote, farewell and dynamically printed character names."""
+    source = bytes(rom)
+    ctx = events.Ctx(source)
+    refs = defaultdict(set)
+    for message, uses in ctx.text_refs().items():
+        for caller, offset, _, op in uses:
+            refs[message].add((snes_to_file(caller) + offset, op))
+    for pointer, kind in extra_dialogue_refs(source, ctx):
+        offset = snes_to_file(pointer)
+        message = int.from_bytes(source[offset:offset + 3], 'little')
+        # Only Naga dialogue banks or the localization allocator's banks.
+        if 0x60 <= message >> 16 <= 0x68 or 0x70 <= message >> 16 <= 0x7D:
+            refs[message].add((offset, kind))
+
+    replacements = {row[key]: row['name'] for row in mappings if row['kind'] == 'character'
+                    for key in ('pdf_name', 'rom_name') if row[key] and row[key] != row['name']}
+    replacements.update({alias: replacements[old] for alias, old in DIALOGUE_ALIASES.items()})
+    replacements.update({'Gerard': 'Gerald', 'Fetra': 'Fódla'})
+    keys = sorted(replacements, key=len, reverse=True)
+    pattern = re.compile(r'(?<!\w)(?:' + '|'.join(map(re.escape, keys)) + r')(?!\w)')
+
+    def localize(original, kinds, dynamic=False):
+        blocks = re.split(r'(\{[^}]+\})', events.text_decode(original))
+
+        def replace(match):
+            name = match[0]
+            if not dynamic:
+                # Ulster is also the modern name of the castle. Ring still
+                # appears in item names and as a standalone common noun.
+                if name == 'Ulster' and not kinds.intersection(('death', 'epilogue')):
+                    return name
+                if name == 'Ring' and not re.search(
+                        r'\b(?:Lord|Duke|Count|Father)\s+$', match.string[:match.start()]):
+                    return name
+            return replacements[name]
+
+        for i in range(0, len(blocks), 2):
+            blocks[i] = pattern.sub(replace, blocks[i])
+        return events.text_encode(''.join(blocks))
+
+    changed, overflow = 0, []
+    for address, (start, end) in events.message_spans(source, refs).items():
+        original = source[start:end]
+        kinds = {kind for _, kind in refs[address]}
+        localized = localize(original, kinds)
+        if localized == original:
+            continue
+        updated = fit_dialogue(source, localized, original)
+        if updated is None:
+            overflow.append(address)
+            continue
+        dst = far.alloc(len(updated))
+        rom[dst:dst + len(updated)] = updated
+        for offset, _ in refs[address]:
+            rom[offset:offset + 3] = dst.to_bytes(3, 'little')
+        changed += 1
+
+    # The unit-name dialogue controls read a separate table of 16-byte
+    # strings, independent of UI name graphics and battle display names.
+    for i in range(63):
+        low = voice_index.u16(voice_index.read(source, 0x8D920D + 2 * i, 2))
+        start = snes_to_file(0x500000 | low)
+        end = events.message_end(source, start)
+        original = source[start:end]
+        updated = localize(original, set(), dynamic=True)
+        if updated != original:
+            if len(updated) > 16 or not 0x505C00 <= start <= 0x505FE0 or start % 16:
+                raise ValueError(f'unexpected dialogue name slot at {start:06X}')
+            rom[start:start + 16] = updated.ljust(16, b'\0')
+            changed += 1
+    return changed, overflow
+
+
 def line_width(source, tokens):
     return sum(source[TEXT_WIDTHS + b[0] - 0x10] for b, ctl in tokens if not ctl)
 
@@ -647,12 +739,16 @@ def main():
     gold.apply(rom, far)
     status.apply(rom, far)
     apply_narration_layers(rom, far)
+    extra, name_overflow = remaining_character_names(rom, mappings, far)
+    if name_overflow:
+        raise ValueError('Character names need manual layout at ' +
+                         ', '.join(f'${address:06X}' for address in name_overflow))
     lib.fix_checksum(rom)
     fe4hack.write_ips(bytes(copier) + source, bytes(copier) + rom, args.output)
     skill_count = sum(row['kind'] == 'skill' for row in mappings)
     card_count = len(chapters) if args.font else titles.CHAPTERS
     print(f'{len(slots)} name slots, {len(chapters)} chapter titles, {card_count} chapter cards, '
-          f'{skill_count} skill labels, {count} messages')
+          f'{skill_count} skill labels, {count} messages and {extra} additional character-name updates')
     if overflow:
         print('Messages that need manual line layout:')
         for addr, keys in overflow:
