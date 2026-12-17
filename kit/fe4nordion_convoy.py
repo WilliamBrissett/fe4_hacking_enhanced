@@ -15,7 +15,7 @@ PENDING = 0x1FE
 STORE = 4
 TAKE = 5
 ITEMS = 0x7E3D8B
-ITEM_BYTES = 144 * 6  # physical copies covered by the stock save codec
+ITEM_BYTES = 254 * 6  # includes the extra physical copies used by the port's item cheat
 
 
 def categories(rom):

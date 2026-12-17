@@ -7,9 +7,9 @@ enum {
   TRADE_FLAG = 0x52B3, CONVOY_FLAG = 0x52B4,
   CONVOY_OPEN = 0x1FD1A, CONVOY_OFFER = 0x1FD1C, SOURCE_ITEM = 0x1FD0E,
   CONVOY_OWNER = 0x1FF, CONVOY_PENDING = 0x1FE, CONVOY_STORE = 4, CONVOY_TAKE = 5,
-  SAVED_ITEMS = 144, SOURCE_UNIT = 0x1FD04, SOURCE_SLOT = 0x1FD06,
+  SOURCE_UNIT = 0x1FD04, SOURCE_SLOT = 0x1FD06,
   TARGET_UNIT = 0x1FD08, TARGET_SLOT = 0x1FD0A, FACTION_DIRECTORY = 0x2180,
-  ITEM_TABLE = 0x3D8B, SELECTED = 0x056F, OFFER = 0x1FD14,
+  ITEM_COUNT = 0x3D87, ITEM_TABLE = 0x3D8B, SELECTED = 0x056F, OFFER = 0x1FD14,
   DEPLOYMENT_STATE = 0x438B, DEPLOYMENT_X = 0x441B, DEPLOYMENT_Y = 0x44AB,
   DEPLOYMENT_UNIT = 0x46EB, DEPLOYMENT_SELECTED = 0x0772, CASTLE_SELECTED = 0x089F
 };
@@ -51,6 +51,29 @@ TradeHooks trade_hooks(const uint8_t* rom, int len) {
       hooks.categories = category + 8;
   }
   return hooks;
+}
+
+bool trade_expand_convoy(uint8_t* rom, int len, const TradeHooks* hooks) {
+  if(hooks->categories < 0) return false;
+  unsigned supply = hook_pc(rom, len, 0x07E1B5, 0x5C);
+  if(!supply || supply < 0x700080 || supply + 0x100 > (unsigned)len) return false;
+
+  // Older Nordion patches scan only the first 144 copies. Find all three
+  // loops together around the Supply hook before extending their bounds.
+  static const uint8_t loop[] = {0xE8, 0xE8, 0xE8, 0xE8, 0xE8, 0xE8, 0xE0, 0x60, 0x03, 0x90};
+  static const uint8_t back[] = {0xDD, 0xD8, 0xD0};
+  unsigned operands[3], count = 0;
+  for(unsigned i = supply - 0x80; i + sizeof loop < supply + 0x100; i++) {
+    if(memcmp(rom + i, loop, sizeof loop)) continue;
+    if(count == 3 || rom[i + sizeof loop] != back[count]) return false;
+    operands[count++] = i + 7;
+  }
+  if(count != 3) return false;
+  for(unsigned i = 0; i < count; i++) {
+    rom[operands[i]] = (CHEAT_LAST_COPY * 6) & 0xFF;
+    rom[operands[i] + 1] = (CHEAT_LAST_COPY * 6) >> 8;
+  }
+  return true;
 }
 
 bool trade_hook_at(const TradeHooks* hooks, uint32_t pc) {
@@ -233,7 +256,7 @@ static void convoy_read(TradeView* view, const uint8_t* ram, const uint8_t* rom,
   cheat_name(rom, len, unit_id(ram, rom, len, view->actor, 2), unit->name, sizeof unit->name);
   read_inventory(view, unit, ram, rom, hooks->labels);
   view->convoyCount = view->convoyTotal = view->convoyPending = 0;
-  for(int copy = 1; copy <= SAVED_ITEMS; copy++) {
+  for(int copy = 1; copy <= ram[ITEM_COUNT]; copy++) {
     unsigned address = ITEM_TABLE + 6 * (copy - 1);
     if(ram[address + 2] != 2) continue;
     unsigned owner = word(ram, address + 3);

@@ -702,6 +702,21 @@ extern "C" int menu_frame(MenuState* st) {
         if(ImGui::MenuItem("Gold 50,000")) { st->cheatWhat = CHEAT_GOLD; st->cheatAll = 0; act |= MA_CHEAT; }
         if(ImGui::MenuItem("EXP 99 (levels up after the next fight)")) { st->cheatWhat = CHEAT_EXP; st->cheatAll = 0; act |= MA_CHEAT; }
         ImGui::EndDisabled();
+        ImGui::BeginDisabled(st->cheatItemError || !st->cheatItemCount);
+        ImGui::SetNextItemWidth(baseFont * 16);
+        if(ImGui::BeginCombo("##add_item", "Add item to unit under cursor", ImGuiComboFlags_HeightLarge)) {
+          for(int i = 0; i < st->cheatItemCount; i++) {
+            ImGui::PushID(i);
+            if(ImGui::Selectable(st->cheatItems[i].name)) {
+              st->cheatItemIndex = i;
+              act |= MA_GIVE_ITEM;
+            }
+            ImGui::PopID();
+          }
+          ImGui::EndCombo();
+        }
+        ImGui::EndDisabled();
+        if(st->cheatItemError) ImGui::TextDisabled("%s", st->cheatItemError);
         char t[64]; snprintf(t, sizeof t, "Your whole army (%d units)", st->armyCount);
         ImGui::SeparatorText(t);
         if(ImGui::MenuItem("Restore everyone's HP", NULL, false, st->armyHurt > 0)) { st->cheatWhat = CHEAT_HEAL; st->cheatAll = 1; act |= MA_CHEAT; }

@@ -66,7 +66,7 @@ and is saved in fe4port.ini.
                 the rank and love trackers, pause while the menu is open
   Controls .... click a box, then press the key or gamepad button you want
   Cheats ...... restore HP, gold, EXP for the unit under the cursor or the
-                whole army
+                whole army, or give an item to the unit under the map cursor
   Mods ........ switch mods on and off, change their order, the randomizer
   Help ........ list of shortcuts, About
 Mouse, keyboard (arrow keys + Enter, Esc to go back) and gamepad (d-pad,
@@ -172,6 +172,10 @@ cursor was last on (one of yours), the bottom part on your whole army:
   * Gold 50,000: the most a unit can carry.
   * EXP 99: the unit levels up after its next fight, through the game's own
     level-up (so its stats grow the normal way).
+During the player phase, put the map cursor on a unit and choose an item from
+Add item to unit under cursor. The selected item is added immediately if the
+unit has an open inventory slot. The dropdown includes enemy equipment and
+the extra items from Li'l Nordion when that patch is loaded.
 Cheats change your game for good; make a save state first if unsure.
 
 Mods

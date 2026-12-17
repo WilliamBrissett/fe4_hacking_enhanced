@@ -254,7 +254,7 @@ static int pick_rom_dialog(char* out, int outn) {
 
 // ---------------- recompilation ----------------
 static void* jitHandle;
-static int widePatched, hoverPatched, musicAvail;
+static int widePatched, hoverPatched, convoyPatched, musicAvail;
 
 static int has_legacy_music_patch(const uint8_t* rom, int len) {
   for(const Fe4Patch* p = FE4_MUSIC; p->nlen; p++) {
@@ -349,7 +349,8 @@ static int recompile(SDL_Window* win, Snes* snes) {
   // cache key: ROM hash + entry list
   char keySrc[64]; uint32_t eh = 2166136261u;
   for(int i = 0; i < L.n; i++) { eh = (eh ^ L.e[i].pc) * 16777619u; eh = (eh ^ L.e[i].fs) * 16777619u; }
-  snprintf(keySrc, sizeof keySrc, "%.12s_%08x%s%s", gameSha, eh, widePatched ? "_w3" : "", hoverPatched ? "_h2" : "");
+  snprintf(keySrc, sizeof keySrc, "%.12s_%08x%s%s%s", gameSha, eh, widePatched ? "_w3" : "",
+           hoverPatched ? "_h2" : "", convoyPatched ? "_c2" : "");
   char srcPath[1200]; snprintf(srcPath, sizeof srcPath, "%sfe4_%s.c", cacheDir, keySrc);
   if(!file_exists(srcPath)) {
     set_title(win, "translating the game's code to C (first launch)...");
@@ -409,17 +410,65 @@ static void save_learned(void) {
 
 // ---------------- save data ----------------
 static uint8_t lastSram[0x20000];
+static CheatItem cheatItems[256];
+static int cheatItemCount;
+static uint8_t savedCheatItems[4][CHEAT_ITEM_SAVE_BYTES], lastSavedCheatItems[4][CHEAT_ITEM_SAVE_BYTES];
+static const uint8_t emptyCheatItems[4][CHEAT_ITEM_SAVE_BYTES];
+static const char cheatItemTag[] = "FE4ITEM1";
+enum { CHEAT_TRAILER = sizeof savedCheatItems + sizeof cheatItemTag };
+
+static int base_save_size(const uint8_t* data, int size) {
+  if(size >= CHEAT_TRAILER && !memcmp(data + size - CHEAT_TRAILER, cheatItemTag, sizeof cheatItemTag))
+    return size - CHEAT_TRAILER;
+  return size;
+}
+
+static void load_cheat_trailer(const uint8_t* data, int size, int base) {
+  if(base < size) memcpy(savedCheatItems, data + base + sizeof cheatItemTag, sizeof savedCheatItems);
+  else memset(savedCheatItems, 0, sizeof savedCheatItems);
+}
+
+static int write_game_save(const char* path, const uint8_t* data, int size) {
+  char temp[1250]; snprintf(temp, sizeof temp, "%s.tmp", path);
+  FILE* file = fopen(temp, "wb");
+  if(!file) return 0;
+  int ok = fwrite(data, 1, size, file) == (size_t)size;
+  if(ok && memcmp(savedCheatItems, emptyCheatItems, sizeof savedCheatItems)) {
+    ok = fwrite(cheatItemTag, 1, sizeof cheatItemTag, file) == sizeof cheatItemTag &&
+         fwrite(savedCheatItems, 1, sizeof savedCheatItems, file) == sizeof savedCheatItems;
+  }
+  if(fclose(file)) ok = 0;
+  if(ok) {
+#ifdef _WIN32
+    ok = MoveFileExA(temp, path, MOVEFILE_REPLACE_EXISTING) != 0;
+#else
+    ok = rename(temp, path) == 0;
+#endif
+  }
+  if(!ok) remove(temp);
+  return ok;
+}
+
 static void sram_path(char* p, int n) { snprintf(p, n, "%s%s.srm", saveDir, romBase); }
 static void sram_load(Snes* snes) {
   char p[1200]; sram_path(p, sizeof p);
   int n; uint8_t* d = read_file(p, &n);
-  if(d) { snes_loadBattery(snes, d, n); free(d); }
+  if(d) {
+    int base = base_save_size(d, n);
+    if(snes_loadBattery(snes, d, base)) load_cheat_trailer(d, n, base);
+    free(d);
+  }
   if(snes->cart->ram) memcpy(lastSram, snes->cart->ram, snes->cart->ramSize);
+  memcpy(lastSavedCheatItems, savedCheatItems, sizeof savedCheatItems);
 }
 static void sram_flush(Snes* snes) {
-  if(!snes->cart->ram || !memcmp(lastSram, snes->cart->ram, snes->cart->ramSize)) return;
+  if(!snes->cart->ram || (!memcmp(lastSram, snes->cart->ram, snes->cart->ramSize) &&
+                         !memcmp(lastSavedCheatItems, savedCheatItems, sizeof savedCheatItems))) return;
   char p[1200]; sram_path(p, sizeof p);
-  if(write_file(p, snes->cart->ram, snes->cart->ramSize)) memcpy(lastSram, snes->cart->ram, snes->cart->ramSize);
+  if(write_game_save(p, snes->cart->ram, snes->cart->ramSize)) {
+    memcpy(lastSram, snes->cart->ram, snes->cart->ramSize);
+    memcpy(lastSavedCheatItems, savedCheatItems, sizeof savedCheatItems);
+  }
 }
 static int loveResync = 1;   // the game jumped (state loaded, reset): don't report love changes
 static int selectPressed; static uint16_t lastPadMask;   // Select presses between drawn frames
@@ -428,9 +477,12 @@ static bool nativeMusic, phaseSkipSupported;
 static TradeHooks tradeHooks;
 
 static bool game_interpret(uint32_t pc) {
+  bool cheatSave = cheatItemCount &&
+      ((pc >= 0x91EEEB && pc <= CHEAT_ITEM_SAVE_PC) ||
+       (pc >= 0x91EF2C && pc <= CHEAT_UNIT_LOAD_PC));
   return (nativeMusic && music_game_interpret(pc)) ||
          (phaseSkipSupported && phase_skip_interpret(pc)) ||
-         voices_interpret(pc) || trade_hook_at(&tradeHooks, pc);
+         voices_interpret(pc) || cheatSave || trade_hook_at(&tradeHooks, pc);
 }
 
 static void game_step(Cpu* cpu) {
@@ -438,6 +490,12 @@ static void game_step(Cpu* cpu) {
   if(phaseSkipSupported) phase_skip_step(cpu);
   voices_step(cpu);
   uint32_t pc = (uint32_t)cpu->k << 16 | cpu->pc;
+  if(cheatItemCount && (pc == CHEAT_ITEM_SAVE_PC || pc == CHEAT_ITEM_LOAD_PC || pc == CHEAT_UNIT_LOAD_PC) &&
+     !cpu->e && !cpu->mf && !cpu->xf && !cpu->intWanted && !cpu->resetWanted && !cpu->stopped && !cpu->waiting) {
+    Snes* snes = cpu->mem;
+    unsigned slot = snes->ram[0x1B0D] | (unsigned)snes->ram[0x1B0E] << 8;
+    if(slot < 4) cheat_item_save_slot(snes->ram, savedCheatItems[slot], pc);
+  }
   if(trade_hook_at(&tradeHooks, pc) && !cpu->e && !cpu->mf && !cpu->xf &&
      !cpu->intWanted && !cpu->resetWanted && !cpu->stopped && !cpu->waiting) {
     Snes* snes = cpu->mem;
@@ -455,12 +513,16 @@ static int state_io(Snes* snes, int slot, int save) {
   char p[1200]; snprintf(p, sizeof p, "%s%s.state%d", saveDir, romBase, slot);
   if(save) {
     int n = snes_saveState(snes, NULL); uint8_t* d = malloc(n);
-    snes_saveState(snes, d); int ok = write_file(p, d, n); free(d);
+    if(!d) return 0;
+    snes_saveState(snes, d); int ok = write_game_save(p, d, n); free(d);
     if(ok && musicAvail) { uint8_t m[256]; music_state_save(m); char q[1220]; snprintf(q, sizeof q, "%s.music", p); write_file(q, m, music_state_size()); }
     return ok;
   }
   int n; uint8_t* d = read_file(p, &n); if(!d) return 0;
-  int ok = snes_loadState(snes, d, n); free(d);
+  int base = base_save_size(d, n);
+  int ok = snes_loadState(snes, d, base);
+  if(ok) load_cheat_trailer(d, n, base);
+  free(d);
   if(ok) { phase_skip_reset(); voices_reset(); }
   if(ok && musicAvail) {
     music_game_reset();
@@ -743,6 +805,8 @@ int main(int argc, char** argv) {
   phaseSkipSupported = phase_skip_supported(romData, romLen);
   bool campaignSupported = campaign_supported(romData, romLen);
   tradeHooks = trade_hooks(romData, romLen);
+  cheatItemCount = cheat_items(romData, romLen, tradeHooks.labels, cheatItems);
+  convoyPatched = cheatItemCount && trade_expand_convoy(romData, romLen, &tradeHooks);
   int legacyMusic = !nativeMusic && has_legacy_music_patch(romData, romLen);
   musicAvail = nativeMusic || legacyMusic;
   { char md[1100];
@@ -762,7 +826,7 @@ int main(int argc, char** argv) {
   }
   bool voicesSupported = voices_init(romData, romLen, voiceDir, voiceLog, cfg.voiceActing);
   if(!voicesSupported && voiceLog) fprintf(stderr, "Voice cues unavailable for this ROM.\n");
-  if(nativeMusic || phaseSkipSupported || voicesSupported || tradeHooks.labels >= 0) {
+  if(nativeMusic || phaseSkipSupported || voicesSupported || tradeHooks.labels >= 0 || cheatItemCount) {
     cpu_execHook = game_step;
     rc_forceInterpret = game_interpret;
   }
@@ -1090,6 +1154,10 @@ int main(int argc, char** argv) {
         CheatUnit army[64]; ms.armyCount = cheat_army(snes->ram, snes->cart->rom, romLen, army, 64);
         ms.armyHurt = 0; for(int i = 0; i < ms.armyCount; i++) if(army[i].hp < army[i].maxHp) ms.armyHurt++;
         ms.selOk = cheat_selected(snes->ram, snes->cart->rom, romLen, &ms.sel);
+        ms.cheatItems = cheatItems;
+        ms.cheatItemCount = cheatItemCount;
+        ms.cheatItemTarget = cheat_item_target(snes->ram);
+        ms.cheatItemError = cheatItemCount ? cheat_item_error(snes->ram) : "Add item is unavailable for this ROM.";
       }
       if(cfg.rankTracker) rank_read(snes->ram, snes->cart->rom, romLen, &ms.rank);
       {
@@ -1164,6 +1232,13 @@ int main(int argc, char** argv) {
         int n = cheat_apply(snes->ram, snes->cart->rom, romLen, ms.cheatWhat, ms.cheatAll);
         static const char* what[] = { "", "HP restored", "Gold set to 50,000", "EXP set to 99" };
         char t[96]; snprintf(t, sizeof t, "%s (%d unit%s)", what[ms.cheatWhat], n, n == 1 ? "" : "s"); menu_notify(t);
+      }
+      if(act & MA_GIVE_ITEM) {
+        const CheatItem* item = &cheatItems[ms.cheatItemIndex];
+        if(cheat_give_item(snes->ram, ms.cheatItemTarget, item)) {
+          char notice[64]; snprintf(notice, sizeof notice, "Added %s", item->name);
+          menu_notify(notice);
+        } else menu_notify("Couldn't add the item to this unit");
       }
       if(act & MA_PAD_DEFAULT) { memcpy(cfg.pad, PAD_DEFAULTS, sizeof cfg.pad); menu_notify("Default gamepad buttons"); }
       if(act & MA_VIDEO) APPLY_VIDEO();

@@ -43,6 +43,7 @@ typedef struct {
 } TradeView;
 
 TradeHooks trade_hooks(const uint8_t* rom, int len);
+bool trade_expand_convoy(uint8_t* rom, int len, const TradeHooks* hooks);
 bool trade_hook_at(const TradeHooks* hooks, uint32_t pc);
 void trade_prepare(const TradeHooks* hooks, uint32_t pc, uint8_t* ram, const uint8_t* rom, int len);
 unsigned trade_buttons(TradeView* view, uint8_t* ram, unsigned buttons);
